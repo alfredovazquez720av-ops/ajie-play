@@ -429,11 +429,12 @@ function retort(r){
   const bowl=role===5
   const mid=bowl?63:27
   if(bowl){
-   const w=87*k+9*wave
-   c.drawImage(bowlSprite,180-w/2,mid-w/2+20*(1-k),w,w)
+   const w=82+5*k+9*wave
+   c.save();c.beginPath();c.rect(0,-62,360,154+22*k);c.clip()
+   c.drawImage(bowlSprite,180-w/2,mid-w/2+80*(1-k)**2,w,w);c.restore()
   }
   for(let i=0;i<2;i++){
-   const side=i?1:-1,x=180+side*(73-(bowl?40:57)*k),y=92+(mid-92+(bowl?11:0))*k
+   const side=i?1:-1,x=180+side*(73-(bowl?40*(1-(1-k)**2):57*k)),y=92+(mid-92+(bowl?15:0))*k
    c.save();c.beginPath();c.rect(0,-62,360,154);c.clip()
    c.lineCap='round';const path=[[180+side*65,105],[x+20*side,y+28],[x,y+6]]
    const skin=c.createLinearGradient(x-11,y+2,x+side*32,y+42)
@@ -445,7 +446,7 @@ function retort(r){
     stroke([[x+side*10,y+34],[x+side*16,y+26],[x+side*25,y+23]],'#c17b5e',1.3)
    }
    c.restore()
-   c.save();c.translate(x,y);c.rotate(k*side*(bowl?-.65:2.86));c.scale(1.18,1.25)
+   c.save();c.translate(x,y);c.rotate(k*side*(bowl?2.32:2.86));c.scale(1.18,bowl?1.25-.23*k:1.25)
    c.translate(-(i?253:107),-92);drawHand(i,0,0,null);c.restore()
   }
  }else if(role===2){
