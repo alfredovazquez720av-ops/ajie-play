@@ -61,15 +61,242 @@ main>header{gap:3px;white-space:nowrap}
 #tools{display:none!important}body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-text-size-adjust:100%;overscroll-behavior:none;display:flex;align-items:center;justify-content:center;min-height:100vh}main{margin:0 auto;max-width:none}canvas{touch-action:none;display:block}button{touch-action:manipulation}#note{line-height:1.45;margin:7px 0 0}#quick{color:#765948;text-align:center;margin:3px 0;font-size:12px}#again{min-height:36px}#result button{min-height:40px}#gamebox{isolation:isolate}
 @media(max-height:660px){header{padding:0}section{margin:3px 1px}#quick{font-size:11px}#note{font-size:11px}strong{font-size:17px}#mass,#score{font-size:13px}}
 @media(max-height:600px){#skills svg{display:none}#skills button{padding:5px 0}#note,#guide{font-size:10px}#lvl{font-size:11px;padding:2px}#again{padding:2px}#skills{margin:6px 0 4px}header strong{font-size:15px}#mass,#score{font-size:11px}}
-</style><main><header><a href="../" style="text-decoration:none;color:#245c50;font-size:14px;font-weight:700;padding:8px 0">游戏厅</a><span id=lvl></span><button id=soundMode title="切换配乐或静音">♫ 提速</button><button id=again onclick="reset()">重来</button></header>
+#lvl{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#lab{width:min(92vw,360px);max-height:90svh;color:#583927;background:#fff6e4;border:1px solid #dfc5a2;border-radius:22px;padding:16px;font-size:14px}
+#lab::backdrop{background:#301d1677}
+#lab section{gap:6px;margin:10px 0}
+#lab button{padding:8px 10px;font-size:14px}
+#lab select,#lab input[type=number]{min-width:0;flex:1;font:inherit;padding:7px;border:1px solid #dcc6a7;border-radius:9px}
+#lab p{margin:7px 0;line-height:1.6;font-size:13px}
+#lab details{margin:10px 0}
+#lab .wide{width:100%}
+#chargeTrack{display:flex;width:80%;gap:5px;margin-top:5px}
+#chargeTrack i{flex:1;height:5px;background:#102f2b99;border-radius:8px;overflow:hidden}
+#chargeTrack b{height:100%;display:block;background:#83eee0;border-radius:8px}
+#chargeTrack b.ready{background:#ffda75}
+#skills #power{padding:5px 2px 6px;min-width:0}
+#skills #power:disabled{filter:none;opacity:1;background:#526c64;box-shadow:0 3px #354943}
+#skills #power small{line-height:1.25}
+#description b span{font-size:12px;float:right;font-weight:600}
+#labTune input{width:55px}
+@media(max-width:340px),(max-height:650px){#skills #power small{font-size:10px}#chargeTrack{margin-top:3px}#description b span{font-size:11px}}
+#wallet{display:flex;align-items:center;gap:4px;color:#774009;background:#ffe7ae;padding:5px 10px;border-radius:16px;font-size:14px}
+.coin{display:inline-block;width:15px;height:15px;border-radius:50%;background:#ffcc49;box-shadow:inset 0 0 0 2px #e99a1a,inset 1px 2px 0 3px #fff0a6,0 1px #b87319;vertical-align:-2px}
+#entries em{display:block;font-size:12px;font-style:normal;font-weight:600;margin-top:2px;color:#97601a}
+#entries em.owned{color:#277058}
+#entries img{width:clamp(48px,9vh,74px);height:auto}
+#card header{margin-bottom:8px}
+#card header strong{font-size:21px}
+#card #description{margin:10px 0 8px;padding:7px 10px;min-height:0}
+#card #description div{font-size:13px}
+#choices{display:flex;background:#ecdcc0;border-radius:14px;padding:3px;gap:3px}
+#choices button{flex:1;background:transparent;border:0;font-size:14px;padding:7px 0;color:#79512d}
+#choices button[aria-pressed=true]{color:#164f3d;background:#fffaf0;box-shadow:0 1px 4px #79442133;border-radius:11px}
+#marathonInfo{font-size:13px;margin:8px 1px;line-height:1.6;color:#70452d}
+#marathonInfo b{color:#205645}
+#card #startRun{margin:10px 0 7px;font-size:16px;padding:11px}
+#startRun:disabled{background:#71665b;box-shadow:none}
+#buyHero{width:100%;background:#ffcf6e;border:1px solid #d7993c;padding:7px 4px;margin:0 0 9px;font-size:14px}
+#buyHero:disabled{background:#f5e6d0;color:#865331;border-color:#e3cbaa}
+#card #selectTip{display:block;text-align:center;font-size:12px;color:#765338}
+#buyDialog{background:#fff6e4;border:1px solid #e1bc82;color:#5d3925;padding:18px;border-radius:20px;max-width:90vw}
+#buyDialog::backdrop{background:#36231988}
+#buyDialog div{display:flex;justify-content:space-between;gap:8px}
+#buyDialog p{max-width:250px;line-height:1.6}
+#result #resultShop{background:#ffedc6;color:#6b4025;margin:4px;font-size:13px;padding:7px}
+#result #next{font-size:14px}
+#earnings{font-weight:bold;color:#875312;font-size:13px;display:block;margin:4px 0 7px}
+#earnings:empty{display:none}
+#card #stagesRow button{padding:6px 1px}
+#card section{margin:7px 0 5px}
+@media(max-height:700px){#card #entries img{width:46px}#entries button{padding:3px 0}#card #description{margin:7px 0;padding:5px 8px}#entries{gap:6px}#entries em{font-size:11px}#entries b{font-size:12px}#card #startRun{padding:8px}#card #choices button{padding:5px}}
+#duelPanel{margin:8px 0 2px;font-size:13px;color:#71402b}
+#duelPanel p{margin:7px 2px;line-height:1.45}
+#duelPanel button{font-size:13px;padding:7px 4px;flex:1}
+#duelPanel .modes{display:flex;gap:5px}
+#duelPanel button[aria-pressed=true]{background:#226952;color:white;border-color:#226952}
+#pkCode{width:31%;min-width:0;font:600 16px system-ui;text-align:center;letter-spacing:1px;border:1px solid #d8b17b;border-radius:10px}
+#pkStatus{white-space:pre-line;font-weight:bold;color:#195749}
+#duelPanel a{color:#14634a;font-weight:bold}
+#pkBar{border-radius:12px;background:#743f31;color:#fff5db;display:flex;align-items:center;gap:6px;padding:3px 8px;margin:6px 0;font-size:12px}
+#pkBar img{width:29px;height:29px;background:#ffefd6;border-radius:50%}
+#pkBar b{margin-left:auto;color:#ffdb86;font-size:16px}
+#pkBar[hidden],#startRun[hidden]{display:none!important}
+#pkBar span{white-space:nowrap}
+#duelPanel #lanHelp{word-break:break-all}
+#pkShade{position:absolute;inset:0;background:#2f20193d;display:grid;place-items:center;z-index:3;border-radius:18px;pointer-events:none}
+#pkShade[hidden]{display:none}
+#pkShade b{padding:12px 22px;background:#154c41ef;border:2px solid #ffd997;border-radius:20px;font-size:20px;color:#fff8cd}
+#choices button{white-space:nowrap}
+body.duel .meter{margin-bottom:5px}
+body.duel #skills{margin-top:6px}body.duel #collection:disabled{opacity:1;filter:none;background:#885236;cursor:default}body.duel .track:after{display:none}
+#card:has(#duelPanel:not([hidden])) #entries img{width:min(13vw,51px)}
+#card:has(#duelPanel:not([hidden])) #entries button{padding:3px}
+/* Strawberry café */
+:root{--jade:#176254;--cocoa:#623a2c;--cream:#fffaf0;--jam:#da574b;--peach:#f7d9b5;--sheet:linear-gradient(90deg,#e9a7791b 50%,transparent 50%) 0 0/36px 36px,linear-gradient(#e9a7791b 50%,transparent 50%) 0 0/36px 36px,#fff3dc}
+body,button,input,select{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body,#book{background:var(--sheet);color:var(--cocoa)}
+body{min-height:100svh}
+button{transition:transform .13s,box-shadow .18s,background-color .18s}
+button:active:not(:disabled){transform:translateY(2px) scale(.98)}
+button:focus-visible{outline:3px solid #269c8c;outline-offset:2px}
+#book{padding:10px max(10px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));isolation:isolate}
+#book:before{position:fixed;content:"";inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 40%,#fff8e9 0%,#fff5e47a 40%,transparent 73%)}
+#card{max-width:410px;padding:0 3px}
+#awning{position:absolute;top:0;left:0;right:0;height:16px;background:linear-gradient(#ffffff40,#0000),repeating-linear-gradient(90deg,#ee7568 0 36px,#fff3d5 36px 72px);box-shadow:0 3px 8px #944d2933;pointer-events:none}
+#awning:after{content:"";position:absolute;left:0;right:0;top:99%;height:18px;background:radial-gradient(ellipse 18px 16px at 18px 0,#e96c60 96%,transparent 100%),radial-gradient(ellipse 18px 16px at 54px 0,#ffedc4 96%,transparent 100%);background-size:72px 18px;filter:drop-shadow(0 3px 1px #97533730)}
+#brand{margin:25px auto 10px;display:flex;align-items:center;justify-content:center;gap:7px;height:62px;position:relative}
+#brand svg{width:64px;height:61px;transform:rotate(-9deg);filter:drop-shadow(0 3px 0 #aa543925)}
+#brand .word{font-weight:1000;letter-spacing:1.5px;font-size:36px;line-height:1.2;transform:rotate(-2deg);color:#964331;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:5px #fff8e7;filter:drop-shadow(0 3px 0 #e79a65) drop-shadow(0 2px 2px #85513636)}
+#brand .word b{color:#20725b}
+#brand .word i{display:inline-block;color:#dc5542;transform:rotate(9deg);font-style:normal}
+#brand .burst{font-size:19px;color:#eea22e;transform:translateY(-9px)}
+#card header{margin:0 0 9px;padding:0 2px;gap:6px;min-height:32px}
+#card #selectTitle{font-size:18px;color:#6a4029;margin-right:auto}
+#selectTitle:before{display:inline-block;content:"";width:5px;height:16px;vertical-align:-2px;border-radius:4px;margin-right:6px;background:#df6c51}
+#card header a,#card header button,#wallet,main>header a,main #soundMode,main #again{background:linear-gradient(#fffef9,#fff2da);padding:6px 10px!important;border:1px solid #e5c398;box-shadow:0 2px #dfb888;font-weight:700;color:#794937!important;font-size:13px!important;border-radius:13px}
+#card #wallet{color:#875114!important;background:linear-gradient(#fff5bc,#ffdc83);border-color:#edb657;box-shadow:0 2px #dc9947}
+.coin{position:relative;flex-shrink:0;box-shadow:inset 0 0 0 1px #ce8012,inset 0 1px 0 3px #fff0a6,0 1px #b87319;background:#ffbe32}
+.coin:before{position:absolute;inset:0;content:"✦";line-height:16px;color:#b9670b;font-size:11px;text-align:center}
+#entries{gap:9px}
+#entries button{padding:0 0 5px;overflow:hidden;border:2px solid #fffef8;border-radius:18px;box-shadow:0 0 0 1px #e3bd8f,0 4px #dbb386,0 6px 9px #76441e16;background:#fffaf0}
+#entries button[aria-pressed=true]{background:#fcfff5;border-color:#218365;box-shadow:0 0 0 1px #218365,0 4px #18624d,0 7px 12px #175b4233}
+#entries button[aria-pressed=true]:after{width:19px;height:19px;line-height:19px;border:2px solid #fffdf1;box-shadow:0 2px 5px #00452c40;right:3px;top:3px;background:#148263;font-size:13px}
+#entries button:nth-child(1){--tint:#ffd2d0;--ink:#d8546d}
+#entries button:nth-child(2){--tint:#ffd3ad;--ink:#ce5630}
+#entries button:nth-child(3){--tint:#ffe799;--ink:#b17821}
+#entries button:nth-child(4){--tint:#ddceff;--ink:#8158bc}
+#entries button:nth-child(5){--tint:#f5cadd;--ink:#b04877}
+#entries button:nth-child(6){--tint:#bae9df;--ink:#287464}
+.portrait{display:grid;place-items:end center;background:radial-gradient(ellipse at 50% 90%,#fff 3%,#fff9 40%,transparent 78%),var(--tint);position:relative;margin-bottom:4px;padding-top:4px;isolation:isolate;overflow:hidden}
+.portrait:before,.portrait:after{content:"✦";color:white;font-size:14px;position:absolute;top:4px;left:8px;z-index:-1;text-shadow:0 1px #b65d3c32}
+.portrait:after{left:auto;right:8px;top:55%;font-size:10px}
+#card #entries .portrait img{width:clamp(56px,9vh,83px);max-width:86%;height:auto;margin:0;border-radius:50% 50% 24% 24%;transition:transform .2s;filter:drop-shadow(0 3px 3px #62342929)}
+#entries button[aria-pressed=true] img{transform:scale(1.06) translateY(-1px)}
+#entries .badge{position:absolute;bottom:3px;left:4px;display:grid;place-items:center;background:#fffdf1;border:1px solid #fff;padding:3px;width:23px;height:23px;border-radius:50%;color:var(--ink);box-shadow:0 1px 3px #7745213d}
+.badge svg,.miniIcon{width:100%;height:100%;display:block}
+#entries b{font-size:14px}
+#entries em{font-size:11.5px;line-height:1.35;margin:1px 0 0;font-weight:700}
+#entries em:not(.owned):before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;background:#ffbe30;box-shadow:inset 0 0 0 1px #db890e,inset 1px 1px 0 2px #fff2a3}
+#card #description{margin:12px 0 9px;padding:8px 12px;background:linear-gradient(112deg,#fffaf1,#fff1d5);border:1px solid #eac392;box-shadow:0 2px 0 #edcca0;border-radius:16px;color:#704932;line-height:1.45}
+#description b{font-size:15px;color:#853a25}
+#description b span{font-size:11px;background:#f9dfb6;padding:2px 7px;border-radius:12px;color:#7c4927}
+#card #description div{margin-top:2px}
+#card #choices{background:#e8cba3;box-shadow:inset 0 2px 2px #91461f26;padding:3px;gap:2px}
+#card #choices button{display:flex;align-items:center;justify-content:center;gap:4px;border-radius:11px;padding:8px 0;font-size:13px;color:#76432a}
+#card #choices button[aria-pressed=true]{color:white;background:linear-gradient(#328e76,#1d6d5a);box-shadow:inset 0 1px 1px #ffffff94,0 2px 0 #194938}
+#choices svg{width:17px;height:17px;flex-shrink:0}
+#card #stagesRow button{border-radius:13px;background:#fffcf5;box-shadow:0 2px #c9986b;border-color:#e2bc89;color:#613928}
+#card #stagesRow button:disabled{background:#f6e4cc;box-shadow:0 2px #dfc2a1;color:#a28169;border-color:#e7caa7}
+#card #stagesRow button[aria-pressed=true]{background:linear-gradient(#ffe396,#ffb941);border-color:#f4962c;box-shadow:0 2px #c16a26;color:#784011}
+#stagePanel section{padding:1px 2px;font-size:14px}
+#card #goalLabel{font-size:13px;font-weight:600}
+#card #startRun,#lab button.on,#confirmBuy{position:relative;overflow:hidden;background:linear-gradient(#ff9070,#ed5e4b 55%,#df4e3e);color:#fffef4;text-shadow:0 2px #9c342e70;box-shadow:inset 0 2px 1px #fff8,0 4px #ac3e2c,0 6px 10px #a84e2f33;border:1px solid #e55c42;border-radius:17px}
+#card #startRun{font-size:17px;letter-spacing:.5px;margin:13px 0 10px}
+#card #startRun:after{content:"";display:inline-block;width:0;height:0;border-left:10px solid #fff4cf;border-top:7px solid transparent;border-bottom:7px solid transparent;margin:0 0 -1px 9px}
+#card #startRun:before{content:"";position:absolute;left:-38%;top:0;height:100%;width:24%;transform:skew(-25deg);background:linear-gradient(90deg,transparent,#fff4,transparent);animation:glint 6s ease-in-out infinite}
+@keyframes glint{0%,68%{left:-38%}91%,100%{left:120%}}
+#card #startRun:disabled{background:#9d8671;box-shadow:0 3px #76614e;border-color:#92715a}
+#card #startRun:disabled:before,#card #startRun:disabled:after{content:none}
+#duelPanel .modes button{box-shadow:0 2px #b88e65}
+#duelPanel p,#marathonInfo{font-size:12.5px}
+#mixer{background:#fff9ea9e;border:1px solid #d0a36b66;margin:7px 0 0;padding:5px 10px}
+#mixer summary{color:#74523c;font-size:13px}
+#book #selectTip{font-size:12px}
+#card:has(#duelPanel:not([hidden])) #entries button{padding:0 0 3px}
+#card:has(#duelPanel:not([hidden])) #entries .portrait img{width:clamp(41px,6.4vh,61px)}
+@media(min-height:800px){#card #entries .portrait img{width:clamp(76px,10vh,92px)}#card header{margin-bottom:12px}#card #description{padding:10px 13px}#card #startRun{padding:13px}}
+@media(max-height:769px){#brand{height:43px;margin:24px auto 6px}#brand .word{font-size:28px}#brand svg{width:46px;height:45px}#card #entries .portrait img{width:clamp(45px,7.6vh,57px)}#card #description{padding:6px 10px}#card header{margin-bottom:6px}#entries b{font-size:13px}#entries em{font-size:11px}#card #startRun{padding:9px}#card #choices button{padding:7px 0}}
+@media(max-height:680px){#brand{height:32px;margin:5px auto 6px}#brand .word{font-size:23px}#brand svg{width:36px;height:35px}#awning{display:none}#card #entries .portrait img{width:42px}#card #description{margin:7px 0;padding:4px 8px}#entries{gap:6px}#entries .portrait{padding:1px 0 0;margin-bottom:1px}#card #entries button{padding:0 0 2px}#entries .badge{width:17px;height:17px;padding:1px}#card #startRun{margin:8px 0 6px;font-size:15px;padding:7px}#card #stagesRow button{padding:4px 0}#card header{min-height:28px}#card #choices button{padding:5px 0}#book{padding-top:3px}#card #selectTitle{font-size:16px}#card #goalLabel,#card #description div{font-size:12px}#entries b{font-size:12px}}
+@media(max-width:349px){#card #choices button{font-size:12px;gap:2px}#card #choices svg{width:14px;height:14px}}
+@media(prefers-reduced-motion:reduce){#card #startRun:before{display:none}button{transition:none}}
+main>header{padding:1px 1px 2px}
+main #lvl{color:#fff3d9;font-weight:800;padding:5px 11px;background:#935b46;box-shadow:0 2px #6e422c}
+main>header a,main #soundMode,main #again{font-size:12px!important;padding:6px 8px!important;min-height:29px}
+main .meter{border-color:#dfb77f;box-shadow:0 3px #dcb47f,inset 0 0 0 3px #fff2d9;padding:7px 12px 10px;margin:7px 0 10px}
+main .meter section{font-weight:800;line-height:1.35;margin-bottom:6px}
+main .track{height:11px;box-shadow:inset 0 1px 3px #97532035;background:#f1dfc4}
+main #fill{background:linear-gradient(90deg,#57bb83,#21846d)!important;box-shadow:inset 0 3px #fff3}
+main #marker{box-shadow:0 1px 2px #74371e88;background:#ed695a!important;border-color:#fff6d8;font-size:12px;width:20px;height:20px}
+#score:before,#mass:before{content:"";display:inline-block;vertical-align:-2px;width:15px;height:15px;background-size:contain;background-position:center;background-repeat:no-repeat;margin-right:4px}
+#score:before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23176953%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M9%201H15M12%205v-4M12%208v5l4%202M20%206l2-2%22/%3E%3C/svg%3E")}
+#mass:before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23c85a2a%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M10%201C11%207%203%209%204%2015c1%2010%2017%2010%2016-2q-1-4-4-6v5Q14%203%2010%201%22%20fill%3D%22%23f38a44%22/%3E%3Cpath%20stroke%3D%22none%22%20fill%3D%22%23ffed98%22%20d%3D%22M12%2012q-8%209%200%209t0-9%22/%3E%3C/svg%3E")}
+#gamebox{border-radius:22px;box-shadow:0 0 0 2px #fff5e5,0 0 0 3px #ba7b4b,0 4px 0 1px #a96440,0 8px 15px #ad74473b}
+#gamebox canvas{border-radius:21px}
+#skills{margin:13px 0 7px}
+#skills #power,#skills #collection{border:1px solid #236c53;box-shadow:inset 0 2px #fffb,0 3px #16523d;background:linear-gradient(#3c9d7c,#21745e);border-radius:16px;color:#fff9ee}
+#skills #collection{background:linear-gradient(#cb7857,#9d4837);border-color:#994834;box-shadow:inset 0 2px #fff8,0 3px #873b28}
+#skills #power:disabled{background:linear-gradient(#668878,#4c6b60);border-color:#3d6357}
+#chargeTrack b.ready{background:linear-gradient(#fff2ae,#ffbe32)}
+#chargeTrack b{background:#63f7d0}
+#pkBar{border:1px solid #ab5941;background:linear-gradient(100deg,#8c4338,#ba6146);box-shadow:0 2px #823e2e;margin:6px 0 8px;padding:2px 9px 2px 4px}
+#pkAvatar{border:2px solid #ffe3a2}
+#pkScore{color:#fff0b3!important}
+#pkName{font-weight:700}
+#pkState{border-radius:8px;background:#70392e77;padding:3px 5px;font-size:11px}
+body.duel #skills{margin-top:10px}
+#note{font-size:12px;font-weight:700;color:#8f4329;margin:6px 0 1px}
+#guide{font-size:11px}
+#gamebox #result{background:linear-gradient(#fff5dc,#fffdf4);border:2px solid #eab777;border-radius:22px;box-shadow:inset 0 0 0 4px #fffef8,0 4px 0 #a35b34,0 10px 28px #50291669;padding:18px 10px 13px;top:34%;width:82%;left:9%;animation:popIn .24s ease-out}
+@keyframes popIn{from{opacity:.3;transform:translateY(8px) scale(.95)}}
+#result #outcome{display:inline-block;color:#fff9df;background:#226b58;padding:6px 16px;border-radius:10px;box-shadow:0 3px #164333;font-size:18px}
+#result #outcome:before,#result #outcome:after{content:"✦";color:#ffcf65;padding:0 7px;font-size:13px}
+#result #reason{font-size:14px;color:#774a34;line-height:1.55}
+#result #next,#makeRoom,#enterRoom{background:linear-gradient(#f4885f,#de5641);border-color:#da553c;color:#fff9de;box-shadow:0 3px #a43c2c}
+#result #earnings{color:#a45324}
+@media(max-height:660px),(max-width:350px){main>header a,main #soundMode,main #again{padding:4px 6px!important;font-size:11px!important}main #lvl{padding:4px 6px;font-size:11px}#score:before,#mass:before{width:12px;height:12px;margin-right:2px}#pkName{font-size:11px}#pkBar{padding:2px 4px;gap:4px}#pkBar #pkScore{font-size:13px}#pkBar #pkState{font-size:10px}main .meter{padding:5px 9px 8px}main #score,main #mass{font-size:12px}#guide,#note{font-size:10px}#gamebox #result{padding:8px 6px 10px;width:88%;left:6%}#result #outcome{font-size:15px}#result #reason{font-size:12px;margin:7px 0}#result #next,#result #resultShop{padding:5px 7px;min-height:33px}#pkBar img{width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){#gamebox #result{animation:none}}
+body.goldTest #card #wallet{gap:3px;padding:4px 6px!important;font-size:12px!important;white-space:nowrap}
+.goldTest #balance{font-size:21px;font-family:Arial,sans-serif;line-height:1;color:#854011}
+.goldTest #wallet small{border-radius:8px;background:#7b4228;color:#fff2bc;font-size:10px;padding:2px 5px;line-height:1.35}
+.goldTest #buyHero:not(:disabled){background:linear-gradient(#ffdf8a,#ffbe41);border-color:#d58520;box-shadow:inset 0 1px #fff8,0 2px #c88031;color:#67380d}
+@media(max-width:350px){.goldTest #card header{gap:4px}.goldTest #card #selectTitle{font-size:15px}.goldTest #card #wallet i{display:none}}
+#lanEntry:not([hidden]),#inviteTools:not([hidden]){display:flex;gap:6px;margin:7px 0}
+#hostAddress,#inviteURL{min-width:0;flex:2.25;font:15px system-ui;border-radius:11px;padding:8px 9px;color:#693728;border:1px solid #dba574;background:#fffef8}
+#duelPanel #openLAN,#duelPanel #inviteCopy{padding:9px;color:#fff7db;background:#1f6b59;border-radius:11px;font-weight:bold;font-size:13px;text-align:center;text-decoration:none;flex:none}
+#inviteURL{font-size:13px}
+#duelPanel #pkStatus{font-size:15px;color:#16584b}
+#inviteQR{display:block;width:152px;height:152px;margin:8px auto;border:6px solid #fff;border-radius:14px;box-shadow:0 2px 5px #833b192b}
+#inviteQR[hidden]{display:none}
+#duelPanel #cancelRoom{padding:7px 14px}
+</style><main><header><a href="../" style="text-decoration:none;color:#245c50;font-size:14px;font-weight:700;padding:8px 0">游戏厅</a><span id=lvl></span><button id=soundMode title="切换配乐或静音">♫ 提速</button><button id=again onclick="restartRun()">重来</button></header>
 <div class=meter><section><span id="score"></span><span id="mass"></span></section><div class="track"><div id="fill"></div><span id=marker>♥</span></div></div>
-<div id=gamebox><canvas width=720 height=1084></canvas><div hidden id=result><strong id=outcome></strong><p id=reason></p><button onclick="advance()" id=next></button></div></div><div id=skills><button id=power onclick="ability()"><span id=roleTitle></span><small id=skillText></small></button><button id=collection onclick="showBook()">选择角色<small>切换角色或关卡</small></button></div>
-<div hidden id=book role="dialog" aria-modal="true" aria-labelledby="selectTitle"><div id=card>
-<header><strong id=selectTitle>选择小琦</strong><button id=backGame onclick="closeBook()">返回</button><a id=lobbyLink href="../">游戏厅</a></header>
+<div id=pkBar hidden><img id=pkAvatar alt=""><span id=pkName></span><b id=pkScore></b><span id=pkState></span></div>
+<div id=gamebox><div id=pkShade hidden><b id=pkNotice></b></div><canvas width=720 height=1084></canvas><div hidden id=result><strong id=outcome></strong><p id=reason></p><span id=earnings></span><button onclick="advance()" id=next></button><button id=resultShop onclick="showBook()">角色商店</button></div></div><div id=skills><button id=power onclick="ability()"><span id=roleTitle></span><small id=skillText></small><span id="chargeTrack" aria-hidden="true"><i><b></b></i><i><b></b></i></span></button><button id=collection onclick="showBook()">角色商店<small>选角色 · 换模式</small></button></div>
+<div hidden id=book role="dialog" aria-modal="true" aria-labelledby="selectTitle"><div id=card><div id="awning" aria-hidden="true"></div>
+<div id="brand"><svg viewBox="0 0 84 76" aria-hidden="true">
+<g stroke="#863f2f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7">
+<path fill="#fff6d5" d="M6 55q0-6 36-6t36 6q-1 16-36 16T6 55Z"/>
+<path fill="#edb579" d="M12 31L61 19l10 8v27Q46 65 13 54Z"/>
+<path fill="#fff2c5" d="m13 34 56-4 1 18q-23 8-57 0Z"/>
+<path fill="#f07662" d="m13 39 56-2v6q-29 5-56 1Z"/>
+<path fill="#fffaf1" d="M11 30Q25 15 58 14q12 3 15 12v6q-4 10-10 2-5-4-8 1-3 10-9 2-3-5-8-1-4 6-11 1t-12-1q-9-1-4-6Z"/>
+<path fill="#f34c43" d="M37 12q2-10 15-7 17 6-2 21-6 4-10-2-5-7-3-12Z"/>
+<path fill="#77a455" d="M46 9Q33 4 35 1l12 3Q55-2 57 2l-4 5 8 5-11-1-4 5Z"/>
+</g><path d="M42 16v2m8-2v2m-5 3v1" stroke="#fff2b6" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M15 7q1 9 8 9-7 0-8 8-1-8-8-8 7 0 8-9Z" fill="#f5a126"/></svg>
+<span class="word"><b>减肥</b>大作<i>战</i></span><span class=burst>✦</span></div>
+
+<header><strong id=selectTitle>选择小琦</strong><b id=wallet><i class=coin></i><span id=balance>0</span> 金币</b><button id=backGame onclick="closeBook()">返回</button><a id=lobbyLink href="../">游戏厅</a></header>
 <div id=entries></div>
 <div id=description aria-live="polite"></div>
-<section><b>选择关卡</b><span id=goalLabel></span></section>
-<div id=stagesRow></div>
+<button hidden id=buyHero onclick="confirmPurchase()"></button>
+<div id=choices><button id=storyMode onclick="chooseMode(false)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3Q9 1 14 4Q17 6 21 4v10Q17 16 14 14Q9 11 5 13"/></svg>闯关</button><button id=longMode onclick="chooseMode(true)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12C5 1-3 14 4 17Q8 19 12 12C19 1 27 14 20 17Q16 19 12 12Z"/></svg>无尽赚金币</button><button id=pkTab onclick="chooseDuel()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l4 1 12 14-2 2L4 7ZM21 3l-5 1-4 5m4 2 5-5ZM9 14l-5 6M3 15l6 6m6 0 6-6"/></svg>对战 PK</button></div>
+<div id=duelPanel hidden>
+ <div class=modes id=pkOptions><button onclick="pkSelect(0)">简单</button><button onclick="pkSelect(1)">普通</button><button onclick="pkSelect(2)">困难</button><button onclick="pkSelect(3)">好友房</button></div>
+ <p id=pkRules>90 秒拼能量，满盘停 3 秒。三消<b style='color:#b22c49'>草莓干扰</b>对手，<b style='color:#146494'>香蕉护盾</b>防干扰，<b style='color:#a94a0b'>鸡腿强化</b>得分。</p>
+ <div id=lanBox hidden>
+  <p id=lanHelp></p>
+  <div id=lanEntry hidden><input id=hostAddress autocomplete="off" autocapitalize="none" spellcheck=false inputmode=url aria-label="电脑局域网 IP 或邀请链接" placeholder="电脑 IP 或邀请链接"><a id=openLAN href="#room" referrerpolicy=no-referrer>进入局域网</a></div>
+  <div hidden id=inviteTools><input readonly id=inviteURL aria-label="好友邀请链接" onclick="this.select()"><button id=inviteCopy>复制邀请</button></div>
+  <img hidden id=inviteQR alt="好友扫码加入房间">
+  <div class=modes id=roomForm><button id=makeRoom onclick="connectRoom(false)">创建房间</button><input type=text aria-label="六位房间号" maxlength=6 inputmode=numeric id=pkCode placeholder="房间号"><button id=enterRoom onclick="connectRoom(true)">加入房间</button></div>
+  <p id=pkStatus role=status></p><button id=cancelRoom class=on hidden onclick="dropRoom()">取消等待</button>
+ </div>
+</div>
+<div id=stagePanel><section><b>选择关卡</b><span id=goalLabel></span></section>
+<div id=stagesRow></div></div>
+<div id=marathonInfo hidden><b id=personalBest></b><br>60 秒起步，普通三消加时，每组 4 金币。3、6、9 连起每组再加 1、2、3 枚，十连另奖 10 枚。满盘或超时结算。</div>
 <button id=startRun onclick="startRunNow()">开始闯关</button>
 <small id=selectTip></small>
 <details id=mixer><summary>声音设置</summary>
@@ -77,9 +304,25 @@ main>header{gap:3px;white-space:nowrap}
 <label>游戏音效<input id=fxVolume type=range min=0 max=130 step=5 value=100><output id=fxRead>100%</output></label>
 <small>音量自动保存，静音和仅音效模式优先。</small></details>
 </div></div>
-<p id=note>正在准备食物…</p><p id=guide>三连起逐组加分 · 五连补技能 · 十连疯狂进食 5 秒</p>
+<p id=note>正在准备食物…</p><p id=guide>首次取食开始充能 · 三连加分 · 十连疯狂进食 5 秒</p>
 
 
+<dialog id=buyDialog aria-labelledby=buyTitle><strong id=buyTitle>永久解锁</strong><p id=buyMessage></p><div><button onclick="buyDialog.close()">再想想</button><button class=on id=confirmBuy onclick="purchase()">确认购买</button></div></dialog>
+<dialog id="lab"  aria-label="开发测试">
+<header><strong>试吃实验室</strong><button data-do="close">返回</button></header>
+<p>改动后进入测试局，不解锁关卡，不发金币。重新选角开局可退出测试。</p>
+<section>角色<select aria-label="测试角色" id="labRole"></select><button data-do="role">切换</button></section>
+<section>增重<input id="labMass" aria-label="增重点数" type="number" min="0" step="1"><button data-do="mass">设置</button></section>
+<section>食物<select aria-label="指定食物" id="labFood"></select><button data-do="food">放入一份</button></section>
+<section><button data-do="unlimited" id="labUses"></button><button data-do="rush">最后十秒</button><button data-do="combo">模拟十连</button></section>
+<section><button data-do="win">预览过关</button><button data-do="lose">预览失败</button></section>
+<details id="labTune"><summary>当前角色技能数值</summary>
+<section>每点<input id="labCD" type="number" min="1" max="120" required aria-label="每点秒数">秒　上限<select id="labCap" aria-label="点数上限"><option>1</option><option>2</option></select></section>
+<p>应用后当前角色回到 1 点，充能重新计时。仅本次测试有效。</p>
+<section><button data-do="applyCD">应用数值</button><button data-do="fillCD">立即充满</button></section></details>
+<details><summary>本关食物概率</summary><p id="labOdds"></p></details>
+<button class="wide on" data-do="exit">退出测试并重新选角</button>
+</dialog>
 <details id=tools hidden inert><summary>试吃、表情与碰撞测试</summary>
 <nav><button onclick="mode(false)">透视上层</button><button onclick="mode(true)">遮住上层</button></nav>
 <section class="bar"><select id="menu" aria-label="试吃食物"><option value="0" >黄瓜</option><option value="1" selected>西蓝花</option><option value="2" >苹果</option><option value="3" >鸡蛋</option><option value="4" >鸡腿</option><option value="5" >薯条</option><option value="6" >汉堡</option><option value="7" >蛋糕</option></select><button onclick="sample()" class="taste">试吃</button><label><input type="checkbox" id="slow">慢放</label><span id="step"></span></section><section class=bar><select id=posepick aria-label="查看表情" onchange="ghost=null;result.hidden=true;still=Number(this.value)"><option value="-1">自动待机</option></select><label><input type=checkbox id=show>碰撞线</label><label><input type=checkbox id=numbers checked>增重点数</label></section><section class="bar"><label>脸型 <select id=shape onchange="still=-1;posepick.value='-1'"><option value="-1">随体重</option><option value="0">原图</option><option value="1">微圆</option><option value="2">圆润</option><option value="3">饱满</option><option value="4">最圆</option></select></label><label>关卡 <select id=jump onchange="shopDemo=true;level=+this.value;reset()"><option value=0>第 1 关</option><option value=1>第 2 关</option><option value=2>第 3 关</option><option value=3>第 4 关</option><option value=4>第 5 关</option><option value=5>第 6 关</option></select></label></section><small>六位角色均可选。调试跳关不保存进度。<br>碰撞引擎 Matter.js 和 poly-decomp 的许可已内嵌。</small></details></main>
@@ -135,8 +378,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 </script><script>
 function fitGame(){
- const h=window.innerHeight,w=window.innerWidth,cap=h<600?205:h<690?206:241
- document.querySelector("main").style.width=Math.floor(Math.min(w*.945,Math.max(198,(h-cap)*360/542),540))+"px"
+ const h=window.innerHeight,w=window.innerWidth,cap=h<600?218:h<690?228:241
+ document.querySelector("main").style.width=Math.floor(Math.min(w*.945,Math.max(198,(h-cap-(document.body.classList.contains("duel")?35:0))*360/542),540))+"px"
 }
 fitGame();window.addEventListener("resize",fitGame)
 if(!CanvasRenderingContext2D.prototype.roundRect){
@@ -209,13 +452,54 @@ const stages=[0,15,16,17,18]
 Object.assign(labels,{15:'微圆',16:'圆润',17:'饱满',18:'最圆',19:'委屈',20:'紧张',21:'过关',22:'超限'})
 let level=0,limit=32,reach=0,blinkUntil=0,veg=0,good=0,actualWeight=0
 const roles=[
- ['初始小琦','五连加时','开局没有技能次数。每达成五连，获得一次加时 6 秒的机会。'],
- ['愤怒小琦','怒拍餐桌','小琦越胖，拍桌越响，震动越强，食物弹得越高。'],
- ['大胃袋小琦','加时 6 秒','本局倒计时增加 6 秒'],
+ ['初始小琦','撒娇加时','向你撒个娇，本局时间增加 6 秒。'],
+ ['愤怒小琦','怒拍餐桌','最瘦时只轻弹，不换食物。越胖弹得越高，换入的食物越多。'],
+ ['大胃袋小琦','胃口大开','10 秒内每组正常三消额外 +3 点，巧克力除外。'],
  ['魔法师小琦','食物召唤术','补齐盘里热量最高的一对，自动三消。巧克力除外。'],
  ['淘气小琦','我不吃这个','点选任意一盘扔掉，不断连。再点技能取消。'],
  ['厨师小琦','黑暗料理','随机清掉盘里三份食物。吃后零增重、断连，绿脸停顿约 3 秒。']
 ]
+// Per point, in seconds. Timers use the same elapsed gameplay time as the round.
+const baseSkills=[
+ {cd:30,cap:1},{cd:24,cap:2},{cd:36,cap:1},
+ {cd:28,cap:1},{cd:16,cap:2},{cd:20,cap:2}
+]
+let tuning={},chargeMs=0,bellyMs=0,cuteUntil=0
+function config(){return tuning[role]||baseSkills[role]}
+function resetCharge(){uses=1;chargeMs=bellyMs=cuteUntil=0}
+function chargeTick(dt){
+ if(!dt)return
+ const {cd,cap}=config(),period=cd*1000
+ const old=uses,active=bellyMs>0
+ bellyMs=Math.max(0,bellyMs-dt)
+
+ if(uses<cap){
+  chargeMs+=dt
+  while(uses<cap&&chargeMs>=period){uses++;chargeMs-=period}
+  if(uses===cap)chargeMs=0
+ }
+ if(old!==uses||active!==(bellyMs>0))refreshRole()
+ else if(uses<cap||bellyMs>0)paintCharge()
+}
+function paintCharge(){
+ const {cd,cap}=config()
+ const progress=chargeMs/(cd*1000)
+ const title=roles[role][0]+'  '+(unlimited?'∞':uses+'/'+cap)
+ if(roleTitle.textContent!==title)roleTitle.textContent=title
+ const track=document.getElementById('chargeTrack')
+ track.children[1].hidden=cap===1
+ for(let i=0;i<cap;i++){
+  const full=unlimited||uses>i,percent=full?100:uses===i?Math.floor(progress*100):0
+  const bar=track.children[i].firstChild
+  const width=percent+'%'
+  if(bar.style.width!==width)bar.style.width=width
+  bar.classList.toggle('ready',full)
+ }
+ const pending=uses<cap&&!unlimited
+ const time=pending?' · '+Math.ceil(cd-chargeMs/1000)+'秒':''
+ const label=bellyMs>0&&!slam&&!end?'每组 +3 · 剩 '+Math.ceil(bellyMs/1000)+'秒':skillText.dataset.label+(end||slam||cast||choosing?'':time)
+ if(skillText.textContent!==label)skillText.textContent=label
+}
 let tongueUntil=0,cast=null,choosing=false,bubble=null
 
 function polyline(points,color,width){
@@ -234,7 +518,7 @@ function beginCast(kind,t,i){
  if(streak&&now>deadline)streak=0
  pauseClock()
  if(end)return
- choosing=false;uses--;cast={kind,t,i,at:holdAt,len:kind==='throw'?840:760}
+ choosing=false;if(!unlimited)uses--;cast={kind,t,i,at:holdAt,len:kind==='throw'?840:760}
  if(kind==='throw'){
   tray.splice(i,1);drops.splice(i,1)
   speakLine('skill')
@@ -248,6 +532,7 @@ function beginCast(kind,t,i){
  update()
 }
 function advanceCast(now){
+ if(pk&&now>=pk.until)return
  if(!cast||document.hidden||now-cast.at<cast.len)return
  const a=cast;cast=null;resumeClock()
  const at=performance.now()
@@ -295,11 +580,11 @@ function skillFx(now){
 }
 const lines=[
  {idle:['我就尝一口。','你也来一口？','蛋糕在看我。','我没偷吃呀！','先吃哪盘好呢？'],
-  skill:['等我嚼完！','再给我六秒！','这口不算晚！','来得及，再来！','等等，还没饱！']},
+  skill:['再给我六秒嘛！','求你啦～','就六秒，好嘛？','再陪我一会儿！','好不好嘛～']},
  {idle:['谁动我鸡腿了？','桌子，你老实点。','我可没生气！','快点嘛！','别让我数到三！'],
   skill:['都给我跳起来！','这桌我拍定了！','给我换一桌！','气得我拍桌！','三、二、一，砰！']},
  {idle:['刚刚是前菜吧？','甜点有专门的胃。','一盘哪够呀？','肚子在打鼓啦！','再加一碗饭！'],
-  skill:['六秒够我炫了！','加时，也加餐！','这才吃到一半！','还能再来一轮！','胃里还有空位！']},
+  skill:['十秒吃个够！','开饭啦！','这才吃到一半！','还能再来一轮！','胃里还有空位！']},
  {idle:['法杖也饿了。','咒语背到哪了？','星星，醒醒！','还差一份呀。','想变个蛋糕吗？'],
   skill:['古娜拉黑暗之神！','噔噔噔噔！','看我的无敌魔法！','嘛哩嘛哩轰！','星星落进盘子里！','缺的那份，现身！','一变二，二变三！']},
  {idle:['嘿嘿，猜猜看？','别盯着我嘛。','猫猫什么都没做。','我能挑食吗？','你看那边！'],
@@ -339,26 +624,29 @@ const pokeLines=[
  ['今晚就拿你做菜！','敢吃我的新菜吗？','你来试毒！','锅铲可不长眼！'],
  ['来，你尝尝！','这碗特意给你！','别跑，趁热吃！','吃完再给好评！']
  ]]
-let poke=null,pokeCount=0,pokeLast=-Infinity,fatMiss=0
+let pokeSlamUsed=false,poke=null,pokeCount=0,pokeLast=-Infinity,fatMiss=0
 function clearPoke(){
  if(bubble?.kind==='poke')bubble=null
  poke=null;pokeCount=0;pokeLast=-Infinity
 }
 function pokeFace(){
+ if(pk)return
  const now=performance.now()
  if(poke?.locked||end||still>=0||ghost||cast||slam||shock||choosing||!book.hidden||holdAt!==null||document.hidden||flights.some(f=>!f.landed)||!tick(now))return
  wakeAudio()
  if(now-pokeLast>=5000)clearPoke()
  const answer=!!poke?.question
  if(pokeCount>=4)pokeCount=0
- const n=answer?3:++pokeCount
+ const glare=pokeSlamUsed&&role===1&&pokeCount===3&&!answer
+ const n=answer||glare?3:++pokeCount
+ if(glare)pokeCount=0
  let question=false
  if(!answer&&n===1&&tier(actualWeight)===4){
   question=Math.random()<1/3||fatMiss>=2
   fatMiss=question?0:fatMiss+1
  }
- const line=answer?'还不都是你喂的！！！':question?'你是不是嫌我胖了？':nextLine(role,'poke'+n)
- const locked=answer||n===4,life=answer?1740:question?2900:locked?1510:1950
+ const line=glare?'手都拍疼了！':answer?'还不都是你喂的！！！':question?'你是不是嫌我胖了？':nextLine(role,'poke'+n)
+ const locked=(answer&&!pokeSlamUsed)||n===4,life=answer?1740:question?2900:locked?1510:1950
  pokeLast=lastAction=now;nextChat=now+8000
  poke={n,at:now,until:now+life,question,answer,locked}
  bubble={s:line,at:now,kind:'poke',until:now+life}
@@ -380,6 +668,7 @@ function pokeFace(){
  ][role])
 }
 function beginPokeSlam(heavy,now){
+ pokeSlamUsed=true
  const rank=heavy?4:tier(weight)
  primeSlamSound(rank);flexStart=now
  slam={start:now,at:null,rank,steps:0,comic:true,heavy,airTicks:flightSteps[rank],remaining:streak?Math.max(0,deadline-holdAt):0}
@@ -427,11 +716,16 @@ function retort(r){
  c.save()
  if(role===0||role===5){
   const bowl=role===5
-  const mid=bowl?63:27
+  const mid=bowl?(end?71:63):27
   if(bowl){
-   const w=82+5*k+9*wave
+   const w=end?72+3*wave:82+5*k+9*wave
    c.save();c.beginPath();c.rect(0,-62,360,154+22*k);c.clip()
-   c.drawImage(bowlSprite,180-w/2,mid-w/2+80*(1-k)**2,w,w);c.restore()
+   const cy=mid+80*(1-k)**2
+   if(r.win){
+    oval(180,cy+14,35,8,'#bc8851');oval(180,cy+12,35,8,'#fff3da')
+    sprite(7,180,cy-3,w*.73)
+   }else c.drawImage(bowlSprite,180-w/2,cy-w/2,w,w)
+   c.restore()
   }
   for(let i=0;i<2;i++){
    const side=i?1:-1,x=180+side*(73-(bowl?40*(1-(1-k)**2):57*k)),y=92+(mid-92+(bowl?15:0))*k
@@ -496,10 +790,37 @@ function speakLine(kind,now=performance.now()){
  bubble={s,kind,at:now,until:now+(kind==='skill'?1820:2130)}
  nextChat=now+9500+Math.random()*4000
 }
+let richRun=0,finishAt=null,tipShown=false
+const richLines=['这个好吃！','再来一盘！','甜点另有胃！','好吃到发光！','这口归我！','这火候刚好！']
+const veggieLines=['你故意的吧？','又是菜？！','肉呢？','把菜变成肉！','我才不要菜！','要不炒一下？']
+function flavor(t,now){
+ veg=t<=1?veg+1:0
+ richRun=cost[t]>=5&&t!==cocoa?richRun+1:0
+ blinkUntil=now+2000
+ if(end||shock||cast||slam||poke||roundLeft<=10000||bubble&&['skill','urgent','tip'].includes(bubble.kind))return
+ if(veg!==2&&richRun!==2&&richRun!==4)return
+ const s=veg===2?veggieLines[role]:richRun===4?'还要！还要！':richLines[role]
+ bubble={s,kind:'flavor',at:now,until:now+1600}
+ nextChat=now+6200
+}
 function dialogue(now){
- if(end||ghost||still>=0){bubble=null;return}
- if(bubble&&(now>=bubble.until||bubble.kind==='idle'&&roundLeft<=10000))bubble=null
+ if(end||ghost||still>=0){
+  bubble=null
+  if(end&&finishAt!==null&&now-finishAt<2800)balloon({s:finalWords[+end.startsWith('过关')][role],at:finishAt,until:finishAt+2800,kind:'skill'},now)
+  return
+ }
+ if(bubble&&(now>=bubble.until||['idle','flavor','tip'].includes(bubble.kind)&&roundLeft<=10000&&!urged))bubble=null
+ if(!tipShown&&!flights.length&&tray.length>=5&&now-lastAction>900&&(!bubble||bubble.kind==='idle')&&(roundLeft>10000||urged)){
+  const group=hintGroup(now,true)
+  if(group.length){
+   const s='点'+mealNames[group[0].t]+'！'
+   bubble={s,kind:'tip',at:now,until:now+1550};tipShown=true
+  }
+ }
  if(!bubble&&!poke&&now>=nextChat&&now-lastAction>=4500&&!cast&&!slam&&!choosing&&!shock&&!flights.length&&holdAt===null&&roundLeft>10000&&book.hidden&&!document.hidden)speakLine('idle',now)
+ if(!urged&&roundLeft<=10000&&ticked!==null&&!bubble&&!poke&&!shock&&!slam&&!cast&&!choosing&&holdAt===null){
+  urged=true;bubble={kind:'urgent',s:urges[role],at:now,until:now+1850}
+ }
  if(bubble)balloon(bubble,now)
 }
 function balloon({s,at,until,kind},now){
@@ -509,7 +830,7 @@ function balloon({s,at,until,kind},now){
  c.font='bold 13px "Microsoft YaHei",system-ui'
  let rows=[s]
  if(c.measureText(s).width>89){
-  let cut=({'你是不是嫌我胖了？':4,'还不都是你喂的！！！':4,'信不信我把你也吃了！':5,'信不信把你变成猪！':4,'没吃的点我干嘛？':3,'手指又不是鸡腿！':4,'盐放了几勺来着？':4,'桌子，你老实点。':3,'这桌我拍定了！':2,'加时，也加餐！':3,'今天谁来试菜？':2,'咒语背到哪了？':2,'这才吃到一半！':2,'火好像大了点。':3,'我才不吃这个！':2,'别让我数到三！':3,'古娜拉黑暗之神！':3,'看我的无敌魔法！':3,'星星落进盘子里！':4,'缺的那份，现身！':5,'一变二，二变三！':4,'甜点有专门的胃。':3,'猫猫什么都没做。':4,'盐和糖长得好像。':3})[s]||Math.ceil(s.length/2)
+  let cut=({'你是不是嫌我胖了？':4,'还不都是你喂的！！！':4,'信不信我把你也吃了！':5,'信不信把你变成猪！':4,'没吃的点我干嘛？':3,'手指又不是鸡腿！':4,'盐放了几勺来着？':4,'桌子，你老实点。':3,'这桌我拍定了！':2,'今天谁来试菜？':2,'咒语背到哪了？':2,'这才吃到一半！':2,'火好像大了点。':3,'我才不吃这个！':2,'别让我数到三！':3,'古娜拉黑暗之神！':3,'看我的无敌魔法！':3,'星星落进盘子里！':4,'缺的那份，现身！':5,'一变二，二变三！':4,'甜点有专门的胃。':3,'猫猫什么都没做。':4,'盐和糖长得好像。':3})[s]||Math.ceil(s.length/2)
   if('，！。？'.includes(s[cut]))cut++
   rows=[s.slice(0,cut),s.slice(cut)]
  }
@@ -533,6 +854,21 @@ function balloon({s,at,until,kind},now){
 
 
 function overlays(now){
+ if(!end&&!poke&&!shock&&!cast&&!slam&&role===0&&now<cuteUntil){
+  const u=1-(cuteUntil-now)/1750
+  c.save()
+  for(let i=0;i<3;i++){
+   const p=(u+i/3)%1;c.globalAlpha=Math.sin(p*Math.PI)
+   txt('♥',265+12*Math.sin(p*6),76-p*110,13+10*p,'#ed6992')
+  }
+  c.restore()
+ }
+ if(!end&&!shock&&!poke&&!slam&&bellyMs>0){
+  c.save()
+  c.fillStyle='#823719';c.beginPath();c.roundRect(265,43,83,29,14);c.fill()
+  txt('+3 · '+Math.ceil(bellyMs/1000)+' 秒',306,57,14,'#ffe492')
+  c.restore()
+ }
  skillFx(now)
  const r=reaction(now)
  if(r?.n===4)retort(r)
@@ -579,7 +915,7 @@ function cook(){
  const ids=randomPlates(tray.length)
  speakLine('skill')
  cast={kind:'cook',at:holdAt,len:850,ids,foods:ids.map(i=>tray[i])}
- uses--;streak=deadline=0;burst=null
+ if(!unlimited)uses--;streak=deadline=0;burst=null
  silenceMusic();tempo=96
  sfx([[0,310,430,1.8,.15,.17],[110,250,520,1.7,.12,.15],[225,230,620,1.8,.14,.17],[350,480,270,.6,.79,.26],[445,230,166,2,.13,.26],[532,180,236,2,.11,.21]])
  update()
@@ -699,8 +1035,324 @@ function wandEnergy(p,x,t){
 
 
 
-const levels=[60,75,90,105,120,135]
+const levels=[75,95,115,130,145,160]
 let roundLeft=90000,ticked=null,stock=[],holdAt=null
+const lab=document.getElementById('lab')
+let savedRole=0,testing=false,unlimited=false,labTaps=[],urged=false,heartNode=null
+const urges=['快喂我呀！','再慢就拍桌啦！','还能再吃一口！','快凑三个！','手速快点啦！','趁热上菜！']
+function stopHeart(){
+ if(heartNode){heartNode.stop();heartNode=null}
+}
+let pk=null,pkMode=1,pickingPK=false,roomSocket=null
+const robotNames=['简单','普通','困难']
+const localGame=location.protocol==='http:'&&location.port==='8765'
+const roomFragment=/^#room(?:=(\d{6}))?$/
+function privateHost(host){
+ const q=host.split('.')
+ if(q.length!==4||!q.every(n=>/^(0|[1-9]\d{0,2})$/.test(n)&&Number(n)<256))return false
+ const [a,b]=q.map(Number)
+ return a===10||a===192&&b===168||a===172&&b>=16&&b<=31
+}
+function roomTarget(raw){
+ const m=raw.trim().match(/^(?:http:\/\/)?([0-9.]+)(?::8765)?\/?(?:#room(?:=(\d{6}))?)?$/i)
+ return m&&privateHost(m[1])?'http://'+m[1]+':8765/#room'+(m[2]?'='+m[2]:''):''
+}
+document.getElementById('openLAN').onclick=e=>{
+ const target=roomTarget(document.getElementById('hostAddress').value)
+ if(!target){e.preventDefault();ui('pkStatus').textContent='请输入电脑窗口显示的局域网 IP 或完整邀请链接。';return}
+ e.currentTarget.href=target
+}
+document.getElementById('hostAddress').onkeydown=e=>{if(e.key==='Enter')ui('openLAN').click()}
+document.getElementById('inviteCopy').onclick=async()=>{
+ const box=ui('inviteURL')
+ box.focus();box.select();box.setSelectionRange(0,box.value.length)
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(box.value)
+  else if(!document.execCommand('copy'))throw Error()
+  ui('inviteCopy').textContent='已复制'
+ }catch{ui('inviteCopy').textContent='长按复制'}
+}
+function showInvite(code){
+ ui('pkStatus').textContent='房间号 '+code+' · 等好友加入'
+ ui('inviteURL').value=location.origin+'/#room='+code
+ ui('inviteTools').hidden=false;ui('inviteCopy').textContent='复制邀请'
+ const img=ui('inviteQR')
+ img.onerror=()=>{img.hidden=true}
+ img.hidden=false;img.src='/invite/'+code+'.svg'
+ ui('roomForm').style.display='none'
+ ui('lanHelp').textContent='好友连同一 Wi-Fi 扫码，选好角色后点「加入房间」。'
+ ui('pkStatus').scrollIntoView({block:'nearest'})
+}
+function lobbyControls(){
+ ui('lanEntry').hidden=localGame
+ ui('inviteTools').hidden=ui('inviteQR').hidden=true
+ ui('roomForm').style.display=localGame?'flex':'none'
+ ui('lanHelp').textContent=localGame?'同一 Wi-Fi 下，创建房间或输入六位房间号。双方加入后倒数 3 秒开赛。':'电脑先启动好友房，两台设备连接同一 Wi-Fi。可直接扫房主的二维码，或在下方填电脑地址。'
+}
+if(localGame){
+ for(const a of document.querySelectorAll('a[href="../"]'))a.href='https://alfredovazquez720av-ops.github.io/ajie-play/'
+}
+function chooseDuel(mode=pkMode){
+ pendingEndless=false;pickingPK=true
+ for(const id of ['storyMode','longMode'])ui(id).setAttribute('aria-pressed',false)
+ ui('pkTab').setAttribute('aria-pressed',true)
+ ui('duelPanel').hidden=false;ui('stagePanel').hidden=ui('marathonInfo').hidden=true
+ pkSelect(mode);selectHero(pendingRole)
+}
+function pkSelect(mode){
+ dropRoom();pkMode=mode
+ Array.from(ui('pkOptions').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
+ ui('lanBox').hidden=mode!==3
+ ui('startRun').hidden=mode===3
+ lobbyControls()
+ paintShop()
+}
+function paintDuelMenu(){
+ const ok=owned(pendingRole)
+ const label=ui('startRun')
+ label.disabled=!ok
+ label.textContent=ok?'挑战'+robotNames[pkMode]+'机器人':'请选择已拥有的角色'
+ ui('selectTip').textContent=ok?'对战仅限已拥有角色 · 不消耗试玩次数，不结算金币':'请选择已拥有的角色，或到闯关和无尽模式试玩。'
+ ui('makeRoom').disabled=ui('enterRoom').disabled=!ok||!!roomSocket
+}
+function dropRoom(msg=''){
+ const ws=roomSocket;roomSocket=null
+ if(ws)ws.close()
+ lobbyControls();ui('pkStatus').textContent=msg;ui('cancelRoom').hidden=true
+ if(pickingPK)paintDuelMenu()
+}
+function connectRoom(join){
+ const code=ui('pkCode').value.trim()
+ if(roomSocket||!localGame||!owned(pendingRole))return
+ if(join&&!/^[0-9]{6}$/.test(code)){ui('pkStatus').textContent='请输入六位房间号';return}
+ wakeAudio()
+ const ws=roomSocket=new WebSocket('ws://'+location.host+'/duel')
+ ui('pkStatus').textContent='正在连接…';ui('cancelRoom').hidden=false;paintDuelMenu()
+ ws.onopen=()=>ws.send(JSON.stringify({op:join?'join':'create',code,role:pendingRole}))
+ ws.onmessage=e=>{
+  if(ws!==roomSocket)return
+  const m=JSON.parse(e.data)
+  if(m.op==='room')showInvite(m.code)
+  if(m.op==='error')dropRoom(m.message)
+  if(m.op==='go')beginDuel(m)
+  if(!pk||end)return
+  if(m.op==='state')pk.rival={...pk.rival,...m.state}
+  if(m.op==='hit')receiveHit(performance.now())
+  if(m.op==='finish'){
+   pk.rival=m.other;weight=m.self.score;peak=m.self.peak
+   stopDuel()
+  }
+  if(m.op==='left')stopDuel('好友已离开')
+ }
+ ws.onclose=()=>{
+  if(ws!==roomSocket)return
+  if(pk&&!end)stopDuel('连接已断开')
+  else dropRoom('无法连接房间，请确认电脑服务仍在运行。')
+ }
+}
+function clearDuel(){
+ pk=null;dropRoom();ui('pkBar').hidden=ui('pkShade').hidden=true
+ fill.parentNode.style.background=''
+ collection.disabled=false
+ document.body.classList.remove('duel');fitGame()
+ collection.innerHTML='角色商店<small>选角色 · 换模式</small>'
+}
+function duelShuffle(a){
+ for(let i=a.length-1;i>0;i--){
+  pk.seed=(Math.imul(pk.seed,1664525)+1013904223)>>>0
+  const j=Math.floor(pk.seed/4294967296*(i+1))
+  ;[a[i],a[j]]=[a[j],a[i]]
+ }
+ return a
+}
+function beginDuel(m){
+ if(!owned(pendingRole)||bookEl.hidden)return
+ wakeAudio()
+ const now=performance.now(),start=now+(m?m.delay:3000)
+ const opponent=m?m.role:0
+ pk={lan:!!m,seed:m?m.seed:Math.floor(Math.random()*4294967296),start,until:start+90000,last:start,mode:pkMode,
+  block:0,clearing:false,shield:0,boost:0,lastSend:0,botNext:start,botEnd:0,botHot:0,botSkill:start+8000,botShield:0,botBoost:0,botPool:[],botBlock:0,
+  rival:{role:opponent,score:0,combo:0,peak:0,state:'准备'}}
+ pickingPK=testing=trial=unlimited=endless=false;tuning={};role=pendingRole;level=2
+ leaveBook()
+ document.body.classList.add('duel');fitGame()
+ ui('pkBar').hidden=false;ui('pkAvatar').src=tinyPortrait(opponent)
+ ui('pkName').textContent=m?'好友 · '+roles[opponent][0]:robotNames[pkMode]+'机器人'
+ reset();ticked=start;clockLabel()
+ ui('again').textContent='退出'
+ collection.innerHTML='<span id=selfEffect>对战中</span><small id=selfCombo>等待开始</small>';collection.disabled=true
+ ui('guide').innerHTML='<b style="color:#b22c49">草莓干扰 1.5 秒</b> · <b style="color:#146494">香蕉护盾 5 秒</b> · <b style="color:#a94a0b">鸡腿强化 5 秒</b>'
+ if(!m)pk.botNext=start+botDelay()
+ paintDuel(now)
+}
+function botDelay(){
+ const r=pk.mode
+ return [4800,3380,2310][r]*(.82+Math.random()*.4)+(Math.random()<[.26,.16,.09][r]?2400:0)
+}
+function botTurn(now){
+ const b=pk.rival
+ if(now>=pk.botEnd)b.combo=0
+ while(pk.botNext<=now&&pk.botNext<pk.until){
+  const t=pk.botNext
+  if(!pk.botPool.length)pk.botPool=[0,1,2,3,4,5,6,7,9,10,11,0,1,2,3,4,9,10,11,8]
+  let choices=Array.from({length:pk.mode+1},()=>Math.floor(Math.random()*pk.botPool.length))
+  const idx=choices.sort((a,c)=>cost[pk.botPool[c]]-cost[pk.botPool[a]])[0]
+  const food=pk.botPool.splice(idx,1)[0]
+  pk.botNext=t+botDelay()
+  if(food===cocoa){pk.botNext+=2600;b.combo=0;pk.botBlock=t+2600;continue}
+  if(t>=pk.botSkill){b.score+=8;pk.botSkill=t+30000}
+  b.combo=t<=pk.botEnd&&b.combo<10?b.combo+1:1
+  b.peak=Math.max(b.peak,b.combo)
+  b.score+=cost[food]*(t<pk.botHot?2:1)+bonusFor(b.combo)+(t<pk.botBoost?2:0)
+  pk.botEnd=t+(b.combo===10?5000:windowFor(b.combo))
+  if(b.combo===10)pk.botHot=t+5000
+  if(food===11)receiveHit(t)
+  if(food===10)pk.botShield=t+5000
+  if(food===4)pk.botBoost=t+5000
+ }
+ b.state=now<pk.botBlock?'暂停进食':now<pk.botShield?'护盾':now<pk.botBoost?'强化':now<pk.botHot?'疯狂':'进食'
+}
+function receiveHit(now){
+ if(now<pk.shield||now<pk.block||now<pk.start)return
+ pk.block=now+1500
+}
+function duelMeal(t,now){
+ if(t===11){
+  if(pk.lan&&roomSocket?.readyState===1)roomSocket.send(JSON.stringify({op:'hit'}))
+  else if(pk.botShield<=now&&pk.botBlock<=now){pk.botBlock=now+1500;pk.botNext+=1500}
+  say('草莓突袭！对方有护盾可抵挡')
+ }
+ if(t===10){pk.shield=now+5000;say('香蕉护盾 · 5 秒内抵挡草莓')}
+ if(t===4){pk.boost=now+5000;say('鸡腿强化 · 5 秒内每组额外 +2')}
+ sendDuel(true)
+}
+function sendDuel(force=false){
+ if(!pk?.lan||end||roomSocket?.readyState!==1)return
+ const now=performance.now()
+ if(!force&&now-pk.lastSend<180)return
+ pk.lastSend=now
+ const state=pk.clearing?'清盘':now<pk.block?'被干扰':shock?'不适':now<pk.shield?'护盾':now<pk.boost?'强化':bellyMs?'胃口大开':frenzyLeft(now)?'疯狂':'进食'
+ roomSocket.send(JSON.stringify({op:'state',score:weight,peak,combo:streak,state}))
+}
+function paintDuel(now){
+ const o=pk.rival
+ if(ui('selfEffect')){
+  const left=Math.max(pk.shield,pk.boost)-now
+  ui('selfEffect').textContent=end?'对战结束':pk.clearing?'清盘中':now<pk.block?'被干扰':left>0?(pk.shield>=pk.boost?'护盾 ':'强化 ')+Math.ceil(left/1000)+' 秒':'我方状态'
+  ui('selfCombo').textContent=end?'最高 '+peak+' 连':now<pk.start?'准备中':streak+' 连 · '+(shock?'不适':bellyMs?'胃口大开':frenzyLeft(now)?'疯狂':'正常')
+ }
+ ui('pkScore').textContent=o.score+' 点'
+ ui('pkState').textContent=o.combo+' 连 · '+o.state
+ const tag=end?'我方':now<pk.shield?'护盾':now<pk.boost?'强化':'我方'
+ mass.textContent=tag+' '+weight+' 点'
+ const percent=weight+o.score?100*weight/(weight+o.score):50
+ fill.style.width=marker.style.left=percent+'%'
+ fill.parentNode.style.background='#e79069'
+ const pre=now<pk.start,locked=now<pk.block,done=now>=pk.until
+ ui('pkShade').hidden=end||!(pre||locked||done)
+ if(!ui('pkShade').hidden)ui('pkNotice').textContent=pre?'准备  '+Math.ceil((pk.start-now)/1000):done?'正在结算…':(pk.clearing?'满盘清空 ':'草莓干扰 ')+(Math.ceil((pk.block-now)/100)/10).toFixed(1)+' 秒'
+}
+function duelTick(now){
+ if(end||!pk)return false
+ if(now<pk.start){paintDuel(now);return false}
+ const dt=Math.max(0,Math.min(now,pk.until)-pk.last)
+ pk.last+=dt;roundLeft=Math.max(0,pk.until-pk.last);ticked=pk.last
+ if(dt)chargeTick(dt)
+ if(pk.clearing&&now>=pk.block){pk.clearing=false;tray=[];drops=[];refreshRole()}
+ if(!pk.lan)botTurn(Math.min(now,pk.until))
+ if(now>=pk.until){
+  if(!pk.lan)stopDuel()
+  else if(now>pk.until+5000)stopDuel('连接已断开')
+  else {paintDuel(now);clockLabel()}
+  return false
+ }
+ sendDuel();paintDuel(now);clockLabel()
+ return now>=pk.block
+}
+function quitDuel(){
+ if(!pk||end)return
+ if(confirm('退出本局对战？')){stopDuel('已退出');showBook()}
+}
+function stopDuel(message=''){
+ if(!pk||end)return
+ const o=pk.rival,d=weight-o.score||peak-o.peak
+ end=message||(d>0?'过关！':d<0?'惜败':'平局')
+ pk.message=message;pk.boost=pk.shield=pk.block=0;cuteUntil=0;streak=0
+ dropRoom();ui('pkShade').hidden=true
+ cast=slam=shock=burst=null;flights=[];choosing=false;holdAt=null;clearPoke()
+ shakeTime=0;cv.style.transform='';stopSlamSound();stopHeart();silenceMusic()
+ if(!message)roundLeft=0
+ update();finish()
+}
+function finishDuel(){
+ finishAt=performance.now()
+ const won=end==='过关！'
+ if(won)victory()
+ result.hidden=false
+ outcome.textContent=pk.message||(won?'你赢啦！':end)
+ reason.textContent='我方 '+weight+' 点 · 对方 '+pk.rival.score+' 点'
+ ui('earnings').textContent='最高连击 '+peak+' 比 '+pk.rival.peak
+ ui('resultShop').hidden=true
+ next.textContent='返回对战大厅'
+}
+
+function labelStage(){
+ if(pk){lvl.textContent='PK';return}
+ if(endless){lvl.textContent=testing?'测试 · 无尽':'无尽';return}
+ lvl.textContent=(testing?'测试 · ':'第 ')+(level+1)+' 关'
+}
+lvl.onclick=()=>{
+ if(pk)return
+ const now=performance.now()
+ labTaps=labTaps.filter(t=>now-t<2000);labTaps.push(now)
+ if(labTaps.length<5)return
+ labTaps=[]
+ if(!bookEl.hidden||end||slam||cast||shock||poke?.locked||flights.length||burst||choosing){
+  say('等动作结束再试哦');return
+ }
+ pauseClock()
+ if(end)return
+ silenceMusic()
+ labRole.replaceChildren(...roles.map(([name],i)=>new Option(name,i)))
+ labRole.value=role
+ labCD.value=config().cd;labCap.value=config().cap
+ if(!labFood.length)mealNames.forEach((name,i)=>labFood.add(new Option(name,i)))
+ labMass.max=limit-1;labMass.value=weight
+ labUses.textContent='无限技能 '+(unlimited?'开':'关')
+ lab.querySelector('[data-do=exit]').hidden=!testing
+ const {bad,high,low}=batchCounts()
+ labOdds.textContent='每批 20 组，初始和补货共用配方。高热量 '+high*5+'%，低热量 '+low*5+'%，巧克力 '+bad*5+'%。单批会波动。高热量每种 '+high+'%（鸡腿、薯条、汉堡、蛋糕、米饭），低热量每种约 '+(low*5/6).toFixed(2)+'%（黄瓜、西蓝花、苹果、鸡蛋、香蕉、草莓）。'
+ lab.showModal()
+}
+lab.oncancel=e=>{e.preventDefault();lab.close();resumeClock()}
+lab.onclick=e=>{
+ const action=e.target.dataset.do
+ if(!action)return
+ if(action==='applyCD'&&!labCD.reportValidity())return
+ if(action==='mass'&&(!labMass.reportValidity()||labMass.value===''))return
+ lab.close();resumeClock()
+ if(action==='close')return
+ if(action==='exit'){showBook();selectHero(savedRole);return}
+ if(!testing){savedRole=role;runGold=0}
+ testing=true;labelStage()
+ const now=performance.now()
+ if(action==='role'){richRun=veg=0;role=+labRole.value;resetCharge();clearPoke();bubble=null}
+ if(action==='applyCD'){tuning[role]={cd:+labCD.value,cap:+labCap.value};resetCharge();say('已调整 '+roles[role][0]+' 的充能')}
+ if(action==='fillCD'){uses=config().cap;chargeMs=0}
+ if(action==='mass')actualWeight=weight=+labMass.value
+ if(action==='unlimited'){unlimited=!unlimited;say(unlimited?'无限技能已开启':'已恢复原有技能次数')}
+ if(action==='rush'){roundLeft=10000;ticked=now;lastPulse=Infinity;urged=false;bubble=null}
+ if(action==='food'){
+  tick(now,true);placeFood(+labFood.value,now,false)
+ }
+ if(action==='combo'){
+  tick(now,true);streak=peak=10;comboStart=now;deadline=frenzyUntil=now+5000
+  burst={n:10,start:now,life:1040};frenzyChord()
+ }
+ if(action==='win'){actualWeight=weight=limit;end='过关！'}
+ if(action==='lose'){roundLeft=0;ticked=now;tick(now)}
+ update()
+}
 function clockLabel(){
  const seconds=Math.ceil(roundLeft/1000)
  const label=(ticked===null?'限时 ':'剩余 ')+seconds+' 秒'
@@ -710,26 +1362,31 @@ function clockLabel(){
  score.style.color=seconds<=10?'#be3220':'#205b4d'
 }
 function tick(now,start=false){
+ if(pk)return duelTick(now)&&holdAt===null
  if(end||holdAt!==null)return false
  if(ticked===null&&!start)return true
- if(ticked!==null)roundLeft=Math.max(0,roundLeft-Math.max(0,now-ticked))
+ if(ticked!==null){
+  const dt=Math.min(roundLeft,Math.max(0,now-ticked))
+  roundLeft-=dt;chargeTick(dt)
+ }
  ticked=Math.max(now,ticked||0)
  clockLabel()
  if(roundLeft>0)return true
  end='时间到啦';choosing=false;if(shock){shock=null;flights=[];stopSlamSound()}streak=0;burst=null;update();return false
 }
 function pauseClock(){
+ stopHeart()
  const now=performance.now()
  if(holdAt===null&&tick(now))holdAt=now
 }
 function resumeClock(afterSlam=false){
- if(poke?.locked||cast||holdAt===null||!book.hidden||document.hidden||slam)return
+ if(lab.open||poke?.locked||cast||holdAt===null||!book.hidden||document.hidden||slam)return
  const now=performance.now()
  lastAction=now;if(ticked!==null)ticked=now
  if(shock&&shock.at!==null)shock.at+=now-holdAt
- if(streak&&!slam)deadline+=now-holdAt
- if(frenzyUntil>holdAt)frenzyUntil+=now-holdAt
- if(streak)comboStart+=now-holdAt
+ if(streak&&!slam&&!pk)deadline+=now-holdAt
+ if(!pk&&frenzyUntil>holdAt)frenzyUntil+=now-holdAt
+ if(streak&&!pk)comboStart+=now-holdAt
  if(!afterSlam&&burst)burst.start+=now-holdAt
  if(!afterSlam)for(const f of flights)f.start+=now-holdAt
 
@@ -739,8 +1396,107 @@ function resumeClock(afterSlam=false){
 document.addEventListener('visibilitychange',()=>document.hidden?pauseClock():resumeClock())
 
 const thumbs=[];let role=0,highest=0,complete=false,charm=false,shopDemo=false
-const roleKey='foodmatch-progress-v4',lastLevel=levels.length-1
-const heroKey='foodmatch-hero-v1'
+// Public playtest release. Keep test saves separate from regular currency.
+const infiniteGold=true
+const saveKey=key=>infiniteGold?'foodmatch-goldtest-v1:'+key:key
+const roleKey=saveKey('foodmatch-progress-v4'),lastLevel=levels.length-1
+if(infiniteGold){
+ document.title='减肥大作战 · 无限金币测试版'
+ document.body.classList.add('goldTest')
+ document.getElementById('wallet').innerHTML='<i class="coin"></i><span id="balance">∞</span>金币<small>测试版</small>'
+ document.getElementById('buyTitle').textContent='测试版解锁'
+ document.getElementById('confirmBuy').textContent='确认解锁'
+}
+const storeKey=saveKey('foodmatch-wallet-v1'),prices=[0,1200,800,2000,500,1600]
+let endless=false,pendingEndless=false,trial=false,runGold=0,paid=false,receipt='',buying=-1
+const ui=id=>document.getElementById(id)
+function readWallet(){
+ const blank={coins:0,owned:[0],days:{},cleared:[],best:0}
+ try{
+  const raw=localStorage.getItem(storeKey)
+  if(raw===null)return blank
+  const data=JSON.parse(raw)
+  if(Number.isSafeInteger(data.coins)&&data.coins>=0&&Array.isArray(data.owned)&&data.owned.includes(0)&&data.days&&Array.isArray(data.cleared)&&Number.isSafeInteger(data.best))return data
+ }catch{}
+ return {...blank,blocked:true}
+}
+let wallet=readWallet()
+function writeWallet(next){
+ if(next.blocked)return false
+ try{localStorage.setItem(storeKey,JSON.stringify(next));wallet=next;return true}catch{return false}
+}
+function today(){const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
+function owned(i){return wallet.owned.includes(i)}
+function availableToday(i){return wallet.days[i]!==today()}
+function confirmPurchase(){
+ wallet=readWallet()
+ const i=pendingRole
+ if(owned(i)||(!infiniteGold&&wallet.coins<prices[i])){paintShop();return}
+ buying=i
+ ui('buyMessage').textContent=infiniteGold?'用无限金币解锁'+roles[i][0]+'？仅在测试版生效，正式存档不受影响。':'花 '+prices[i]+' 金币永久解锁'+roles[i][0]+'？购买后剩 '+(wallet.coins-prices[i])+' 金币。'
+ ui('buyDialog').showModal()
+}
+function purchase(){
+ const i=buying;buying=-1;ui('buyDialog').close()
+ wallet=readWallet()
+ if(i<1||i!==pendingRole||owned(i)||(!infiniteGold&&wallet.coins<prices[i])){paintShop();return}
+ const ok=writeWallet({...wallet,coins:infiniteGold?wallet.coins:wallet.coins-prices[i],owned:wallet.owned.concat(i)})
+ paintShop()
+ ui('selectTip').textContent=ok?(infiniteGold?'测试版已解锁':'已永久解锁')+roles[i][0]+'！':'未能保存，购买未完成。'
+}
+function chooseMode(mode){
+ dropRoom();pickingPK=false
+ ui('pkTab').setAttribute('aria-pressed',false);ui('duelPanel').hidden=true;ui('startRun').hidden=false
+ pendingEndless=mode
+ ui('storyMode').setAttribute('aria-pressed',!mode)
+ ui('longMode').setAttribute('aria-pressed',mode)
+ ui('stagePanel').hidden=mode;ui('marathonInfo').hidden=!mode
+ selectHero(pendingRole)
+}
+function paintShop(){
+ const i=pendingRole,locked=!owned(i),canTry=availableToday(i)
+ ui('balance').textContent=infiniteGold?'∞':wallet.coins
+ ui('personalBest').textContent='无尽最高 '+wallet.best+' 点'
+ Array.from(heroGrid.children).forEach((el,r)=>{
+  const label=el.querySelector('em')
+  label.textContent=owned(r)?'已拥有':prices[r]+' 金币'
+  label.classList.toggle('owned',owned(r))
+ })
+ const price=prices[i],short=infiniteGold?0:price-wallet.coins,buy=ui('buyHero')
+ buy.hidden=!locked;buy.disabled=short>0
+ buy.textContent=infiniteGold?'无限金币解锁 · '+roles[i][0]:short>0?'还差 '+short+' 金币解锁 · 去无尽赚金币':'永久解锁 · '+price+' 金币'
+ const start=ui('startRun')
+ start.disabled=locked&&!canTry
+ const mode=pendingEndless?'无尽挑战':'第 '+(pendingLevel+1)+' 关'
+ start.textContent=locked?(canTry?'免费试玩一局 · '+mode:'今日已试玩，明天再来'):(opening||end?'开始':'重新开局 · ')+(pendingEndless?'无尽挑战':(opening||end?'闯关 · ':'')+mode)
+ const first=wallet.cleared.includes(pendingLevel)?'本关已领首通奖励':'首次通关奖励 50 金币'
+ ui('selectTip').textContent=wallet.blocked?'存档暂时不可用，无法购买或领奖。':locked?'每个未解锁角色每天可免费试玩一局。':!opening&&!end?'重新开局会放弃本局，返回可继续。':pendingEndless?'每 5 组加时减少 0.5 秒，最低每组加 0.5 秒。':first+' · 未拥有的角色可试玩'
+ if(pickingPK)paintDuelMenu()
+ if(infiniteGold&&!wallet.blocked){
+  if(locked)ui('selectTip').textContent='测试版可直接解锁，刷新后仍保留。'
+  else if(opening&&!pickingPK&&!pendingEndless)ui('selectTip').textContent='无限金币测试版 · 角色和进度独立保存'
+ }
+}
+function timeGift(){return Math.max(500,3000-500*Math.floor(count/5))}
+function settleCoins(){
+ if(pk||paid||!end)return
+ paid=true
+ if(testing){receipt='测试局 · 不发金币';return}
+ wallet=readWallet()
+ const first=!endless&&end.startsWith('过关')&&!wallet.cleared.includes(level)
+ const reward=endless?runGold:first?50:0
+ if(!endless&&!first)return
+ const nextWallet={...wallet,coins:wallet.coins+reward}
+ if(endless)nextWallet.best=Math.max(wallet.best,weight)
+ if(first)nextWallet.cleared=wallet.cleared.concat(level)
+ receipt=writeWallet(nextWallet)?(first?'首通 ':'本局 ')+'+'+reward+' 金币 · 余额 '+(infiniteGold?'∞':wallet.coins):'金币未能保存，请检查本地存储'
+}
+function restartRun(){
+ if(pk){showBook();return}
+ if((trial||endless)&&!testing){showBook();return}
+ reset()
+}
+const heroKey=saveKey('foodmatch-hero-v1')
 let pendingRole=0,pendingLevel=0,opening=true
 const bookEl=document.getElementById('book')
 const backGame=document.getElementById('backGame')
@@ -748,10 +1504,11 @@ const heroGrid=document.getElementById('entries')
 const stagesRow=document.getElementById('stagesRow')
 function loadProgress(){
  try{const saved=Number(localStorage.getItem(heroKey))
- if(Number.isInteger(saved)&&saved>=0&&saved<roles.length)role=saved}catch{}
+ if(Number.isInteger(saved)&&owned(saved))role=saved}catch{}
  try{
   let raw=localStorage.getItem(roleKey)
   if(raw===null){
+   if(infiniteGold)return
    const old=Number(localStorage.getItem('foodmatch-progress-v3'))
    if(!Number.isInteger(old)||old<1||old>7)return
    // Old fourth level maps to the new fourth. Later saves follow the character.
@@ -765,36 +1522,133 @@ function loadProgress(){
  }catch{}
 }
 function unlock(){
- if(shopDemo)return
+ if(pk||testing||shopDemo||endless)return
  highest=Math.max(highest,Math.min(lastLevel,level+1))
  if(level===lastLevel)complete=true
  try{localStorage.setItem(roleKey,String(complete?levels.length:highest))}catch{}
 }
 
+let cafeWall=null
+function bakeryScene(){
+ const panel=document.createElement('canvas')
+ panel.width=720;panel.height=320
+ const g=panel.getContext('2d');g.scale(2,2)
+ const rect=(x,y,w,h,color,r=0)=>{
+  g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()
+ }
+ const dot=(x,y,r,color)=>{g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+ const line=(path,color,width=1)=>{g.strokeStyle=color;g.lineWidth=width;g.stroke(new Path2D(path))}
+ const cut=(path,color)=>{g.fillStyle=color;g.fill(new Path2D(path))}
+ const wash=(y,h,a,b)=>{const grad=g.createLinearGradient(0,y,0,y+h);grad.addColorStop(0,a);grad.addColorStop(1,b);return grad}
+ rect(0,0,360,160,wash(0,160,'#f7ca9f','#ffefd5'))
+ for(let x=0;x<360;x+=18)rect(x,0,8,155,'#fff6eb45')
+ // Window, soft leaves outside and a pair of café curtains.
+ rect(57,-11,246,165,'#ca8960',29)
+ rect(61,-8,238,161,'#fff4d6',28)
+ rect(66,-4,228,151,wash(0,140,'#b4dfeb','#fffbdd'),24)
+ g.save();g.beginPath();g.roundRect(66,-4,228,151,24);g.clip()
+ for(let i=0;i<24;i++){
+  const x=70+(i*81)%225
+  dot(x,104+22*Math.sin(i*4),11+i%9,['#b8d793','#e1eab8','#a6cb9b','#ffda99'][i%4])
+ }
+ for(let i=0;i<3;i++){
+  const x=72+i*95,y=i===1?50:25
+  for(let j=0;j<3;j++)dot(x+j*10,y+Math.cos(j*3)*3,11-j,'#fffdf6ce')
+ }
+ cut('M124 0L72 118H88L140 0ZM147 0L95 118H102L154 0ZM279 0L227 118H254L306 0Z','#ffffff38')
+ for(let x of [120,235]){rect(x,0,7,150,'#d7aa71');rect(x,0,5.5,150,'#fff5d0')}
+ rect(66,57,228,7,'#d7aa71');rect(66,57,228,5,'#fff7dc')
+ for(let i=0;i<2;i++){
+  g.save();if(i){g.translate(360,0);g.scale(-1,1)}
+  cut('M55 -3H105Q105 35 75 70L91 143H55Z','#f6a08c')
+  cut('M62 -3H92Q93 24 71 66L78 143H62Z','#dc7269')
+  rect(63,65,17,6,'#ffd798',3);g.restore()
+ }
+ g.restore()
+ // Pastry counter shelves.
+ for(let side=0;side<2;side++){
+  g.save()
+  if(side){g.translate(360,0);g.scale(-1,1)}
+  for(let y of [65,119]){
+   rect(-4,y+4,66,7,'#95512e3d',3);rect(-4,y,66,7,'#b8794e',2);rect(-4,y,66,3,'#ecc390',2)
+   for(let i=0;i<2;i++){
+    const x=i*26+2
+    if((i+side)%2===0&&y===65){
+     rect(x,y-27,21,27,'#b88156',6)
+     rect(x+1,y-26,19,25,'#fdf0d2',6)
+     rect(x+2,y-20,17,18,i?'#c45c46':'#ebaa55',4)
+     rect(x+1,y-28,19,5,'#934e35',2);rect(x+4,y-23,3,15,'#ffffff85',2)
+     dot(x+11,y-12,5,'#fff0d5');dot(x+11,y-12,2,'#d88953')
+    }else if(y===119&&i===side){
+     for(let j=-2;j<=2;j++){
+      g.save();g.translate(x+11,y-14);g.rotate(.45*j)
+      g.fillStyle=j%2?'#70955d':'#99b15f';g.beginPath();g.ellipse(0,-9,4,10,0,0,7);g.fill();g.restore()
+     }
+     rect(x+2,y-15,18,15,'#d66e50',4);rect(x,y-16,22,4,'#ffae7c',2)
+    }else{
+     for(let j=0;j<3;j++){
+      const py=y-7*(j+1)
+      rect(x+1,py,21,7,['#e99884','#eeba67','#92bca1'][(side+j)%3],4)
+      rect(x+1,py+3,21,1.6,'#fff8dd',1)
+     }
+    }
+   }
+  }
+  g.restore()
+ }
+ for(let x of [44,316]){
+  rect(x-1,0,2,14,'#9c663f')
+  dot(x,22,9,'#fff2b2');dot(x,23,5,'#fffef0')
+  rect(x-4,10,8,7,'#935532',3)
+  cut('M'+(x-15)+' 21 q3-11 15-10 q12-1 15 10Z','#4c9281')
+  rect(x-16,20,32,3,'#27685d',1.5)
+  const glow=g.createRadialGradient(x,25,4,x,25,26);glow.addColorStop(0,'#fff8c888');glow.addColorStop(1,'#fffaba00')
+  dot(x,25,26,glow)
+ }
+ rect(0,0,360,160,'#fff6e54a')
+ return panel
+}
+function skillBadge(i){
+ const symbols=[
+  '<path fill="currentColor" d="M12 21 3 12C-3 5 7-1 12 6c5-7 15-1 9 6Z"/>',
+  '<path fill="currentColor" d="M13 1 3 14h7l-1 9 12-14h-8l3-8Z"/>',
+  '<path d="M3 13q0 8 9 8t9-8ZM8 9q-3-2 0-6m5 6q-3-2 0-6m5 6q-3-2 0-6"/>',
+  '<path d="m3 21 10-10M15 2l2.5 4 4.5.6-3.5 3 .9 4.4-4.4-2-4 2 .7-4.5-3.2-3L13 6ZM2 7h4M4 5v4"/>',
+  '<path d="M6 17Q12 8 18 17q1 6-6 4-7 2-6-4Z" fill="currentColor"/><g fill="currentColor"><circle cx="4" cy="10" r="2"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="20" cy="10" r="2"/></g>',
+  '<path d="M5 17V12Q-2 10 3 5 5 3 8 5 12-2 16 5 24 2 22 10L19 12V21H5ZM5 17H19M10 13V9m4 4V9"/>'
+ ]
+ return '<span class=badge aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+symbols[i]+'</svg></span>'
+}
+
 function tinyPortrait(i){
  if(thumbs[i])return thumbs[i]
  let old=role;role=i
- c.save();c.fillStyle='#f9f7f2';c.fillRect(100,-62,160,156);c.restore()
- c.save();c.translate(180,62);c.scale(.369,.369);fittingPortrait(0,i===0?6:0);if(i===1)strongFace(640,0,0);costume(i);c.restore()
+ c.save();c.clearRect(100,-62,160,156);c.restore()
+ c.save();c.translate(180,62);c.scale(.369,.369);fittingPortrait(0,0);if(i===1)strongFace(640,0,0);costume(i);c.restore()
  let can=document.createElement('canvas');can.width=144;can.height=144
  can.getContext('2d').drawImage(cv,211,0,298,295,0,0,144,144)
  role=old
  return thumbs[i]=can.toDataURL()
 }
 function selectHero(i){
+ if(roomSocket)return
  if(!Number.isInteger(i)||i<0||i>=roles.length)return
  pendingRole=i
  Array.from(heroGrid.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
- document.getElementById('description').innerHTML='<b>'+roles[i][1]+'</b><div>'+roles[i][2]+'</div>'
+ document.getElementById('description').innerHTML='<b><span>每点 '+baseSkills[i].cd+' 秒 · 上限 '+baseSkills[i].cap+'</span>'+(pickingPK&&i===0?'撒娇加分':roles[i][1])+'</b><div>'+(pickingPK&&i===0?'对战时撒娇直接加 8 点，不延长对局。':roles[i][2])+'</div>'
+ paintShop()
 }
 function selectLevel(i){
  if(!Number.isInteger(i)||i<0||i>highest||i>lastLevel)return
  pendingLevel=i
  Array.from(stagesRow.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
  document.getElementById('goalLabel').textContent='第 '+(i+1)+' 关 · 目标 +'+levels[i]+' 点'
- document.getElementById('startRun').textContent=(opening?'开始闯关':'重新开局')+' · 第 '+(i+1)+' 关'
+ paintShop()
 }
 function showBook(first=false){
+ if(pk&&!end){quitDuel();return}
+ const againPK=!!pk
+ if(againPK){clearDuel();first=true}
  if(poke?.locked)return
  clearPoke()
  if(!bases.length||shock||slam||cast||end&&result.hidden)return
@@ -803,24 +1657,43 @@ function showBook(first=false){
  document.querySelector('main > header').inert=true
  backGame.hidden=first
  const link=document.getElementById('lobbyLink');if(link)link.hidden=!first
- heroGrid.innerHTML=roles.map((r,i)=>'<button onclick="selectHero('+i+')"><img alt="" src="'+tinyPortrait(i)+'"><b>'+r[0]+'</b></button>').join('')
+ heroGrid.innerHTML=roles.map((r,i)=>'<button onclick="selectHero('+i+')"><span class=portrait><img alt="" src="'+tinyPortrait(i)+'">'+skillBadge(i)+'</span><b>'+r[0]+'</b><em></em></button>').join('')
  const lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>'
  stagesRow.innerHTML=levels.map((v,i)=>'<button aria-label="第 '+(i+1)+' 关" '+(i>highest?'disabled':'')+' onclick="selectLevel('+i+')">'+(i>highest?lock:i+1)+'</button>').join('')
  document.getElementById('selectTip').textContent=first?(highest<lastLevel?'通关解锁下一关，所选角色可一路闯关。':'六关均可选，所选角色可一路闯关。'):'重新开局会清空本局进度，点返回可继续。'
- selectHero(role);selectLevel(first?highest:Math.min(level,highest))
+ wallet=readWallet()
+ selectHero(role);selectLevel(first?highest:Math.min(level,highest));chooseMode(endless)
+ const invite=roomFragment.exec(location.hash)
+ if(againPK||first&&invite)chooseDuel(againPK?pkMode:3)
+ if(first&&!againPK&&localGame&&invite?.[1]){
+  ui('pkCode').value=invite[1];ui('pkStatus').textContent='已填入房间号，点击加入房间。'
+  history.replaceState(null,'',location.pathname+'#room')
+ }
 }
 function leaveBook(){
  bookEl.hidden=true;opening=false
  document.querySelector('main > header').inert=false
 }
 function closeBook(){
+ dropRoom()
  if(opening)return
  leaveBook();resumeClock()
 }
 function startRunNow(){
+ if(pickingPK){if(pkMode<3)beginDuel(null);return}
+ clearDuel()
  wakeAudio()
  if(bookEl.hidden||pendingLevel>highest)return
- level=pendingLevel;role=pendingRole;shopDemo=false
+ wallet=readWallet()
+ const i=pendingRole
+ if(!owned(i)){
+  if(!availableToday(i)){paintShop();return}
+  if(!writeWallet({...wallet,days:{...wallet.days,[i]:today()}})){
+   ui('selectTip').textContent='无法保存试玩次数，请检查本地存储。';return
+  }
+ }
+ trial=!owned(i);endless=pendingEndless
+ testing=unlimited=false;tuning={};level=pendingLevel;role=i;shopDemo=false
  try{localStorage.setItem(heroKey,String(role))}catch{}
  leaveBook();reset()
 }
@@ -847,16 +1720,26 @@ function musicLevel(now){
  return streak<10&&(holdAt===null?now:holdAt)<=deadline?streak:0
 }
 let streak=0,deadline=0,shakeTime=0,uses=0,burst=null,drops=[]
-const shakeByTier=[.6,.8,1,1.2,1.4]
-// Keep tier 3 identical to the original motion and sound.
-const liftByTier=[.82,.91,1,1.12,1.24]
-const impactByTier=[.56,.76,1,1.33,1.75]
-const flightSteps=[15,15,16,19,22]
+const shakeByTier=[.08,.58,1.13,1.54,2.02]
+// The first tier preserves the layout. Stronger hits bring in more hidden food.
+const liftByTier=[.085,.55,1.09,1.25,1.42]
+const impactByTier=[.56,.86,1.09,1.43,1.83]
+const flightSteps=[8,17,18,21,20]
+const landingTime=[.14,.55,.55,.70,1]
+function softSlam(){return slam&&!slam.comic&&slam.rank<2}
+function slamDelta(){
+ if(!slam||slam.comic||slam.at===null||slam.rank<3||slam.steps<slam.airTicks)return 1
+ const fall=slam.steps-slam.airTicks
+ // Slow the actual physics near the apex, then accelerate into the landing.
+ const slow=slam.rank===4
+ const u=Math.min(1,fall/(slow?50:24))
+ return slow?.19+.81*u*u:.54+.46*u
+}
 const windup=370,dropTicks=48
 let slam=null,drum=null,voices=[],impactClips=[],swingClip
 // Generate the same dry, close wood impact for WebView and the preview movie.
 function soundSamples(hit,rate=44100,rank=2){
- const lag=hit?(flightSteps[rank]-16)/60:0
+ const lag=hit?landingTime[rank]-.45:0
  const pcm=new Float32Array(Math.ceil(rate*(hit?1.08+Math.max(0,lag):.37)))
  let seed=4623,lo=0,soft=0
  const tau=Math.PI*2
@@ -884,7 +1767,7 @@ function soundSamples(hit,rate=44100,rank=2){
     const a=t-.45-lag-j*.037-.019*Math.sin(j*9)
     if(a<0||a>.14)continue
     const freq=235+(j*131)%337
-    v+=.16*(1-j*.045)*Math.min(1,a*660)*Math.exp(-46*a)*(.52*lo+Math.sin(tau*a*freq)+.42*Math.sin(tau*a*freq*2.27))
+    v+=(rank===0?.018:rank===1?.08:.16)*(1-j*.045)*Math.min(1,a*660)*Math.exp(-46*a)*(.52*lo+Math.sin(tau*a*freq)+.42*Math.sin(tau*a*freq*2.27))
    }
   }
   // Only the wood impact changes gain. The tumbling taps keep their level.
@@ -1056,6 +1939,7 @@ const tune=[76,0,79,81,0,79,76,0,72,0,76,0,74,72,0,0,
  79,0,76,0,72,74,76,0,81,0,79,76,0,72,0,0,
  74,0,77,0,76,0,74,71,72,0,0,0,0,0,0,0]
 function musicTick(){
+ if(lab.open)return
  if(!drum||drum.state!=='running'||soundMode>=2||shock||end||document.hidden||!bookEl.hidden)return
  const now=drum.currentTime
  if(nextBeat<now)nextBeat=now+.015
@@ -1093,7 +1977,7 @@ function playClip(clip){
  try{
   const node=drum.createBufferSource();node.buffer=clip;node.connect(mixBus||drum.destination)
   voices.push(node);node.onended=()=>{voices=voices.filter(v=>v!==node);node.disconnect()}
-  node.start()
+  node.start();return node
  }catch{}
 }
 function primeSlamSound(rank){
@@ -1122,20 +2006,37 @@ function shakeEnvelope(q,amplitude){return Math.exp(-q/152)*amplitude}
 function hitTable(now){
  slam.at=shakeTime=now;flexStart=now;slam.amplitude=shakeByTier[slam.rank]
  playClip(impactClips[slam.rank])
- if(slam.comic)return
+ if(slam.comic||slam.rank===0)return
  for(const b of balls){
   Matter.Sleeping.set(b,false)
+  const lateral=[.035,.46,1.05,1.1,1.15][slam.rank]
   const dir=b.position.x>180?-1:1
-  Matter.Body.setVelocity(b,{x:(Math.random()-.5)*8+dir*1.7,y:(-21-Math.random()*5)*liftByTier[slam.rank]})
-  Matter.Body.setAngularVelocity(b,(Math.random()-.5)*.50)
+  Matter.Body.setVelocity(b,{x:((Math.random()-.5)*8+dir*1.7)*lateral,y:(-21-Math.random()*5)*liftByTier[slam.rank]})
+  Matter.Body.setAngularVelocity(b,(Math.random()-.5)*.50*lateral)
  }
- say('砰！食物全弹起来了！')
+ say(slam.rank===1?'咚！换几样尝尝！':'砰！食物全弹起来了！')
+}
+// On a light hit, exchange only the top edge of the pile, behind the awning.
+function rotateTop(){
+ const rising=balls.filter(b=>slam.front.has(b)&&b.bounds.max.y<shutter)
+ const reserve=mix(balls.filter(b=>!slam.front.has(b)&&b.bounds.max.y<shutter))
+ const {Body}=Matter
+ for(const a of mix(rising).slice(0,7)){
+  const i=reserve.findIndex(b=>b.t!==a.t)
+  if(i<0)break
+  const b=reserve.splice(i,1)[0],p={...a.position},v={...a.velocity}
+  Body.setPosition(a,b.position);Body.setPosition(b,p)
+  Body.setVelocity(a,b.velocity);Body.setVelocity(b,v)
+  for(const item of [a,b])item.positionImpulse.x=item.positionImpulse.y=0
+ }
 }
 function redeal(){
  // Re-order the same bodies behind the opaque counter. Keep the actual shapes, counts and tray intact.
  const front=mix(balls.filter(b=>slam.front.has(b))),back=mix(balls.filter(b=>!slam.front.has(b)))
- const lead=back.splice(0,Math.min(17,back.length))
- const tail=mix(front.concat(back))
+ // Put progressively more hidden pieces in the first rows to land.
+ const quota=[0,7,13,21,back.length][slam.rank]
+ const lead=back.splice(0,quota)
+ const tail=front.concat(back)
  // Prefer a playable group matching the tray when possible.
  const types=mix([...new Set([...tray,...balls.map(b=>b.t)])])
  const held=t=>tray.filter(x=>x===t).length
@@ -1146,7 +2047,7 @@ function redeal(){
   const from=lead.some(b=>b.t===combo)?lead:tail
   picked.push(from.splice(from.findIndex(b=>b.t===combo),1)[0])
  }
- const deck=lead.concat(tail)
+ const deck=mix(lead.concat(tail.splice(0,Math.max(0,slam.front.size-lead.length-picked.length)))).concat(tail)
  for(let i=0;i<picked.length;i++)deck.splice(Math.min(deck.length,1+i*4),0,picked[i])
  const {Body,Sleeping}=Matter
  Matter.Engine.clear(engine);Composite.setModified(engine.world,true,false,false)
@@ -1167,20 +2068,14 @@ function slamStep(){
   if(n>=airTicks+dropTicks)finishPoke()
   return
  }
- // Keep the last row moving behind the counter on gentler slams.
- if(slam.rank<2&&n>=airTicks-7&&n<airTicks){
-  const remaining=airTicks-n
-  for(const b of balls){
-   const gap=b.bounds.max.y-shutter+10
-   if(gap<=0)continue
-   const vy=-gap/remaining-1.8
-   if(b.velocity.y>vy)Matter.Body.setVelocity(b,{x:b.velocity.x,y:vy})
-  }
+ if(n===airTicks){
+  if(slam.rank===1)rotateTop()
+  if(slam.rank>=2)redeal()
  }
- if(n===airTicks)redeal()
- if(n===airTicks+33)engine.gravity.y=1
- if(n>=airTicks+dropTicks){
-  engine.gravity.y=1;const carry=slam.remaining;slam=null;resumeClock(true);if(streak)deadline=performance.now()+carry;refreshRole();say('重新落桌，继续凑三份！')
+ const settle=[26,64,airTicks+dropTicks,airTicks+dropTicks+7,airTicks+dropTicks+28][slam.rank]
+ if(n===settle-15)engine.gravity.y=1
+ if(n>=settle){
+  engine.gravity.y=1;const carry=slam.remaining;slam=null;resumeClock(true);if(streak&&!pk)deadline=performance.now()+carry;refreshRole();say('继续凑三份！')
  }
 }
 function slamPose(now){
@@ -1245,7 +2140,7 @@ function clapFX(pose){
 function slamSign(now){
  if(!slam)return
  const t=slam.at===null?-1:Math.max(0,now-slam.at)
- const msg=t<0?'更加愤怒！':t<435?'砰！':'重新落桌'
+ const msg=t<0?'更加愤怒！':softSlam()?(slam.rank?'咚！':'咚…'):t<435?'砰！':slam.steps<landingTime[slam.rank]*60?'飞起来啦！':'重新落桌'
  c.save();c.translate(180,162)
  const size=t<0?1.03:t<435?1+.18*Math.sin(Math.min(1,t/170)*Math.PI):.93
  c.scale(size,size);c.rotate(t<0?-.035:t<435?-.08:0)
@@ -1257,26 +2152,31 @@ function slamSign(now){
 
 
 function resetSkills(){
- clearPoke();fatMiss=0
+ clearPoke();fatMiss=0;pokeSlamUsed=false
  tongueUntil=0;cast=bubble=null;choosing=false;nextChat=performance.now()+4500
  frenzyUntil=peak=comboStart=0
  shock=null
  stopSlamSound();slam=null;collection.disabled=false
  streak=deadline=shakeTime=turnAt=0;flexStart=-Infinity
- uses=role?1:0;charm=false;burst=null;drops=[]
+ resetCharge();charm=false;burst=null;drops=[]
  cv.style.transform=''
 }
 function ability(){
  if(cast||poke?.locked)return
  clearPoke()
- if(shock||end||!bases.length||!uses||!book.hidden||charm||slam)return
+ if(shock||end||!bases.length||(!unlimited&&!uses)||!book.hidden||charm||slam)return
  if(!tick(performance.now()))return
  lastAction=performance.now()
  if(role===1){
   if(!balls.length)return
   startSlam();speakLine("skill")
- }else if(role===2||role===0){
-  roundLeft+=6000;speakLine('skill');say('胃口大开！时间 +6 秒')
+ }else if(role===0){
+  cuteUntil=performance.now()+1750
+  if(pk){weight+=8;actualWeight=weight;say('撒娇成功！能量 +8');sendDuel(true)}
+  else{roundLeft+=6000;speakLine('skill');say('撒娇成功！时间 +6 秒')}
+ }else if(role===2){
+  if(bellyMs>0)return
+  bellyMs=10000;speakLine('skill');say('胃口大开！10 秒内每组额外 +3 点')
  }else if(role===3){
   const t=pairFood();if(t>=0)beginCast('magic',t,tray.length);return
  }else if(role===4){
@@ -1285,16 +2185,26 @@ function ability(){
  }else{
   cook();return
  }
- uses--;update()
+ if(!unlimited)uses--;update()
 }
 function refreshRole(){
- roleTitle.textContent=roles[role][0]
- skillText.textContent=choosing?'取消扔食物':cast?'技能发动中':slam?'怒拍餐桌 · 拍桌中':charm?'魔法就绪 · 余 '+uses+' 次':uses?roles[role||2][1]+' ×'+uses:role?'次数用完 · 五连补充':'五连获得加时'
- power.disabled=!!poke?.locked||role===5&&tray.length<3||!!cast||role===3&&pairFood()<0||role===4&&!tray.length||!!shock||!!end||!uses||charm||!!slam;collection.disabled=!!poke?.locked||!!cast||!!shock||!!slam
- power.classList.toggle('rookie',!role&&!uses)
- power.title=roles[role][2]
- if(role===5&&uses&&!cast&&!shock&&tray.length<3)skillText.textContent='还需放 '+(3-tray.length)+' 份 · 黑暗料理'
- if(role===3&&uses&&!cast&&pairFood()<0)skillText.textContent='需一对非巧克力食物 ×'+uses
+ const available=unlimited||uses>0
+ const needPair=role===3&&pairFood()<0,needTray=role===4&&!tray.length,needThree=role===5&&tray.length<3
+ let label=roles[role][1]
+ if(role===0)label=pk?'撒娇 +8点':'撒娇 +6秒'
+ if(role===1)label=['轻弹不换位','局部换位','半桌重排','大幅重排','整桌翻腾'][tier(weight)]
+ if(role===2)label='胃口大开 +3'
+ if(needPair)label='需一对非巧克力'
+ if(needTray)label='先放食物'
+ if(needThree)label='还需放 '+(3-tray.length)+' 份'
+ if(choosing)label='取消扔食物'
+ if(cast)label='技能发动中'
+ if(slam)label=slam.comic?'戳脸彩蛋 · 不耗技能':'怒拍餐桌 · 拍桌中'
+ skillText.dataset.label=label
+ power.disabled=!!poke?.locked||needThree||!!cast||needPair||needTray||!!shock||!!end||!available||charm||!!slam||bellyMs>0
+ collection.disabled=!!pk||!!poke?.locked||!!cast||!!shock||!!slam
+ power.title=roles[role][2]+' 每点 '+config().cd+' 秒，上限 '+config().cap+' 点。'
+ paintCharge()
 }
 function match(t,now){
  if(t===cocoa){
@@ -1306,26 +2216,31 @@ function match(t,now){
  }
  const hot=frenzyLeft(now)>0
  streak=streak&&streak<10&&now<=deadline?streak+1:1
+ const gift=endless?timeGift():0
+ const earned=endless?4+Math.floor(streak/3)+(streak===10?10:0):0
+ if(endless){roundLeft+=gift;if(!testing)runGold+=earned}
  peak=Math.max(peak,streak);comboStart=now;count++
  deadline=now+(streak===10?5000:windowFor(streak))
  const mult=(hot?2:1)*(charm?2:1);charm=false
  const bonus=bonusFor(streak)
- const gain=cost[t]*mult+bonus
+ const extra=role===2&&bellyMs>0?3:0
+ const gain=cost[t]*mult+bonus+extra+(pk&&now<pk.boost?2:0)
  burst=streak>=3?{n:streak,start:now,life:streak===10?1040:560}:null
  weight+=gain
- if(streak===5)uses++
+ // Combos affect score only. Skill points come from elapsed time.
  const xs=tray.flatMap((n,i)=>n===t?[30+i*50]:[])
 
  drops=drops.filter((v,i)=>tray[i]!==t);tray=tray.filter(n=>n!==t)
  queueBite(t,xs,now,1)
  const multiplier=mult>1?' ×'+mult:''
- say(mealNames[t]+multiplier+'  共 +'+gain+' 点'+(bonus?'（含连击 +'+bonus+'）':'')+(streak===5?' 技能 +1':''))
- if(weight>=limit){end='过关！';unlock()}
+ if(endless)say(mealNames[t]+' +'+gain+' 点 · +'+gift/1000+' 秒'+(testing?' · 测试局':' · +'+earned+' 金币'))
+ else say(mealNames[t]+multiplier+'  共 +'+gain+' 点'+(bonus?'（含连击 +'+bonus+'）':'')+(extra?' 胃口 +3':''))
+ if(pk)duelMeal(t,now)
+ if(!pk&&!endless&&weight>=limit){end='过关！';unlock()}
  else if(streak===10){frenzyUntil=now+5000;frenzyChord()}
 }
 function nextPrize(n){
  if(n===9)return '下一组 +8 · 进疯狂模式'
- if(n===4)return '下一组 +3 · 技能 +1'
  return n===1?'再消两组开始加分':'下一组额外 +'+bonusFor(n+1)+' 点'
 }
 function hotPanel(now,box,left){
@@ -1345,14 +2260,14 @@ function hotPanel(now,box,left){
 }
 function comboClock(now,remain,box){
  if(poke?.locked&&!slam){txt(poke.answer?'她好像生气了…':roles[role][0],180,155,19,'#ffd99e');txt('计时暂停',180,180,12,'#fff3dd');return}
- if(cast){txt(cast.kind==='cook'?'黑暗料理 · 翻炒中':cast.kind==='throw'?'我不吃这个！':'食物召唤术',180,155,21,'#ffdf98');txt('计时暂停',180,180,12,'#fff1d1');return}
+ if(cast){txt(cast.kind==='cook'?'黑暗料理 · 翻炒中':cast.kind==='throw'?'我不吃这个！':'食物召唤术',180,155,21,'#ffdf98');txt(pk?'对战继续计时':'计时暂停',180,180,12,'#fff1d1');return}
  if(shock){reactionPanel(now,box);return}
  if(slam){slamSign(now);return}
  const hot=frenzyLeft(now)
  if(hot>0){hotPanel(now,box,hot);return}
  if(!streak||end||ghost||streak>=10||now>deadline){
-  const title=ghost?'试吃时间':end?(weight>=limit?'体重达标！':end):roles[role][0]
-  const sub=ghost?'不计入进度':end?'已消除 '+count+' 组':ticked===null?'高热量 '+(55-level*5)+'% · 巧克力 '+(5+5*Math.floor(level/2))+'%':'还差 '+(limit-weight)+' 点 · 选数字大的食物'
+  const title=pk?(end?'对战结束':roles[role][0]):ghost?'试吃时间':end?(!endless&&weight>=limit?'体重达标！':end):roles[role][0]
+  const sub=pk?'对战中 · '+(weight===pk.rival.score?'比分持平':(weight>pk.rival.score?'领先 ':'落后 ')+Math.abs(weight-pk.rival.score)+' 点'):ghost?'不计入进度':end?'已消除 '+count+' 组':endless?'下组 +'+timeGift()/1000+' 秒 · 最佳 '+wallet.best+' 点':ticked===null?'高热量 '+(55-level*5)+'% · 巧克力 '+(5+5*Math.floor(level/2))+'%':'还差 '+(limit-weight)+' 点 · 选数字大的食物'
   txt(title,180,151,19,'#fff0d1');txt(sub,180,177,12,'#ffdfa8')
   for(let k of [-1,1]){txt('✦',180+k*116,152,15,'#ebbb76');txt('✧',180+k*133,174,11,'#f5d6a5')}
   return
@@ -1375,7 +2290,7 @@ function comboClock(now,remain,box){
  const b=bonusFor(streak)
  txt(streak+' 连击'+(b?'  +'+b:''),166,151,20,'#ffdd90')
  txt(nextPrize(streak),166,177,12,'#fff7df')
- txt('还差',296,150,12,'#add2bd');txt((limit-weight)+' 点',296,173,15,'#ffedbf')
+ txt(pk?'对手':endless?'下组加时':'还差',296,150,12,'#add2bd');txt(pk?pk.rival.score+' 点':endless?'+'+timeGift()/1000+' 秒':(limit-weight)+' 点',296,173,15,'#ffedbf')
  box(98,189,136,3,1.5,'#16352d');box(98,189,Math.max(3,136*p),3,1.5,ink)
 }
 function sparkle(x,y,r,col){
@@ -1409,7 +2324,12 @@ function tableware(now){
  wood.addColorStop(0,'#815039');wood.addColorStop(.07,'#bb7e54');wood.addColorStop(1,'#955a3c')
  c.fillStyle=wood;c.fillRect(0,402,360,78)
  c.fillStyle='#f7c996';c.fillRect(0,402,360,3)
- for(let j=0;j<4;j++)stroke([[0,419+j*17],[180,411+j*18],[360,420+j*17]],'#6e3e2929',1)
+ for(let j=0;j<12;j++)stroke([[0,408+j*7],[130,411+j*7],[220,407+j*7],[360,409+j*7]],j%2?'#6e3e2929':'#ffda9929',1)
+ c.save();c.fillStyle='#713f2c66';c.beginPath();c.roundRect(4,411,352,62,18);c.fill()
+ c.strokeStyle='#f4c488';c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.roundRect(7,414,346,56,16);c.stroke();c.restore()
+ const free=7-tray.length
+ const warning=!end&&free<=2&&free>0
+ const rim=free===1?'#dc3428':'#f6b509'
  for(let i=0;i<7;i++){
   const x=30+i*50,age=now-drops[i],active=age>=0&&age<325
   const pop=active?Math.sin(age/325*Math.PI*3)*Math.pow(1-age/325,1.35):0
@@ -1419,13 +2339,20 @@ function tableware(now){
    c.shadowBlur=10;c.shadowColor='#71fff2'
    oval(0,0,24.7,20.4,'#71fff2');c.shadowBlur=0
   }
-  oval(0,5,23,18,'#56351f66')
+  oval(0,6,23.5,18.5,'#4f231e7a')
   c.scale(1+.06*pop,1-.09*pop)
   oval(0,2,23,18,'#bfa486');oval(0,0,23,18,'#fffdf1')
-  oval(0,-1,21.5,16.2,held?'#f3af50':'#82b9ac');oval(0,-1,20.4,15.2,'#fffaf1')
+  oval(0,-1,21.5,16.2,held?'#f3af50':'#5fb097');oval(0,-1,20.4,15.2,'#fffaf1')
   let inside=c.createLinearGradient(0,-13,0,13);inside.addColorStop(0,'#d4c5b2');inside.addColorStop(.29,'#eee3d4');inside.addColorStop(1,'#fffdf6')
   oval(0,-1,16.4,11.8,inside)
   stroke([[-16,-10],[-12,-14],[-5,-14]],'#fff',1.5)
+  if(warning&&!held){
+   c.save()
+   if(free===1)c.globalAlpha=.80+.20*Math.sin((holdAt??now)*.007)
+   c.strokeStyle=rim;c.lineWidth=3.5;c.beginPath();c.ellipse(0,0,22,17,0,0,Math.PI*2);c.stroke()
+   oval(0,0,17,12,free===1?'#ffd4be':'#ffeb95')
+   txt('!',0,0,18,free===1?'#ac2117':'#895000');c.restore()
+  }
   if(held){
    oval(0,2,13,6,'#75432633')
    c.translate(0,-7-6*pop);c.scale(1+.13*pop,1+.2*pop)
@@ -1437,13 +2364,19 @@ function tableware(now){
 }
 
 // Each batch carries 20 triples. Shuffle within each energy class.
+function batchCounts(){
+ const difficulty=pk?2:endless?Math.min(5,Math.floor(count/10)):level
+ const bad=1+Math.floor(difficulty/2),high=11-difficulty
+ return {bad,high,low:20-high-bad}
+}
 function batch(){
- const bad=1+Math.floor(level/2),high=11-level
+ const {bad,high,low}=batchCounts()
+ const shuffle=pk?duelShuffle:mix
  const types=Array(bad).fill(cocoa)
- for(const [pool,total] of [[[0,1,2,3,10,11],20-high-bad],[[4,5,6,7,9],high]]){
-  for(let n=0;n<total;n+=pool.length)types.push(...mix([...pool]).slice(0,Math.min(pool.length,total-n)))
+ for(const [pool,total] of [[[0,1,2,3,10,11],low],[[4,5,6,7,9],high]]){
+  for(let n=0;n<total;n+=pool.length)types.push(...shuffle([...pool]).slice(0,Math.min(pool.length,total-n)))
  }
- return mix(types.flatMap(t=>[t,t,t]))
+ return shuffle(types.flatMap(t=>[t,t,t]))
 }
 function arrange(){
  stock=batch()
@@ -1483,7 +2416,17 @@ function withoutBeret(stage,n){
  c.restore()
 }
 
+const cafeBeret=new Path2D('M-54 -64C-47 -85 -31 -106 -12 -112Q0 -116 9 -114C39 -107 56 -87 56 -59Q55 -52 49 -48L48 -18Q43 2 51 34L56 53H-50Q-39 12 -48 -13L-50 -50Q-58 -55 -54 -64Z')
+const cafeHair=new Path2D('M-50 -84Q0 -115 50 -84L49 -20Q44 -1 51 26L58 57H-53Q-39 11 -49 -17Z')
 function fittingPortrait(stage,n){
+ c.save()
+ c.scale(1/.369,1/.369)
+ c.clip(role?cafeHair:cafeBeret)
+ c.scale(.369,.369)
+ drawCafePortrait(stage,n)
+ c.restore()
+}
+function drawCafePortrait(stage,n){
  if(hairRoles.includes(role))return withoutBeret(stage,n)
  if(!role)return drawPortrait(stage,n)
  c.save();c.scale(1/.369,1/.369)
@@ -1532,7 +2475,7 @@ function drawHand(i,t,up,pose){
  c.clip(grip[j]);c.drawImage(portraits[13+j],0,0,480,480)
  c.strokeStyle='#ad6958';c.lineWidth=6;c.stroke(grip[j]);c.restore()
 }
-function tier(w){return Math.min(4,Math.floor(w*5/levels[level]))}
+function tier(w){return Math.min(4,Math.floor(w*5/(pk||endless?160:levels[level])))}
 const bases=[],masks=new Map()
 function newFrame(){
  let a=document.createElement('canvas');a.width=576;a.height=480;return a
@@ -1696,26 +2639,39 @@ function cover(){
  const wood=c.createLinearGradient(0,92,0,226)
  wood.addColorStop(0,'#76412c');wood.addColorStop(1,'#b97648')
  c.fillStyle=wood;c.fillRect(0,91,360,135)
- box(8,103,344,114,6,'#663b2b');box(13,104,334,108,5,'#24463e')
+ box(7,102,346,114,8,'#763923');box(10,104,340,111,7,'#edae70')
+ const slate=c.createLinearGradient(0,107,0,215)
+ slate.addColorStop(0,'#1a453a');slate.addColorStop(.48,'#256054');slate.addColorStop(1,'#174438')
+ box(13,106,334,107,6,slate)
+ c.save();c.strokeStyle='#ffde9959';c.lineWidth=.8;c.setLineDash([3,3])
+ c.beginPath();c.roundRect(17,111,326,98,6);c.stroke();c.restore()
  for(let i=0;i<21;i++){c.fillStyle='#ffffff06';c.fillRect(17+i*16,111,7,99)}
- c.fillStyle='#492b20';c.fillRect(0,118,360,6)
+ c.fillStyle='#492b2040';c.fillRect(0,118,360,6)
  for(let i=0;i<12;i++){
   let x=i*30,red=i%2===0
-  c.fillStyle=red?'#e77d62':'#fff1d3';c.beginPath();c.moveTo(x,94);c.lineTo(x+30,94);c.lineTo(x+30,114);c.arc(x+15,114,15,0,Math.PI);c.closePath();c.fill()
-  c.fillStyle=red?'#bf5944':'#edd1a4';c.fillRect(x,109,30,3)
+  const awning=c.createLinearGradient(0,94,0,129)
+  awning.addColorStop(0,red?'#ffad8c':'#fffae9');awning.addColorStop(.55,red?'#f16c60':'#fff1cd');awning.addColorStop(1,red?'#d95247':'#ffde9f')
+  c.fillStyle=awning;c.beginPath();c.moveTo(x,94);c.lineTo(x+30,94);c.lineTo(x+30,114);c.arc(x+15,114,15,0,Math.PI);c.closePath();c.fill()
+  c.fillStyle=red?'#ae433c':'#dbb77c';c.fillRect(x,109,30,2)
+  c.fillStyle='#ffffff52';c.fillRect(x+2,96,2,11)
+  c.beginPath();c.arc(x+15,114,12,.1,Math.PI-.1);c.strokeStyle='#fff2ce80';c.lineWidth=1;c.stroke()
  }
  box(0,90,360,8,2,'#a3613e');box(0,90,360,4,2,'#f2c383')
  comboClock(now,remain,box)
  if(!frenzyLeft(now)||shock||slam){
-  box(20,196,320,17,8,'#142d29')
+  box(23,193,314,16,8,'#11382e')
   if(streak&&!end&&!ghost&&!slam){
    for(let i=1;i<=10;i++){
     const x=30+(i-.5)*30,lit=i<=streak
     const color=i===10?'#ffba47':i===5?'#deacff':i===3?'#73eac3':'#ffeac0'
-    box(x-12,201,24,7,3,lit?color:'#35554e')
-    if([3,5,10].includes(i))sparkle(x,204.5,5.5,lit?'#fffce1':color)
+    box(x-12,198,24,7,3,lit?color:'#35554e')
+    if([3,5,10].includes(i))sparkle(x,201.5,5.5,lit?'#fffce1':color)
    }
-  }else for(let i=0;i<6;i++)txt('⌄',50+i*52,now<turnAt?203:201,13,now<turnAt?'#ffdd93':'#8fb19e')
+  }else for(let i=0;i<10;i++){
+   const x=45+i*30
+   if(i===2||i===4||i===9)sparkle(x,201,5,i===9?'#f7c35f':'#8ac9aa')
+   else box(x-10,198,20,6,3,'#35675a')
+  }
  }
  box(0,216,360,10,2,'#a36545');box(0,216,360,4,2,'#efc994')
 }
@@ -1847,6 +2803,56 @@ function drawSteam(){
  c.lineWidth=1.6;c.strokeStyle='#d69e79';c.lineCap='round';c.stroke()
 }
 
+const finalWords=[
+ ['差点就吃完了…','下把我来！','我还没吃饱…','咒语念反了？','这把不算！','我再练练火候…'],
+ ['撑到扣不上啦！','我就说能赢！','还能吃一桌！','满分魔法！','嘿嘿，赢啦！','主厨请你尝尝！']
+]
+// The result card stays usable while the character reacts above the counter.
+function finale(ms,win){
+ if(finishAt===null)return null
+ const u=(ms-finishAt)/2000
+ if(u<0||u>=1)return null
+ const k=Math.min(1,u*7,(1-u)*5),wave=Math.sin(u*Math.PI*4),hop=Math.abs(wave)
+ const tilt=win?[.12,.04,.08,-.12,.19,-.07]:[-.13,.09,.04,.15,-.18,.10]
+ const rise=win?[5,9,6,4,8,3]:[-4,2,-6,-2,1,-5]
+ return {u,k,wave,hop,win,tilt:k*tilt[role]*(role===1?wave:1),dy:-k*rise[role]*(.45+.55*hop)}
+}
+function finaleProps(a){
+ const {u,k,wave,hop,win}=a
+ c.save();c.globalAlpha=k
+ if(role===0){
+  if(win){
+   for(let j=0;j<3;j++){
+    const p=(u*1.6+j/3)%1
+    c.globalAlpha=k*Math.sin(p*Math.PI)
+    txt('♥',259+Math.sin(5*p+j)*13,65-100*p,15+5*p,'#df6271')
+   }
+  }else retort(a)
+ }else if(role===1){
+  if(!win)pokeMarks({...a,n:3})
+ }else if(role===2){
+  const px=267+wave*8,py=win?24-18*hop:24+u*57
+  sprite(win?6:4,px,py,36*k)
+  if(win)for(let j=0;j<3;j++)sparkle(px+Math.cos(6*u+j*2.1)*26,py+Math.sin(6*u+j*2.1)*26,5*k,'#eda431')
+ }else if(role===3){
+  const [x,y]=handWithWand(u)
+  if(win){
+   aura(x,y,18*k)
+   for(let j=0;j<6;j++)sparkle(x+Math.cos(j*1.05+u*6)*25,y+Math.sin(j*1.05+u*6)*25,5*k,'#a477ea')
+  }else for(let j=0;j<3;j++){
+   const p=(u*2+j/3)%1
+   oval(x+12*Math.sin(p*3+j),y-32*p,4+p*7,4+p*8,'#92879f88')
+  }
+ }else if(role===4){
+  const p=4*u*(1-u)
+  c.translate(265+wave*16,win?77-p*102:5+80*u);c.rotate(7*u)
+  sprite(11,0,0,32*k)
+ }else{
+  retort(a)
+  if(win)for(let side of [-1,1])sparkle(180+side*54,38+wave*5,7*k,'#eca727')
+ }
+ c.restore()
+}
 function face(ms,f){
  const rx=reaction(ms),pose=slamPose(ms),mood=pose||rx?null:excitement(ms)
  const t=ms/1000,u=f?flightAge(f,ms)-.13:-1
@@ -1860,7 +2866,15 @@ function face(ms,f){
  let win=end.startsWith('过关')
  if(mood&&!f&&!end)n=mood.rank===10?11:mood.rank>=5&&Math.cos(mood.phase*.48)>.41?21:12
  if(urgent&&!f)n=20
+ if(!end&&!f&&!rx&&!shock&&ms<cuteUntil)n=cuteUntil-ms>800?12:21
+ const ending=finale(ms,win)
  if(end&&!f)n=win?21:19
+ if(ending){
+  if(role===4&&ending.u<.7)n=win?43:12
+  if(role===2&&win&&ending.hop>.68)n=1
+  if(role===1&&!win)n=ending.hop>.7?11:12
+  if(role===5&&!win&&ending.u<.44)n=9
+ }
  if(still>=0){n=still;if(n>=15&&n<=18)stage=n-14}
  if(f)n=u<.25?(roundLeft<=10000&&u<.14?20:12):u<.61?1:u<.715?5:u<.855?2:u<1.005?7:u<1.155?8:6
  if(pose&&!f)n=pose.press>.32?11:0
@@ -1898,13 +2912,18 @@ function face(ms,f){
   if(rx.n===3)y+=rx.k*3
   if(rx.n===4&&role===2)y-=15*rx.k
  }
+ if(ending)y+=ending.dy
+ if(!end&&!pose&&!rx&&!shock&&!cast&&bubble?.kind==='flavor'&&richRun>=2)y-=Math.abs(Math.sin((ms-bubble.at)/140))*Math.min(7,richRun*1.7)
  target={x,y:y+6}
- c.fillStyle='#f9f7f2';c.fillRect(0,-62,360,162)
+ if(!cafeWall)cafeWall=bakeryScene()
+ c.drawImage(cafeWall,0,-62,360,160)
  c.save();c.translate(x,y)
  if(rx){
   const z=rx.n===1?1:rx.n===2?1-.055*rx.k:rx.n===3?1+.09*rx.k:role===2?1+.48*rx.k*(rx.u<.4?Math.min(1,rx.u*3.8):Math.max(0,1-(rx.u-.4)*3)):1
   c.scale(z,z);c.rotate(rx.n===1?-.17*rx.k:rx.n===2?.045*rx.k:0)
  }
+ if(!end&&!f&&!rx&&!shock&&ms<cuteUntil)c.rotate(.15*Math.sin((cuteUntil-ms)/1750*Math.PI))
+ if(ending)c.rotate(ending.tilt)
  if(mood)c.rotate(Math.sin(mood.phase*.63)*mood.intensity*.065);else if(still<0&&!f)c.rotate(n===22?Math.sin(t*11)*.035:Math.sin(t*1.4)*.012)
  if(mood&&mood.rank>=8&&!f){const zoom=1+.035*(mood.rank-7);c.scale(zoom,zoom)}
  c.scale(.369,.369)
@@ -1924,27 +2943,47 @@ function face(ms,f){
   }
  }else if((role===1||slam?.comic)&&!shock&&(!mood||mood.rank<5))strongFace(ms,stage,n,!!end||n===21);else if(mood&&mood.rank>=3)happyFace(mood,n,stage);costume(role)
  c.restore()
- c.fillStyle='#f5e6cd';c.fillRect(0,94,360,309)
+ c.fillStyle='#f8e6c7';c.fillRect(0,94,360,309)
+ c.fillStyle='#d9a66d23'
+ for(let n=0;n<360;n+=32)c.fillRect(n,226,16,176)
+ for(let n=226;n<402;n+=32)c.fillRect(0,n,360,16)
+ const shade=c.createLinearGradient(0,226,0,247)
+ shade.addColorStop(0,'#6a331744');shade.addColorStop(1,'#783f1500')
+ c.fillStyle=shade;c.fillRect(0,226,360,21)
  c.fillStyle='#ae764f';c.fillRect(0,90,360,6)
  const pump=mood&&mood.rank>=9?(mood.rank===9?.32+.06*Math.sin(mood.phase):.6+.2*Math.sin(mood.phase)):0
  if(!pose||pose.lift<=.18)arms(pump?{lift:pump}:pose);cover();clapFX(pose);for(let i=0;i<2;i++){
+ if(ending){
+  if(role===5||role===0&&!win||role===3&&i===1)continue
+  if(role===1){
+   const h=ending.k*(win?.61+.22*ending.hop:.19+.09*ending.wave)
+   if(h>.14){paintedFist(i,h);continue}
+  }
+ }
  if(rx?.n===4&&(role===0||role===5||role===3&&i===1))continue
  if(cast&&cast.kind==='magic'&&i===1)continue
  if(cast&&cast.kind==='throw'&&i===1&&ms-cast.at<278)continue
  if(pose&&pose.lift>.18){paintedFist(i,pose.lift);continue}
  if(pump){pumpFist(i,pump);continue}
  let lift=f?2*Math.sin(Math.min(u/.61,1)*Math.PI):win?5*Math.abs(Math.sin(t*6)):Math.pow(Math.max(0,Math.cos(t*2+i*3)),10)*3
+ if(!end&&!f&&!pose&&!rx&&!cast&&!shock&&bubble?.kind==='idle'&&i===1){
+  const elapsed=ms-bubble.at
+  if(elapsed>=0&&elapsed<600)lift+=25*Math.sin(Math.PI*elapsed/300)**2
+ }
+ if(ending&&role===0&&win&&i===1)lift+=22*ending.k*(1+ending.wave)
+ if(ending&&role===4)lift+=22*ending.k*(1+(i?1:-1)*ending.wave)
  if(mood&&mood.rank>=7)lift+=mood.intensity*(12+12*Math.sin(mood.phase+i*Math.PI)+8*mood.kick)
  drawHand(i,t,lift,pose)
  }
  for(let k of [-1,1]){
- txt('✦',180+k*116,0+Math.sin(t*1.8+k)*6,14,'#d8aa63')
- txt('✧',180+k*132,22,10,'#d8aa63')}
+ txt('✦',180+k*95,0+Math.sin(t*1.8+k)*6,12,'#fff3bc')
+ txt('✧',180+k*92,22,10,'#fff7dc')}
+ if(ending)finaleProps(ending)
  if(mood&&mood.rank>=3)cheer(mood,x,y)
  if(end&&!f&&win)for(let i=0;i<15;i++)txt('✦',12+(i*47%334),-55+(t*45+i*41)%150,9,['#e0b650','#ed9573','#88b293'][i%3])
 }
-function hintGroup(now){
- if(poke||cast||choosing||now-lastAction<3000||end||shock||slam||ghost||holdAt!==null||document.hidden||!book.hidden)return []
+function hintGroup(now,urgent=false){
+ if(poke||cast||choosing||(!urgent&&bubble?.kind!=='tip'&&now-lastAction<3000)||end||shock||slam||ghost||holdAt!==null||document.hidden||!book.hidden)return []
  const visible=balls.filter(b=>b.position.y>shutter+5&&b.position.y<400&&Matter.Query.point(balls,b.position)[0]===b)
  let best=[],value=-1
  for(let t=0;t<cost.length;t++){
@@ -1963,7 +3002,7 @@ function rushEffects(now){
    lastPulse=roundLeft
    if(drum&&soundMode!==3){
     if(!heartClip)heartClip=renderLayers([[0,185,144,.46,.05,.32],[0,110,260,.52,.08,.12],[155,155,168,.46,.05,.24],[155,90,310,.46,.06,.09]])
-    playClip(heartClip)
+    heartNode=playClip(heartClip)
    }
   }
   const pulse=Math.exp(-(lastPulse-roundLeft)/160)
@@ -1999,12 +3038,17 @@ function drawpile(now=performance.now()){
 c.save();c.beginPath();c.rect(0,limited?shutter:98,360,402-(limited?shutter:98));c.clip()
  for(let b of balls){
  let {x,y}=b.position,A=art[b.t],spin=0
+ if(slam&&slam.rank===0&&!slam.comic&&slam.at!==null){
+  // A tiny bounce without touching the board or changing the pickable set.
+  const u=Math.min(1,slam.steps/14)
+  y-=4*u*(1-u)*(3+b.id%3)
+ }
  if(slam?.comic&&slam.at!==null){
   const u=slam.steps/(slam.airTicks+dropTicks),seed=(b.id%11)/10
   const q=Math.min(1,u/(.74+.09*seed)),p=4*q*(1-q)
   const bounce=Math.max(0,(u-.74-.09*seed)/(.26-.09*seed))
-  y-=([192,205,228,286,344][slam.rank]*(.92+.16*seed)*p+Math.sin(Math.PI*bounce)*16)
-  x+=(seed-.5)*44*p;spin=(seed-.5)*3*p
+  y-=([5,62,248,308,366][slam.rank]*(.92+.16*seed)*p+Math.sin(Math.PI*bounce)*(slam.rank===0?1:16))
+  const power=[.03,.32,1,1,1][slam.rank];x+=(seed-.5)*44*p*power;spin=(seed-.5)*3*p*power
  }
  c.save();c.translate(x,y);c.rotate(b.angle+spin)
  c.globalAlpha=1
@@ -2012,7 +3056,17 @@ c.save();c.beginPath();c.rect(0,limited?shutter:98,360,402-(limited?shutter:98))
  c.restore()
  if(show.checked)for(let part of b.parts.slice(b.parts.length>1?1:0)){
  c.beginPath();for(let v of part.vertices)c.lineTo(v.x,v.y);c.closePath();c.strokeStyle='#0e315f';c.lineWidth=.7;c.stroke()}
- if(!show.checked&&numbers.checked&&y>=shutter+1){x+=8;y+=6;disk(x,y,7,b.t===cocoa?'#713845':'#184736e8');txt(cost[b.t],x,y,10,'white')}
+ if(!show.checked&&numbers.checked&&y>=shutter+1){
+  if(pk&&(b.t===11||b.t===10||b.t===4)){
+   const hue=b.t===11?'#d13958':b.t===10?'#2c80b6':'#df7517'
+   c.save();c.translate(x-9,y-8)
+   disk(0,0,6.9,'#fff8da');disk(0,0,5.8,hue)
+   if(b.t===10){c.fillStyle='#fff';c.fill(new Path2D('M0 -4L3.6 -2.4V0Q3 2.6 0 4Q-3 2.6 -3.6 0V-2.4Z'))}
+   else if(b.t===11){c.fillStyle='#fff';c.fill(new Path2D('M.6 -5L-3 .4H-.5L-2 5L3 -.5H.6L2.5 -5Z'))}
+   else txt('+',0,-.3,11,'#fff')
+   c.restore()
+  }
+  x+=8;y+=6;disk(x,y,8,'#fff3d4');disk(x,y,7,b.t===cocoa?'#873542':'#145243');txt(cost[b.t],x,y,10,'white')}
  }
  if(group.length){
   const wave=.5+.5*Math.cos((now-lastAction-3000)*.006)
@@ -2046,7 +3100,7 @@ function advanceBites(now){
   if(age>=.73&&!f.landed){
    f.landed=true;actualWeight=f.after;bite(f.t)
    if(f.t===cocoa&&shock){shock.at=now;shock.age=0}
-   veg=f.t<=1?veg+1:0;blinkUntil=now+2000
+   flavor(f.t,now)
   }
   if(!focus||age>=.45)focus=f
  }
@@ -2116,15 +3170,24 @@ function fly(f,now){
 }
 
 function mode(v){limited=v;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',!!i===v));hint=''}
-function advance(){if(end.startsWith('过关'))level=(level+1)%levels.length;reset()}
+function advance(){
+ if(pk){showBook();return}
+ if(trial&&!testing){showBook();return}
+ if(!endless&&end.startsWith('过关'))level=(level+1)%levels.length
+ reset()
+}
 let lastAction=0,lastPulse=Infinity,heartClip=null
 function reset(){
+ stopHeart();urged=false;labTaps=[];richRun=0;finishAt=null;tipShown=false
  lastAction=performance.now();lastPulse=Infinity
  silenceMusic();tempo=96;step=0
  if(!bases.length)return;
- limit=levels[level];ticked=holdAt=null;roundLeft=90000;jump.value=String(level);shape.value="-1"
+ runGold=0;paid=false;receipt=''
+ ui('again').textContent=(trial||endless)&&!testing?'选角':'重来'
+ ui('guide').textContent=endless?'普通三消赚金币并加时 · 十连额外奖励 10 金币':'首次取食开始充能 · 三连加分 · 十连疯狂进食 5 秒'
+ limit=pk||endless?160:levels[level];ticked=holdAt=null;roundLeft=endless?60000:90000;jump.value=String(level);shape.value="-1"
  resetSkills();actualWeight=veg=blinkUntil=0;result.hidden=true
- lvl.textContent='第 '+(level+1)+' 关'
+ labelStage()
 
 engine=Engine.create({enableSleeping:true,positionIterations:10})
 ghost=null;still=-1;posepick.value="-1";balls=[];tray=[];flights=[];count=weight=chew=0;end=hint='';expiry=0
@@ -2133,21 +3196,37 @@ Composite.add(engine.world,[wall(180,412,410,20),wall(-10,0,20,1800),wall(370,0,
 arrange()
 update()}
 function update(){
+ if(tray.length<5)tipShown=false
+ if(bubble?.kind==='tip')bubble=null
+ if(end||roundLeft>10000)stopHeart()
+ if(roundLeft>10000&&bubble?.kind==='urgent')bubble=null
  clockLabel()
  fill.style.width=Math.min(100,100*weight/limit)+'%'
  marker.style.left=fill.style.width;marker.textContent='♥'
  marker.style.background='#246c52'
  fill.style.background='linear-gradient(90deg,#9bc657,#238568)'
- mass.textContent='增重 '+weight+' / '+limit+' 点'
+ mass.textContent=endless?weight+' 点 · '+runGold+' 金币':'增重 '+weight+' / '+limit+' 点'
+ if(pk)paintDuel(performance.now())
+ if(end)settleCoins()
  refreshRole()
 }
 function finish(){
+ if(pk)return finishDuel()
+ finishAt=performance.now()
  silenceMusic();if(end.startsWith("过关"))victory()
  const win=end.startsWith('过关')
  result.hidden=false
+ settleCoins();ui('earnings').textContent=receipt
+ ui('resultShop').hidden=trial&&!testing
  outcome.textContent=win?(level===lastLevel?'六关全部通过！':'第 '+(level+1)+' 关达标！'):end
  reason.textContent=win?'最高 '+peak+' 连，增重 '+weight+' 点。'+(level<lastLevel?'下一关目标 '+levels[level+1]+' 点。':'太棒了！'):'还差 '+(limit-weight)+' 点。'+(roundLeft?'第七格也要凑出三份哦。':'优先凑数字大的食物吧。')
  next.textContent=win?(level===lastLevel?'再玩一次':'下一关'):'再试一次'
+ if(endless){
+  outcome.textContent='无尽挑战 · '+weight+' 点'
+  reason.textContent=end+' · '+count+' 组 · 最高 '+peak+' 连 · 纪录 '+wallet.best+' 点'
+  next.textContent='再来一局'
+ }
+ if(trial&&!testing)next.textContent='试玩结束 · 重新选角'
 }
 function say(s){hint=s;expiry=performance.now()+1450}
 function pick(b,quiet=false){
@@ -2155,10 +3234,17 @@ function pick(b,quiet=false){
  const now=performance.now();if(!canTake(b)||!tick(now,true))return
  clearPoke();lastAction=now;if(bubble?.kind==="idle")bubble=null;if(ghost)ghost=null;still=-1;posepick.value="-1";Composite.remove(engine.world,b);balls.splice(balls.indexOf(b),1)
  turnAt=performance.now()+440;for(let a of balls)Matter.Sleeping.set(a,false)
- const t=b.t;tray.push(t);drops.push(now);if(!quiet)plateSound(now,t);restock()
+ restock();placeFood(b.t,now,quiet)
+}
+function placeFood(t,now,quiet){
+ tray.push(t);drops.push(now);if(!quiet)plateSound(now,t)
  if(tray.filter(n=>n===t).length===3){
   match(t,now)
- }else{hint='';if(tray.length===7){end='盘子满啦';choosing=false}}
+ }else{hint='';if(tray.length===7){
+  if(pk){pk.block=now+3000;pk.clearing=true;streak=0;burst=null;frenzyUntil=0;sendDuel(true)}
+  else end='盘子满啦'
+  choosing=false
+ }}
  update()
 }
 cv.onpointerdown=e=>{let r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*360/r.width,y=(e.clientY-r.top)*542/r.height-62
@@ -2173,7 +3259,8 @@ function disk(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,7);c.fi
 function txt(s,x,y,size,color='#412821'){c.fillStyle=color;c.font='bold '+size+'px "Segoe UI Emoji",system-ui';c.fillText(s,x,y)}
 let last=performance.now(),acc=0
 function frame(now){
- if(!bookEl.hidden||document.hidden){last=now;requestAnimationFrame(frame);return}
+ if(pk&&!end&&now>=pk.until)duelTick(now)
+ if(lab.open||!bookEl.hidden||document.hidden){last=now;requestAnimationFrame(frame);return}
  advanceCast(now)
  tick(now)
  updatePoke(now)
@@ -2184,11 +3271,11 @@ function frame(now){
  }
  if(slam){
   if(slam.at===null&&now-slam.start>=windup)hitTable(now)
-  if(streak&&!slam.comic)deadline=now+slam.remaining
+  if(streak&&!slam.comic&&!pk)deadline=now+slam.remaining
  }
- if(holdAt===null&&!end&&streak&&(now>deadline||streak===10&&now>=deadline))streak=0
+ if((holdAt===null||pk)&&!end&&streak&&(now>deadline||streak===10&&now>=deadline))streak=0
  acc+=Math.min(65,now-last);last=now
- while(acc>=1000/60){if(!poke?.locked&&balls.some(b=>!b.isSleeping))Engine.update(engine,1000/60);slamStep();acc-=1000/60}
+ while(acc>=1000/60){if(!poke?.locked&&slam?.rank!==0&&balls.some(b=>!b.isSleeping))Engine.update(engine,1000/60*slamDelta());slamStep();acc-=1000/60}
  let f=ghost||advanceBites(time);face(now,f)
  
  let q=now-shakeTime
@@ -2201,11 +3288,25 @@ function frame(now){
  for(const meal of flights)fly(meal,time)
  if(flights.length)flights=flights.filter(meal=>flightAge(meal,time)<1.45)
  if(!cast&&!poke?.locked)rewardFx(time);overlays(now)
- if(end&&!burst&&!flights.length&&!ghost&&result.hidden&&still<0)finish();let msg=ghost?'试吃不计分 · '+mealNames[ghost.t]:end&&!flights.length?'本局消了 '+count+' 组，增重 '+weight+' 点':now<expiry&&hint?hint:limited?'三消增重 · 满盘或超时失败 · 巧克力断连停约 3 秒':'透视预览：只可点击下方食物'
+ if(end&&!burst&&!flights.length&&!ghost&&result.hidden&&still<0)finish();let msg=ghost?'试吃不计分 · '+mealNames[ghost.t]:end&&!flights.length?'本局消了 '+count+' 组，增重 '+weight+' 点':now<expiry&&hint?hint:pk?'90 秒比拼能量 · 满盘清空并暂停进食 3 秒':endless?'三消加时赚金币 · 满盘或超时结算':limited?'三消增重 · 满盘或超时失败 · 巧克力断连停约 3 秒':'透视预览：只可点击下方食物'
  if(note.textContent!==msg)note.textContent=msg
  requestAnimationFrame(frame)}
 Object.assign(labels,{15:'微圆',16:'圆润',17:'饱满',18:'最圆',19:'委屈',20:'紧张',21:'过关',22:'超限'})
 for(let [k,l] of Object.entries(labels))posepick.add(new Option(k.padStart(2,'0')+' '+l,k))
-Promise.all([darkDish,...newArt,...wearImages,...Object.values(portraits),...art.map(a=>a.im)].map(i=>i.decode?i.decode():new Promise((ok,err)=>{if(i.complete&&i.naturalWidth)ok();else{i.onload=ok;i.onerror=err}}))).then(()=>{portraits[43]=newArt[0];labels[43]="吐舌";prepareDish();prepareSprites();buildHeads();shockFrames.forEach((frames,i)=>buildHeads(i+39,frames));mode(true);loadProgress();reset();showBook(true);requestAnimationFrame(frame)}).catch(()=>{note.textContent="图片未能载入，请更新安卓系统 WebView 后重试。"})
+// Some WebViews never resolve decode() for a batch of embedded images.
+function decodeSprite(image){
+ return new Promise((resolve,reject)=>{
+  const ready=()=>image.naturalWidth?resolve():reject(new Error('食物或角色图片加载失败'))
+  if(image.complete){ready();return}
+  image.addEventListener('load',ready,{once:true})
+  image.addEventListener('error',()=>reject(new Error('图片无法读取')),{once:true})
+ })
+}
+Promise.all([darkDish,...newArt,...wearImages,...Object.values(portraits),...art.map(a=>a.im)].map(decodeSprite)).then(()=>{portraits[43]=newArt[0];labels[43]="吐舌";prepareDish();prepareSprites();buildHeads();shockFrames.forEach((frames,i)=>buildHeads(i+39,frames));mode(true);loadProgress();reset();showBook(true);requestAnimationFrame(frame)}).catch(error=>{
+ console.error('开局失败',error)
+ const retry=document.createElement('button')
+ retry.textContent='重新载入';retry.onclick=()=>location.reload()
+ note.replaceChildren('开局没成功，点这里重试。',retry)
+})
 </script></html>
 
