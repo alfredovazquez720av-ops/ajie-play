@@ -118,9 +118,6 @@ main>header{gap:3px;white-space:nowrap}
 #pkCode{width:31%;min-width:0;font:600 16px system-ui;text-align:center;letter-spacing:1px;border:1px solid #d8b17b;border-radius:10px}
 #pkStatus{white-space:pre-line;font-weight:bold;color:#195749}
 #duelPanel a{color:#14634a;font-weight:bold}
-#pkBar{border-radius:12px;background:#743f31;color:#fff5db;display:flex;align-items:center;gap:6px;padding:3px 8px;margin:6px 0;font-size:12px}
-#pkBar img{width:29px;height:29px;background:#ffefd6;border-radius:50%}
-#pkBar b{margin-left:auto;color:#ffdb86;font-size:16px}
 #pkBar[hidden],#startRun[hidden]{display:none!important}
 #pkBar span{white-space:nowrap}
 #duelPanel #lanHelp{word-break:break-all}
@@ -229,11 +226,6 @@ main #marker{box-shadow:0 1px 2px #74371e88;background:#ed695a!important;border-
 #skills #power:disabled{background:linear-gradient(#668878,#4c6b60);border-color:#3d6357}
 #chargeTrack b.ready{background:linear-gradient(#fff2ae,#ffbe32)}
 #chargeTrack b{background:#63f7d0}
-#pkBar{border:1px solid #ab5941;background:linear-gradient(100deg,#8c4338,#ba6146);box-shadow:0 2px #823e2e;margin:6px 0 8px;padding:2px 9px 2px 4px}
-#pkAvatar{border:2px solid #ffe3a2}
-#pkScore{color:#fff0b3!important}
-#pkName{font-weight:700}
-#pkState{border-radius:8px;background:#70392e77;padding:3px 5px;font-size:11px}
 body.duel #skills{margin-top:10px}
 #note{font-size:12px;font-weight:700;color:#8f4329;margin:6px 0 1px}
 #guide{font-size:11px}
@@ -244,7 +236,7 @@ body.duel #skills{margin-top:10px}
 #result #reason{font-size:14px;color:#774a34;line-height:1.55}
 #result #next,#makeRoom,#enterRoom{background:linear-gradient(#f4885f,#de5641);border-color:#da553c;color:#fff9de;box-shadow:0 3px #a43c2c}
 #result #earnings{color:#a45324}
-@media(max-height:660px),(max-width:350px){main>header a,main #soundMode,main #again{padding:4px 6px!important;font-size:11px!important}main #lvl{padding:4px 6px;font-size:11px}#score:before,#mass:before{width:12px;height:12px;margin-right:2px}#pkName{font-size:11px}#pkBar{padding:2px 4px;gap:4px}#pkBar #pkScore{font-size:13px}#pkBar #pkState{font-size:10px}main .meter{padding:5px 9px 8px}main #score,main #mass{font-size:12px}#guide,#note{font-size:10px}#gamebox #result{padding:8px 6px 10px;width:88%;left:6%}#result #outcome{font-size:15px}#result #reason{font-size:12px;margin:7px 0}#result #next,#result #resultShop{padding:5px 7px;min-height:33px}#pkBar img{width:23px;height:23px}}
+@media(max-height:660px),(max-width:350px){main>header a,main #soundMode,main #again{padding:4px 6px!important;font-size:11px!important}main #lvl{padding:4px 6px;font-size:11px}#score:before,#mass:before{width:12px;height:12px;margin-right:2px}main .meter{padding:5px 9px 8px}main #score,main #mass{font-size:12px}#guide,#note{font-size:10px}#gamebox #result{padding:8px 6px 10px;width:88%;left:6%}#result #outcome{font-size:15px}#result #reason{font-size:12px;margin:7px 0}#result #next,#result #resultShop{padding:5px 7px;min-height:33px}}
 @media(prefers-reduced-motion:reduce){#gamebox #result{animation:none}}
 body.goldTest #card #wallet{gap:3px;padding:4px 6px!important;font-size:12px!important;white-space:nowrap}
 .goldTest #balance{font-size:21px;font-family:Arial,sans-serif;line-height:1;color:#854011}
@@ -259,10 +251,136 @@ body.goldTest #card #wallet{gap:3px;padding:4px 6px!important;font-size:12px!imp
 #inviteQR{display:block;width:152px;height:152px;margin:8px auto;border:6px solid #fff;border-radius:14px;box-shadow:0 2px 5px #833b192b}
 #inviteQR[hidden]{display:none}
 #duelPanel #cancelRoom{padding:7px 14px}
+/* Keep the live opponent immediately beneath the tray. */
+body.duel main{--hudWidth:min(94vw,max(100%,310px))}
+body.duel main>:is(header,.meter,#pkBar,#skills,#note,#guide){
+ width:var(--hudWidth);position:relative;left:50%;transform:translateX(-50%)
+}
+body.duel main .meter{margin:4px 0 9px;padding:5px 10px 8px}
+body.duel main .meter section{margin:0 1px 5px}
+body.duel .track{height:8px}
+body.duel #marker{width:16px;height:16px;font-size:10px}
+body.duel #pkBar{
+ --deep:#622f2a;
+ position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:7px;
+ background:linear-gradient(110deg,#fff4dc,#fff9ec 60%,#ffedce);
+ border:1px solid #cc895a;box-shadow:0 2px #ab6648,inset 0 0 0 2px #fffaf1;
+ border-radius:18px;color:var(--deep);margin:10px 0 0;padding:5px 8px 5px 5px;
+ font-weight:800;line-height:1.2;pointer-events:none
+}
+#pkBar .rivalHead{position:relative;display:block;isolation:isolate}
+#pkBar canvas#pkAvatar{width:100%;height:auto;aspect-ratio:1;background:radial-gradient(#fffde6,#ffc69f);
+ border:2px solid #fff6d1;border-radius:50%;box-shadow:0 0 0 1px #db8951,0 2px 3px #8e4d3a44;cursor:default}
+#pkBar #pkGain{position:absolute;top:-6px;right:0;left:0;text-align:center;font-size:17px;color:#fff9bb;
+ text-shadow:1px 1px 0 #7c3519,-1px 1px 0 #7c3519,1px -1px 0 #7c3519,-1px -1px 0 #7c3519,0 2px 3px #804333;
+ opacity:0;z-index:1;transform-origin:center bottom}
+#pkBar .rivalBody{display:grid;gap:4px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#pkBar .rivalRow{display:flex;align-items:center;gap:5px;min-width:0}
+#pkBar #pkName{color:#903b37;font-weight:900;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+#pkBar #pkState{font-size:11px;padding:3px 6px;border-radius:10px;color:#863c29;background:#ffe1c6;flex:none}
+#pkBar #pkState[data-fx=guard]{background:#d8efff;color:#15588c}
+#pkBar #pkState[data-fx=fire]{background:#ffdf86;color:#863600}
+#pkBar #pkState[data-fx=stop]{background:#ffd4da;color:#a31436}
+#pkBar .rivalTalk{position:relative;display:flex;align-items:center;gap:4px;background:#fff;box-shadow:0 1px 2px #9b483426;
+ color:#7a3425;border-radius:5px 12px 12px 12px;min-height:26px;padding:1px 6px;justify-self:start;max-width:100%;font-size:12px}
+#pkBar .rivalTalk:before{content:"";position:absolute;left:-5px;top:0;border-top:7px solid #fff;border-left:9px solid transparent}
+#pkBar #pkFood{width:24px;height:24px;background:none;box-shadow:none;cursor:default;border-radius:0}
+#pkFood[hidden]{display:none}
+#pkBar #pkLine{overflow:hidden;text-overflow:ellipsis}
+#pkBar #pkBite{color:inherit;font-weight:900}
+#pkBar #pkBite:empty{display:none}
+#pkBar .rivalResult{display:grid;gap:3px;text-align:center;justify-items:center;font-variant-numeric:tabular-nums}
+#pkBar .rivalResult #pkScore{color:#843729!important;font-weight:950;font-size:21px;line-height:1.1;margin:0}
+#pkBar #pkGap{border-radius:9px;padding:4px 7px;color:white;background:#895943;font-size:12px}
+#pkBar[data-side=behind] #pkGap{background:#c53651}
+#pkBar[data-side=ahead] #pkGap{background:#16725a}
+#pkBar[data-side=behind]{border-color:#d46260;background:linear-gradient(110deg,#ffead8,#fff7ec 57%,#ffd6d9)}
+#pkBar[data-side=ahead]{border-color:#63a782;background:linear-gradient(110deg,#fff1da,#fff9eb 57%,#d0f4da)}
+#pkBar[data-alert=behind] #pkGap{background:#b71237}
+#pkBar[data-alert=ahead] #pkGap{background:#006149}
+body.duel #skills{margin:9px 0 5px}
+body.duel #skills #collection{background:linear-gradient(#bd6451,#983f35);border-color:#8b4031}
+body.duel #note{min-height:16px;margin:6px 0 1px;line-height:1.25;font-size:11px}
+body.duel #guide{line-height:1.3;margin-bottom:0}
+body.duel #pkShade{justify-items:center;background:#34180726}
+body.duel #pkShade b{position:absolute;top:41.4%;transform:translateY(-50%);font-size:clamp(13px,2.2vh,20px);padding:7px 12px;border:2px solid #fff1bd;box-shadow:0 3px 0 #56331e66}
+#skills #power{
+ position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto auto;
+ padding:6px 10px;gap:1px 7px;align-items:center;text-align:left;line-height:1.18;
+ background:linear-gradient(155deg,#298b71,#145b50);border-color:#145d4f;
+ box-shadow:inset 0 2px #ffffff6b,0 3px #104b41,0 5px 8px #8e57212b
+}
+#skills #power:disabled{background:linear-gradient(150deg,#527b72,#36595a);box-shadow:inset 0 2px #ffffff4c,0 3px #294c47}
+#skillGem{grid-row:1/3;display:grid;place-items:center}
+#power .badge{display:grid;place-items:center;border-radius:50%;width:34px;height:34px;color:#ac4d26;
+ background:linear-gradient(145deg,#fffbdc,#ffc14b);border:2px solid #fff4b8;
+ box-shadow:0 0 0 1px #975225,0 2px 3px #0c2d2766,inset 0 -3px #e69732}
+#skills #power .badge svg{width:20px;height:20px;stroke:currentColor;display:block}
+#power:disabled .badge{background:linear-gradient(#dcfff9,#72c7b8);color:#245755;border-color:#cafff2;box-shadow:inset 0 -2px #66a895,0 1px 2px #15352a99}
+#power .skillTop{display:flex;align-items:center;justify-content:space-between;gap:2px;white-space:nowrap}
+#roleTitle{font-size:13px}
+#power #skillCount{min-width:28px;border-radius:9px;text-align:center;font-size:11px;padding:2px 4px;color:#ffdf85;background:#0b3936ab;font-variant-numeric:tabular-nums}
+#skills #power #skillText{margin:0;text-align:left;color:#fff3cd;font-size:11px;white-space:nowrap}
+#skills #chargeTrack{grid-column:1/-1;width:100%;gap:4px;margin:3px 0 0}
+#skills #chargeTrack i{height:8px;border-radius:9px;padding:1px;background:#113a35;box-shadow:0 1px #ffffff50,inset 0 1px 2px #082b35}
+#skills #chargeTrack b{position:relative;background:linear-gradient(#b5fffe,#36ddc6);overflow:hidden}
+#skills #chargeTrack b.ready{background:linear-gradient(#fff5b2,#ffb328)}
+#skills #chargeTrack b.ready:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fffcd5bc 50%,transparent 70%);animation:skillGleam 3s infinite}
+@keyframes skillGleam{0%{transform:translateX(-100%)}45%,100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){#skills #chargeTrack b.ready:after{animation:none}}
+@media(max-height:810px),(max-width:379px){
+ #skills #power{padding:5px 7px;grid-template-columns:28px minmax(0,1fr);column-gap:5px}
+ #power .badge{width:28px;height:28px}#roleTitle{font-size:12px}
+ #skills #power #skillText{font-size:10px}
+ body.duel #pkBar{grid-template-columns:48px minmax(0,1fr) auto;padding:4px 6px 4px 4px;gap:6px}
+ #pkBar .rivalBody{gap:2px}#pkBar #pkName{font-size:12px}#pkBar #pkState{font-size:10px;padding:3px 4px}
+ #pkBar .rivalTalk{font-size:11px;min-height:22px;padding:0 4px;gap:3px}
+ #pkBar #pkFood{width:22px;height:22px}
+ #pkBar .rivalResult #pkScore{font-size:17px}#pkBar #pkGap{font-size:11px;padding:3px 5px}
+ body.duel #guide,body.duel #note{font-size:10px}
+}
+
+#pkBar[data-meal="10"] .rivalTalk{color:#075e97}
+#pkBar[data-meal="4"] .rivalTalk{color:#b64b09}
+#pkBar[data-meal="11"] .rivalTalk{color:#bf1d43}
+@media(max-height:620px){
+ body.duel #guide{font-size:9px}
+ body.duel #note{margin-top:5px;min-height:13px}
+ body.duel header{padding:0}
+ body.duel #skills{margin-top:7px}
+}
+@media(min-height:811px) and (min-width:380px){
+ #pkBar .rivalTalk{font-size:13px;gap:4px}
+ #pkBar #pkState{font-size:12px}
+ #pkBar #pkName{font-size:14px}
+ #pkBar #pkGap{font-size:13px}
+ #skills #power #skillText{font-size:12px}
+ #roleTitle{font-size:14px}
+}
+@media(max-height:680px),(max-width:340px){
+ #skills #power{grid-template-columns:24px minmax(0,1fr);column-gap:4px;padding:4px 6px}
+ #power .badge{width:24px;height:24px}#skills #power .badge svg{width:16px;height:16px}
+ #roleTitle{font-size:11px}
+}
+
+@media(max-height:680px){
+ body:not(.duel) #skills #power{grid-template-columns:minmax(0,1fr)}
+ body:not(.duel) #skillGem{display:none}
+ body:not(.duel) #skills #power #skillText{text-align:center}
+}
 </style><main><header><a href="../" style="text-decoration:none;color:#245c50;font-size:14px;font-weight:700;padding:8px 0">游戏厅</a><span id=lvl></span><button id=soundMode title="切换配乐或静音">♫ 提速</button><button id=again onclick="restartRun()">重来</button></header>
 <div class=meter><section><span id="score"></span><span id="mass"></span></section><div class="track"><div id="fill"></div><span id=marker>♥</span></div></div>
-<div id=pkBar hidden><img id=pkAvatar alt=""><span id=pkName></span><b id=pkScore></b><span id=pkState></span></div>
-<div id=gamebox><div id=pkShade hidden><b id=pkNotice></b></div><canvas width=720 height=1084></canvas><div hidden id=result><strong id=outcome></strong><p id=reason></p><span id=earnings></span><button onclick="advance()" id=next></button><button id=resultShop onclick="showBook()">角色商店</button></div></div><div id=skills><button id=power onclick="ability()"><span id=roleTitle></span><small id=skillText></small><span id="chargeTrack" aria-hidden="true"><i><b></b></i><i><b></b></i></span></button><button id=collection onclick="showBook()">角色商店<small>选角色 · 换模式</small></button></div>
+
+<div id=gamebox><div id=pkShade hidden><b id=pkNotice></b></div><canvas width=720 height=1084></canvas><div hidden id=result><strong id=outcome></strong><p id=reason></p><span id=earnings></span><button onclick="advance()" id=next></button><button id=resultShop onclick="showBook()">角色商店</button></div></div>
+<div id=pkBar hidden>
+ <span class=rivalHead><canvas id=pkAvatar role=img width=180 height=180></canvas><span aria-hidden=true id=pkGain></span></span>
+ <div class=rivalBody>
+  <div class=rivalRow><span id=pkName></span><span id=pkState></span></div>
+  <span class=rivalTalk><canvas hidden id=pkFood role=img width=72 height=72></canvas><span id=pkBite></span><span id=pkLine></span></span>
+ </div>
+ <span class=rivalResult><b id=pkScore></b><span id=pkGap aria-live=polite></span></span>
+</div>
+<div id=skills><button id=power onclick="ability()"><span id=skillGem></span><span class=skillTop><span id=roleTitle></span><span id=skillCount></span></span><small id=skillText></small><span id="chargeTrack" aria-hidden="true"><i><b></b></i><i><b></b></i></span></button><button id=collection onclick="showBook()">角色商店<small>选角色 · 换模式</small></button></div>
 <div hidden id=book role="dialog" aria-modal="true" aria-labelledby="selectTitle"><div id=card><div id="awning" aria-hidden="true"></div>
 <div id="brand"><svg viewBox="0 0 84 76" aria-hidden="true">
 <g stroke="#863f2f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7">
@@ -379,7 +497,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 </script><script>
 function fitGame(){
  const h=window.innerHeight,w=window.innerWidth,cap=h<600?218:h<690?228:241
- document.querySelector("main").style.width=Math.floor(Math.min(w*.945,Math.max(198,(h-cap-(document.body.classList.contains("duel")?35:0))*360/542),540))+"px"
+ document.querySelector("main").style.width=Math.floor(Math.min(w*.945,Math.max(198,(h-cap-(document.body.classList.contains("duel")?(h<=660?36:h<=740?45:52):0))*360/542),540))+"px"
 }
 fitGame();window.addEventListener("resize",fitGame)
 if(!CanvasRenderingContext2D.prototype.roundRect){
@@ -484,7 +602,12 @@ function chargeTick(dt){
 function paintCharge(){
  const {cd,cap}=config()
  const progress=chargeMs/(cd*1000)
- const title=roles[role][0]+'  '+(unlimited?'∞':uses+'/'+cap)
+ const title=roles[role][0]
+ const gem=document.getElementById('skillGem')
+ if(gem.dataset.role!==String(role)){
+  gem.innerHTML=skillBadge(role);gem.dataset.role=role
+ }
+ hudText('skillCount',unlimited?'∞':uses+'/'+cap)
  if(roleTitle.textContent!==title)roleTitle.textContent=title
  const track=document.getElementById('chargeTrack')
  track.children[1].hidden=cap===1
@@ -944,6 +1067,7 @@ function mixDish(p){
 function sickMeal(xs,now,dish=false){
  if(!dish)bubble=null
  streak=deadline=0;burst=null;shock={at:null,age:0,dish};silenceMusic();tempo=96
+ if(pk)sendDuel(true,dish?DUEL_DISH:cocoa)
  queueBite(cocoa,xs,now,dish?1.22:1.8)
  if(dish)flights[flights.length-1].dish=true
  say((dish?'黑暗料理':'巧克力')+'不增重，暂时不能投喂或使用技能。')
@@ -1043,6 +1167,105 @@ const urges=['快喂我呀！','再慢就拍桌啦！','还能再吃一口！','
 function stopHeart(){
  if(heartNode){heartNode.stop();heartNode=null}
 }
+// An action exists only on the update that scored it. Regular snapshots never replay it.
+const DUEL_CUTE=-1,DUEL_DISH=-2
+function hudText(id,value){
+ const node=ui(id)
+ if(node.textContent!==value)node.textContent=value
+}
+function hudPulse(id,frames,duration){
+ const node=ui(id)
+ if(!node.animate||!node.getAnimations||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ node.getAnimations().forEach(a=>a.cancel())
+ node.animate(frames,{duration,easing:'ease-out'})
+}
+function rivalBite(food,gain,now,skill=false){
+ const o=pk.rival
+ if(food===10)pk.rivalShieldUntil=now+5000
+ if(food===4)pk.rivalBoostUntil=now+5000
+ const hasFood=Number.isInteger(food)&&food>=0&&food<art.length
+ let line=''
+ if(hasFood){
+  const words=['好脆呀！','再来一朵！','酸酸甜甜！','一口吞！','强化啦！','趁热吃！','大口咬！','好甜呀！','好苦呀！','再来一碗！','开盾啦！','接招吧！']
+  line=words[food]
+  if(food===11&&now<pk.shield)line='被挡住啦！'
+  else if(![4,8,10,11].includes(food)){
+   if(o.combo===10)line='开吃啦！'
+   else if(o.combo>=3)line=o.combo+' 连啦！'
+  }
+ }else if(food===DUEL_CUTE)line='再给我一口嘛！'
+ else if(food===DUEL_DISH)line='这味道…'
+ else if(gain>0)line='又吃一口！'
+ else return
+ const name=hasFood?mealNames[food]:food===DUEL_CUTE?'撒娇':food===DUEL_DISH?'黑暗料理':''
+ pk.bite={food,name,line,gain,skill,at:now,until:now+3000}
+ const icon=ui('pkFood')
+ icon.hidden=!hasFood
+ if(hasFood){
+  const g=icon.getContext('2d')
+  g.clearRect(0,0,72,72);g.drawImage(art[food].im,0,0,72,72)
+  icon.setAttribute('aria-label',name)
+ }
+ hudText('pkGain',gain?'+'+gain:'')
+ if(gain)hudPulse('pkGain',[
+  {opacity:0,transform:'translateY(10px) scale(.7)'},
+  {opacity:1,transform:'translateY(0) scale(1.15)',offset:.16},
+  {opacity:1,transform:'translateY(-2px)',offset:.67},
+  {opacity:0,transform:'translateY(-10px)'}],1150)
+ hudPulse('pkAvatar',[{transform:'scale(1)'},{transform:'scale(1.09) rotate(-5deg)'},{transform:'scale(1)'}],400)
+}
+function drawRivalFace(now,bite){
+ const o=pk.rival,stage=tier(o.score),age=bite?now-bite.at:Infinity
+ const upset=['不适','被干扰','暂停进食','清盘'].includes(o.state)
+ const expressionId=upset?19:age<240?1:age<530?5:age<1300?6:now<pk.alertUntil&&pk.side===1?19:now<pk.alertUntil?6:0
+ const key=[o.role,stage,expressionId].join('/')
+ if(pk.faceKey===key)return
+ pk.faceKey=key
+ const avatar=ui('pkAvatar'),g=avatar.getContext('2d')
+ g.clearRect(0,0,180,180)
+ g.save();g.translate(90,145);g.scale(.56,.56)
+ fittingPortrait(stage,expressionId,g,o.role)
+ if(o.role===1)for(const side of [-1,1]){
+  g.save();g.scale(side,1);g.fillStyle='#633b32';g.fill(browLine);g.restore()
+ }
+ costume(o.role,g);g.restore()
+ avatar.setAttribute('aria-label',roles[o.role][0]+' · '+['偏瘦','微圆','圆润','饱满','最圆'][stage])
+ avatar.dataset.stage=stage
+}
+function paintRival(now){
+ const o=pk.rival,diff=weight-o.score,side=Math.sign(diff),bar=ui('pkBar')
+ if(pk.side!==side){
+  if(side&&pk.lastLeader&&side!==pk.lastLeader&&!end){
+   pk.alertUntil=now+2100
+   hudPulse('pkGap',[{transform:'scale(.9)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],460)
+  }else pk.alertUntil=0
+  pk.side=side
+  if(side)pk.lastLeader=side
+  bar.dataset.side=side===1?'ahead':side===-1?'behind':'tie'
+ }
+ const alert=now<pk.alertUntil&&!end,tag=alert?bar.dataset.side:''
+ if(bar.dataset.alert!==tag)bar.dataset.alert=tag
+ const change=side===1?'我反超':'被反超'
+ const gap=side===0?'打平了':(alert?change:side===1?'我领先':'我落后')+' '+Math.abs(diff)
+ hudText('pkGap',gap)
+ hudText('pkScore',o.score+' 点')
+ const dual=now<pk.rivalShieldUntil&&now<pk.rivalBoostUntil&&['护盾','强化'].includes(o.state)
+ const status=dual?'盾+强化':o.state==='暂停进食'?'停食':o.state==='胃口大开'?'大胃口':o.state
+ const fx=dual||status==='护盾'?'guard':['强化','疯狂','大胃口'].includes(status)?'fire':['清盘','被干扰','不适','停食'].includes(status)?'stop':''
+ if(ui('pkState').dataset.fx!==fx)ui('pkState').dataset.fx=fx
+ hudText('pkState',o.combo+' 连 · '+status)
+ const bite=now<pk.bite?.until&&!end?pk.bite:null
+ if(!bite&&!ui('pkFood').hidden)ui('pkFood').hidden=true
+ const meal=bite?String(bite.food):''
+ if(bar.dataset.meal!==meal)bar.dataset.meal=meal
+ const special=bite&&[4,10,11,8,DUEL_DISH].includes(bite.food)
+ const leadTalk=side===-1?'超你啦！':'等等我！'
+ const idle=now<pk.start?'准备好了吗？':o.state==='清盘'?'盘子满啦！':fx==='stop'?'缓一缓…':status==='护盾'?'我有护盾！':status==='强化'?'加餐时间！':side===-1?'来追我呀！':side===1?'我会追上的！':'不分上下呀！'
+ hudText('pkLine',end?'下局再比！':bite?.skill?'':special?bite.line:alert?leadTalk:bite?bite.line:idle)
+ hudText('pkBite',bite?bite.name+(bite.skill?'·撒娇':'')+(bite.gain?' +'+bite.gain:''):'')
+ drawRivalFace(now,bite)
+}
+
 let pk=null,pkMode=1,pickingPK=false,roomSocket=null
 const robotNames=['简单','普通','困难']
 const localGame=location.protocol==='http:'&&location.port==='8765'
@@ -1136,7 +1359,11 @@ function connectRoom(join){
   if(m.op==='error')dropRoom(m.message)
   if(m.op==='go')beginDuel(m)
   if(!pk||end)return
-  if(m.op==='state')pk.rival={...pk.rival,...m.state}
+  if(m.op==='state'){
+   const gain=m.state.score-pk.rival.score
+   pk.rival={...pk.rival,...m.state}
+   if(Number.isInteger(m.food)||gain>0)rivalBite(m.food,gain,performance.now())
+  }
   if(m.op==='hit')receiveHit(performance.now())
   if(m.op==='finish'){
    pk.rival=m.other;weight=m.self.score;peak=m.self.peak
@@ -1176,8 +1403,10 @@ function beginDuel(m){
  pickingPK=testing=trial=unlimited=endless=false;tuning={};role=pendingRole;level=2
  leaveBook()
  document.body.classList.add('duel');fitGame()
- ui('pkBar').hidden=false;ui('pkAvatar').src=tinyPortrait(opponent)
- ui('pkName').textContent=m?'好友 · '+roles[opponent][0]:robotNames[pkMode]+'机器人'
+ ui('pkBar').hidden=false
+ ui('pkGain').textContent=''
+ ui('pkFood').hidden=true
+ ui('pkName').textContent=m?'好友 · '+roles[opponent][0].replace('小琦',''):robotNames[pkMode]+'机器人'
  reset();ticked=start;clockLabel()
  ui('again').textContent='退出'
  collection.innerHTML='<span id=selfEffect>对战中</span><small id=selfCombo>等待开始</small>';collection.disabled=true
@@ -1199,11 +1428,14 @@ function botTurn(now){
   const idx=choices.sort((a,c)=>cost[pk.botPool[c]]-cost[pk.botPool[a]])[0]
   const food=pk.botPool.splice(idx,1)[0]
   pk.botNext=t+botDelay()
-  if(food===cocoa){pk.botNext+=2600;b.combo=0;pk.botBlock=t+2600;continue}
-  if(t>=pk.botSkill){b.score+=8;pk.botSkill=t+30000}
+  if(food===cocoa){pk.botNext+=2600;b.combo=0;pk.botBlock=t+2600;rivalBite(food,0,t);continue}
+  const skill=t>=pk.botSkill
+  if(skill)pk.botSkill=t+30000
   b.combo=t<=pk.botEnd&&b.combo<10?b.combo+1:1
   b.peak=Math.max(b.peak,b.combo)
-  b.score+=cost[food]*(t<pk.botHot?2:1)+bonusFor(b.combo)+(t<pk.botBoost?2:0)
+  const gain=cost[food]*(t<pk.botHot?2:1)+bonusFor(b.combo)+(t<pk.botBoost?2:0)+(skill?8:0)
+  b.score+=gain
+  rivalBite(food,gain,t,skill)
   pk.botEnd=t+(b.combo===10?5000:windowFor(b.combo))
   if(b.combo===10)pk.botHot=t+5000
   if(food===11)receiveHit(t)
@@ -1224,33 +1456,32 @@ function duelMeal(t,now){
  }
  if(t===10){pk.shield=now+5000;say('香蕉护盾 · 5 秒内抵挡草莓')}
  if(t===4){pk.boost=now+5000;say('鸡腿强化 · 5 秒内每组额外 +2')}
- sendDuel(true)
+ sendDuel(true,t)
 }
-function sendDuel(force=false){
+function sendDuel(force=false,food){
  if(!pk?.lan||end||roomSocket?.readyState!==1)return
  const now=performance.now()
  if(!force&&now-pk.lastSend<180)return
  pk.lastSend=now
  const state=pk.clearing?'清盘':now<pk.block?'被干扰':shock?'不适':now<pk.shield?'护盾':now<pk.boost?'强化':bellyMs?'胃口大开':frenzyLeft(now)?'疯狂':'进食'
- roomSocket.send(JSON.stringify({op:'state',score:weight,peak,combo:streak,state}))
+ roomSocket.send(JSON.stringify({op:'state',score:weight,peak,combo:streak,state,food}))
 }
 function paintDuel(now){
  const o=pk.rival
  if(ui('selfEffect')){
   const left=Math.max(pk.shield,pk.boost)-now
-  ui('selfEffect').textContent=end?'对战结束':pk.clearing?'清盘中':now<pk.block?'被干扰':left>0?(pk.shield>=pk.boost?'护盾 ':'强化 ')+Math.ceil(left/1000)+' 秒':'我方状态'
+  const dual=now<pk.shield&&now<pk.boost
+  ui('selfEffect').textContent=end?'对战结束':pk.clearing?'清盘中':now<pk.block?'被干扰':dual?'护盾 + 强化':left>0?(pk.shield>=pk.boost?'护盾 ':'强化 ')+Math.ceil(left/1000)+' 秒':'我方状态'
   ui('selfCombo').textContent=end?'最高 '+peak+' 连':now<pk.start?'准备中':streak+' 连 · '+(shock?'不适':bellyMs?'胃口大开':frenzyLeft(now)?'疯狂':'正常')
  }
- ui('pkScore').textContent=o.score+' 点'
- ui('pkState').textContent=o.combo+' 连 · '+o.state
- const tag=end?'我方':now<pk.shield?'护盾':now<pk.boost?'强化':'我方'
- mass.textContent=tag+' '+weight+' 点'
+ paintRival(now)
+ hudText('mass','我 '+weight+'   VS   '+o.score+' 对手')
  const percent=weight+o.score?100*weight/(weight+o.score):50
  fill.style.width=marker.style.left=percent+'%'
  fill.parentNode.style.background='#e79069'
  const pre=now<pk.start,locked=now<pk.block,done=now>=pk.until
  ui('pkShade').hidden=end||!(pre||locked||done)
- if(!ui('pkShade').hidden)ui('pkNotice').textContent=pre?'准备  '+Math.ceil((pk.start-now)/1000):done?'正在结算…':(pk.clearing?'满盘清空 ':'草莓干扰 ')+(Math.ceil((pk.block-now)/100)/10).toFixed(1)+' 秒'
+ if(!ui('pkShade').hidden)ui('pkNotice').textContent=pre?'准备  '+Math.ceil((pk.start-now)/1000):done?'正在结算…':(now<pk.alertUntil&&pk.side===-1?'被反超 · ':'')+(pk.clearing?'满盘清空 ':'草莓干扰 ')+(Math.ceil((pk.block-now)/100)/10).toFixed(1)+' 秒'
 }
 function duelTick(now){
  if(end||!pk)return false
@@ -2172,7 +2403,7 @@ function ability(){
   startSlam();speakLine("skill")
  }else if(role===0){
   cuteUntil=performance.now()+1750
-  if(pk){weight+=8;actualWeight=weight;say('撒娇成功！能量 +8');sendDuel(true)}
+  if(pk){weight+=8;actualWeight=weight;say('撒娇成功！能量 +8');sendDuel(true,DUEL_CUTE)}
   else{roundLeft+=6000;speakLine('skill');say('撒娇成功！时间 +6 秒')}
  }else if(role===2){
   if(bellyMs>0)return
@@ -2266,6 +2497,19 @@ function comboClock(now,remain,box){
  const hot=frenzyLeft(now)
  if(hot>0){hotPanel(now,box,hot);return}
  if(!streak||end||ghost||streak>=10||now>deadline){
+  if(pk&&!end&&now<pk.alertUntil){
+   txt(pk.side===1?'你反超了！':'对手反超！',180,151,21,pk.side===1?'#9bffd2':'#ffad97')
+   txt('我 '+weight+'   VS   '+pk.rival.score+' 对手',180,177,15,'#fff3ca')
+   return
+  }
+  if(pk&&!end&&pk.bite&&now-pk.bite.at<1900){
+   const t=pk.bite.food
+   const info=t===10?['对手开盾','#99dcff','香蕉 · 能挡住草莓']:t===4?['对手强化','#ffcd7d','鸡腿 · 每组多 2 点']:t===11?['草莓突袭','#ffadbb',now<pk.shield?'你的护盾挡住了！':'对手发动干扰']:null
+   if(info){
+    txt(info[0],180,151,20,info[1]);txt(info[2],180,177,14,'#fff3ca')
+    return
+   }
+  }
   const title=pk?(end?'对战结束':roles[role][0]):ghost?'试吃时间':end?(!endless&&weight>=limit?'体重达标！':end):roles[role][0]
   const sub=pk?'对战中 · '+(weight===pk.rival.score?'比分持平':(weight>pk.rival.score?'领先 ':'落后 ')+Math.abs(weight-pk.rival.score)+' 点'):ghost?'不计入进度':end?'已消除 '+count+' 组':endless?'下组 +'+timeGift()/1000+' 秒 · 最佳 '+wallet.best+' 点':ticked===null?'高热量 '+(55-level*5)+'% · 巧克力 '+(5+5*Math.floor(level/2))+'%':'还差 '+(limit-weight)+' 点 · 选数字大的食物'
   txt(title,180,151,19,'#fff0d1');txt(sub,180,177,12,'#ffdfa8')
@@ -2290,7 +2534,8 @@ function comboClock(now,remain,box){
  const b=bonusFor(streak)
  txt(streak+' 连击'+(b?'  +'+b:''),166,151,20,'#ffdd90')
  txt(nextPrize(streak),166,177,12,'#fff7df')
- txt(pk?'对手':endless?'下组加时':'还差',296,150,12,'#add2bd');txt(pk?pk.rival.score+' 点':endless?'+'+timeGift()/1000+' 秒':(limit-weight)+' 点',296,173,15,'#ffedbf')
+ const overtaken=pk&&now<pk.alertUntil
+ txt(overtaken?(pk.side===1?'你反超':'被反超'):pk?'对手':endless?'下组加时':'还差',296,150,overtaken?14:12,overtaken?(pk.side===1?'#9bffd2':'#ffad97'):'#add2bd');txt(pk?pk.rival.score+' 点':endless?'+'+timeGift()/1000+' 秒':(limit-weight)+' 点',296,173,15,'#ffedbf')
  box(98,189,136,3,1.5,'#16352d');box(98,189,Math.max(3,136*p),3,1.5,ink)
 }
 function sparkle(x,y,r,col){
@@ -2399,9 +2644,10 @@ function restock(){
 const hairRoles=[1,4]
 const hairEdge=new Path2D('M156 235 C160 165 216 112 276 112 C349 112 416 162 420 235')
 const lowerHead=new Path2D('M156 235 C160 165 216 112 276 112 C349 112 416 162 420 235 L434 257 L500 495 H65 L145 255Z')
-function withoutBeret(stage,n){
+const mainInk=c
+function withoutBeret(stage,n,c){
  c.save();c.translate(-289,-357)
- c.save();c.clip(lowerHead);c.translate(289,357);drawPortrait(stage,n);c.restore()
+ c.save();c.clip(lowerHead);c.translate(289,357);drawPortrait(stage,n,c);c.restore()
  // Only the hair above the brows is reused. The animated features stay in the original reference frame.
  c.save()
  c.beginPath();c.moveTo(100,45);c.lineTo(470,45);c.lineTo(470,227);c.lineTo(340,227)
@@ -2418,22 +2664,22 @@ function withoutBeret(stage,n){
 
 const cafeBeret=new Path2D('M-54 -64C-47 -85 -31 -106 -12 -112Q0 -116 9 -114C39 -107 56 -87 56 -59Q55 -52 49 -48L48 -18Q43 2 51 34L56 53H-50Q-39 12 -48 -13L-50 -50Q-58 -55 -54 -64Z')
 const cafeHair=new Path2D('M-50 -84Q0 -115 50 -84L49 -20Q44 -1 51 26L58 57H-53Q-39 11 -49 -17Z')
-function fittingPortrait(stage,n){
+function fittingPortrait(stage,n,c=mainInk,character=role){
  c.save()
  c.scale(1/.369,1/.369)
- c.clip(role?cafeHair:cafeBeret)
+ c.clip(character?cafeHair:cafeBeret)
  c.scale(.369,.369)
- drawCafePortrait(stage,n)
+ drawCafePortrait(stage,n,c,character)
  c.restore()
 }
-function drawCafePortrait(stage,n){
- if(hairRoles.includes(role))return withoutBeret(stage,n)
- if(!role)return drawPortrait(stage,n)
+function drawCafePortrait(stage,n,c,character){
+ if(hairRoles.includes(character))return withoutBeret(stage,n,c)
+ if(!character)return drawPortrait(stage,n,c)
  c.save();c.scale(1/.369,1/.369)
  c.clip(new Path2D('M-51 -69Q0 -85 51 -67L49 -36L74 70H-72L-49 -36Z'))
- c.scale(.369,.369);drawPortrait(stage,n);c.restore()
+ c.scale(.369,.369);drawPortrait(stage,n,c);c.restore()
 }
-function costume(r){
+function costume(r,c=mainInk){
  if(r<2)return
  c.save();c.scale(1/.369,1/.369);c.drawImage(wearImages[r-2],-90,-126,180,126);c.restore()
 }
@@ -2603,8 +2849,8 @@ function reactionImage(k,stage){
  g.drawImage(mask,145,180,290,260,145,180,290,260)
  fittedShock.set(key,out);return out
 }
-function drawPortrait(stage,n){
- if(shock&&shock.at!==null){
+function drawPortrait(stage,n,c){
+ if(c===mainInk&&shock&&shock.at!==null){
   const age=shock.age,k=shockStage(age)
   const overlay=(img,a)=>{c.save();c.globalAlpha=a;c.drawImage(img,-289,-357);c.restore()}
   overlay(reactionImage(k,stage),1)
@@ -2616,7 +2862,7 @@ function drawPortrait(stage,n){
  }
  c.drawImage(bases[stage],-289,-357)
  if(n!==0&&!(n>=15&&n<=18))c.drawImage(expression(n),-289,-357)
- if([2,7,8,21].includes(n)){
+ if(c===mainInk&&[2,7,8,21].includes(n)){
   for(let k of [-1,1]){
    if(n===7&&k>0||n===8&&k<0)continue
    let x=k*(55+stage*4),y=-11
@@ -2657,7 +2903,7 @@ function cover(){
   c.beginPath();c.arc(x+15,114,12,.1,Math.PI-.1);c.strokeStyle='#fff2ce80';c.lineWidth=1;c.stroke()
  }
  box(0,90,360,8,2,'#a3613e');box(0,90,360,4,2,'#f2c383')
- comboClock(now,remain,box)
+ if(!pk||end||now>=pk.start&&now>=pk.block&&now<pk.until)comboClock(now,remain,box)
  if(!frenzyLeft(now)||shock||slam){
   box(23,193,314,16,8,'#11382e')
   if(streak&&!end&&!ghost&&!slam){
