@@ -572,7 +572,7 @@ let level=0,limit=32,reach=0,blinkUntil=0,veg=0,good=0,actualWeight=0
 const roles=[
  ['初始小琦','撒娇加时','向你撒个娇，本局时间增加 6 秒。'],
  ['愤怒小琦','怒拍餐桌','最瘦时只轻弹，不换食物。越胖弹得越高，换入的食物越多。'],
- ['大胃袋小琦','胃口大开','10 秒内每组正常三消额外 +3 点，巧克力除外。'],
+ ['大胃袋小琦','胃口大开','随机将桌上六份食物换成三份蛋糕、三份汉堡，已有的蛋糕和汉堡不变。'],
  ['魔法师小琦','食物召唤术','补齐盘里热量最高的一对，自动三消。巧克力除外。'],
  ['淘气小琦','我不吃这个','点选任意一盘扔掉，不断连。再点技能取消。'],
  ['厨师小琦','黑暗料理','随机清掉盘里三份食物。吃后零增重、断连，绿脸停顿约 3 秒。']
@@ -582,22 +582,21 @@ const baseSkills=[
  {cd:30,cap:1},{cd:24,cap:2},{cd:36,cap:1},
  {cd:28,cap:1},{cd:16,cap:2},{cd:20,cap:2}
 ]
-let tuning={},chargeMs=0,bellyMs=0,cuteUntil=0
+let tuning={},chargeMs=0,cuteUntil=0
 function config(){return tuning[role]||baseSkills[role]}
-function resetCharge(){uses=1;chargeMs=bellyMs=cuteUntil=0}
+function resetCharge(){uses=1;chargeMs=cuteUntil=0}
 function chargeTick(dt){
  if(!dt)return
  const {cd,cap}=config(),period=cd*1000
- const old=uses,active=bellyMs>0
- bellyMs=Math.max(0,bellyMs-dt)
+ const old=uses
 
  if(uses<cap){
   chargeMs+=dt
   while(uses<cap&&chargeMs>=period){uses++;chargeMs-=period}
   if(uses===cap)chargeMs=0
  }
- if(old!==uses||active!==(bellyMs>0))refreshRole()
- else if(uses<cap||bellyMs>0)paintCharge()
+ if(old!==uses)refreshRole()
+ else if(uses<cap)paintCharge()
 }
 function paintCharge(){
  const {cd,cap}=config()
@@ -620,7 +619,7 @@ function paintCharge(){
  }
  const pending=uses<cap&&!unlimited
  const time=pending?' · '+Math.ceil(cd-chargeMs/1000)+'秒':''
- const label=bellyMs>0&&!slam&&!end?'每组 +3 · 剩 '+Math.ceil(bellyMs/1000)+'秒':skillText.dataset.label+(end||slam||cast||choosing?'':time)
+ const label=skillText.dataset.label+(end||slam||cast||choosing?'':time)
  if(skillText.textContent!==label)skillText.textContent=label
 }
 let tongueUntil=0,cast=null,choosing=false,bubble=null
@@ -707,7 +706,7 @@ const lines=[
  {idle:['谁动我鸡腿了？','桌子，你老实点。','我可没生气！','快点嘛！','别让我数到三！'],
   skill:['都给我跳起来！','这桌我拍定了！','给我换一桌！','气得我拍桌！','三、二、一，砰！']},
  {idle:['刚刚是前菜吧？','甜点有专门的胃。','一盘哪够呀？','肚子在打鼓啦！','再加一碗饭！'],
-  skill:['十秒吃个够！','开饭啦！','这才吃到一半！','还能再来一轮！','胃里还有空位！']},
+  skill:['蛋糕和汉堡都要！','一口气来六份！','甜的咸的都来！','给我加餐！','这才够吃嘛！']},
  {idle:['法杖也饿了。','咒语背到哪了？','星星，醒醒！','还差一份呀。','想变个蛋糕吗？'],
   skill:['古娜拉黑暗之神！','噔噔噔噔！','看我的无敌魔法！','嘛哩嘛哩轰！','星星落进盘子里！','缺的那份，现身！','一变二，二变三！']},
  {idle:['嘿嘿，猜猜看？','别盯着我嘛。','猫猫什么都没做。','我能挑食吗？','你看那边！'],
@@ -986,12 +985,6 @@ function overlays(now){
   }
   c.restore()
  }
- if(!end&&!shock&&!poke&&!slam&&bellyMs>0){
-  c.save()
-  c.fillStyle='#823719';c.beginPath();c.roundRect(265,43,83,29,14);c.fill()
-  txt('+3 · '+Math.ceil(bellyMs/1000)+' 秒',306,57,14,'#ffe492')
-  c.restore()
- }
  skillFx(now)
  const r=reaction(now)
  if(r?.n===4)retort(r)
@@ -1250,8 +1243,8 @@ function paintRival(now){
  hudText('pkGap',gap)
  hudText('pkScore',o.score+' 点')
  const dual=now<pk.rivalShieldUntil&&now<pk.rivalBoostUntil&&['护盾','强化'].includes(o.state)
- const status=dual?'盾+强化':o.state==='暂停进食'?'停食':o.state==='胃口大开'?'大胃口':o.state
- const fx=dual||status==='护盾'?'guard':['强化','疯狂','大胃口'].includes(status)?'fire':['清盘','被干扰','不适','停食'].includes(status)?'stop':''
+ const status=dual?'盾+强化':o.state==='暂停进食'?'停食':o.state==='胃口大开'?'换餐中':o.state
+ const fx=dual||status==='护盾'?'guard':['强化','疯狂','换餐中'].includes(status)?'fire':['清盘','被干扰','不适','停食'].includes(status)?'stop':''
  if(ui('pkState').dataset.fx!==fx)ui('pkState').dataset.fx=fx
  hudText('pkState',o.combo+' 连 · '+status)
  const bite=now<pk.bite?.until&&!end?pk.bite:null
@@ -1260,7 +1253,7 @@ function paintRival(now){
  if(bar.dataset.meal!==meal)bar.dataset.meal=meal
  const special=bite&&[4,10,11,8,DUEL_DISH].includes(bite.food)
  const leadTalk=side===-1?'超你啦！':'等等我！'
- const idle=now<pk.start?'准备好了吗？':o.state==='清盘'?'盘子满啦！':fx==='stop'?'缓一缓…':status==='护盾'?'我有护盾！':status==='强化'?'加餐时间！':side===-1?'来追我呀！':side===1?'我会追上的！':'不分上下呀！'
+ const idle=now<pk.start?'准备好了吗？':o.state==='清盘'?'盘子满啦！':fx==='stop'?'缓一缓…':status==='护盾'?'我有护盾！':status==='换餐中'?'换了六份！':status==='强化'?'加餐时间！':side===-1?'来追我呀！':side===1?'我会追上的！':'不分上下呀！'
  hudText('pkLine',end?'下局再比！':bite?.skill?'':special?bite.line:alert?leadTalk:bite?bite.line:idle)
  hudText('pkBite',bite?bite.name+(bite.skill?'·撒娇':'')+(bite.gain?' +'+bite.gain:''):'')
  drawRivalFace(now,bite)
@@ -1398,7 +1391,7 @@ function beginDuel(m){
  const now=performance.now(),start=now+(m?m.delay:3000)
  const opponent=m?m.role:0
  pk={lan:!!m,seed:m?m.seed:Math.floor(Math.random()*4294967296),start,until:start+90000,last:start,mode:pkMode,
-  block:0,clearing:false,shield:0,boost:0,lastSend:0,botNext:start,botEnd:0,botHot:0,botSkill:start+8000,botShield:0,botBoost:0,botPool:[],botBlock:0,
+  block:0,clearing:false,shield:0,boost:0,feastUntil:0,lastSend:0,botNext:start,botEnd:0,botHot:0,botSkill:start+8000,botShield:0,botBoost:0,botPool:[],botBlock:0,
   rival:{role:opponent,score:0,combo:0,peak:0,state:'准备'}}
  pickingPK=testing=trial=unlimited=endless=false;tuning={};role=pendingRole;level=2
  leaveBook()
@@ -1420,10 +1413,9 @@ function botDelay(){
 }
 function botTurn(now){
  const b=pk.rival
- if(now>=pk.botEnd)b.combo=0
  while(pk.botNext<=now&&pk.botNext<pk.until){
   const t=pk.botNext
-  if(!pk.botPool.length)pk.botPool=[0,1,2,3,4,5,6,7,9,10,11,0,1,2,3,4,9,10,11,8]
+  if(!pk.botPool.length)pk.botPool=foodGroups(fixedOdds,mix)
   let choices=Array.from({length:pk.mode+1},()=>Math.floor(Math.random()*pk.botPool.length))
   const idx=choices.sort((a,c)=>cost[pk.botPool[c]]-cost[pk.botPool[a]])[0]
   const food=pk.botPool.splice(idx,1)[0]
@@ -1442,6 +1434,7 @@ function botTurn(now){
   if(food===10)pk.botShield=t+5000
   if(food===4)pk.botBoost=t+5000
  }
+ if(now>pk.botEnd)b.combo=0
  b.state=now<pk.botBlock?'暂停进食':now<pk.botShield?'护盾':now<pk.botBoost?'强化':now<pk.botHot?'疯狂':'进食'
 }
 function receiveHit(now){
@@ -1463,7 +1456,7 @@ function sendDuel(force=false,food){
  const now=performance.now()
  if(!force&&now-pk.lastSend<180)return
  pk.lastSend=now
- const state=pk.clearing?'清盘':now<pk.block?'被干扰':shock?'不适':now<pk.shield?'护盾':now<pk.boost?'强化':bellyMs?'胃口大开':frenzyLeft(now)?'疯狂':'进食'
+ const state=pk.clearing?'清盘':now<pk.block?'被干扰':shock?'不适':now<pk.shield?'护盾':now<pk.boost?'强化':now<pk.feastUntil?'胃口大开':frenzyLeft(now)?'疯狂':'进食'
  roomSocket.send(JSON.stringify({op:'state',score:weight,peak,combo:streak,state,food}))
 }
 function paintDuel(now){
@@ -1472,7 +1465,7 @@ function paintDuel(now){
   const left=Math.max(pk.shield,pk.boost)-now
   const dual=now<pk.shield&&now<pk.boost
   ui('selfEffect').textContent=end?'对战结束':pk.clearing?'清盘中':now<pk.block?'被干扰':dual?'护盾 + 强化':left>0?(pk.shield>=pk.boost?'护盾 ':'强化 ')+Math.ceil(left/1000)+' 秒':'我方状态'
-  ui('selfCombo').textContent=end?'最高 '+peak+' 连':now<pk.start?'准备中':streak+' 连 · '+(shock?'不适':bellyMs?'胃口大开':frenzyLeft(now)?'疯狂':'正常')
+  ui('selfCombo').textContent=end?'最高 '+peak+' 连':now<pk.start?'准备中':streak+' 连 · '+(shock?'不适':now<pk.feastUntil?'换餐中':frenzyLeft(now)?'疯狂':'正常')
  }
  paintRival(now)
  hudText('mass','我 '+weight+'   VS   '+o.score+' 对手')
@@ -1551,8 +1544,8 @@ lvl.onclick=()=>{
  labMass.max=limit-1;labMass.value=weight
  labUses.textContent='无限技能 '+(unlimited?'开':'关')
  lab.querySelector('[data-do=exit]').hidden=!testing
- const {bad,high,low}=batchCounts()
- labOdds.textContent='每批 20 组，初始和补货共用配方。高热量 '+high*5+'%，低热量 '+low*5+'%，巧克力 '+bad*5+'%。单批会波动。高热量每种 '+high+'%（鸡腿、薯条、汉堡、蛋糕、米饭），低热量每种约 '+(low*5/6).toFixed(2)+'%（黄瓜、西蓝花、苹果、鸡蛋、香蕉、草莓）。'
+ const {low,high}=foodOdds()
+ labOdds.textContent=oddsText()+'。开局和补货共用配方，每批 20 组，每组三份。闯关按长期平均计算，单批有波动。低热量每种约 '+(low/6).toFixed(2)+'%（黄瓜、西蓝花、苹果、鸡蛋、香蕉、草莓），高热量每种约 '+(high/5).toFixed(1)+'%（鸡腿、薯条、汉堡、蛋糕、米饭）。续连从 5.5 秒起，每连缩短 0.25 秒，九连为 3.5 秒。'
  lab.showModal()
 }
 lab.oncancel=e=>{e.preventDefault();lab.close();resumeClock()}
@@ -1941,7 +1934,7 @@ function chefsChoice(){
  }
  return choices.sort((a,b)=>cost[b[0].t]-cost[a[0].t])[0]
 }
-const windowFor=n=>4750-250*n,bonusFor=n=>Math.max(0,n-2)
+const windowFor=n=>5750-250*n,bonusFor=n=>Math.max(0,n-2)
 let frenzyUntil=0,peak=0,comboStart=0
 function frenzyLeft(now){
  return end?0:Math.max(0,frenzyUntil-(holdAt===null?now:holdAt))
@@ -2392,6 +2385,34 @@ function resetSkills(){
  resetCharge();charm=false;burst=null;drops=[]
  cv.style.transform=''
 }
+function serveFeast(now){
+ // Sample only the exposed pile, never the tray, hidden reserve or next batch.
+ const options=balls.filter(b=>b.t!==6&&b.t!==7&&b.position.y>shutter+3&&b.position.y<400&&Matter.Query.point(balls,b.position)[0]===b)
+ if(options.length<6){say('桌上可换的食物不足六份，技能已保留');return false}
+ // Leave one food radius below the awning so larger pieces can settle in view.
+ const clear=options.filter(b=>b.position.y>=shutter+32)
+ const picks=clear.length>=6?mix(clear).slice(0,6):mix(options.sort((a,b)=>b.position.y-a.position.y).slice(0,6))
+ const {Body,Sleeping}=Matter
+ const replacements=picks.map((old,i)=>{
+  const fresh=food(i<3?7:6,0)
+  Body.setPosition(fresh,old.position)
+  Body.setAngle(fresh,old.angle)
+  Body.setVelocity(fresh,old.velocity)
+  Body.setAngularVelocity(fresh,old.angularVelocity)
+  fresh.servedAt=now
+  return fresh
+ })
+ // Swap rigid bodies so the new sprites and tap targets share the same contour.
+ picks.forEach((old,i)=>{
+  Composite.remove(engine.world,old)
+  balls[balls.indexOf(old)]=replacements[i]
+ })
+ Composite.add(engine.world,replacements)
+ for(const b of balls)Sleeping.set(b,false)
+ if(pk){pk.feastUntil=now+1800;sendDuel(true)}
+ sfx([[0,523,660,1,.015,.14],[85,660,784,1,.015,.16],[180,784,1046,1,.016,.2]])
+ return true
+}
 function ability(){
  if(cast||poke?.locked)return
  clearPoke()
@@ -2406,8 +2427,8 @@ function ability(){
   if(pk){weight+=8;actualWeight=weight;say('撒娇成功！能量 +8');sendDuel(true,DUEL_CUTE)}
   else{roundLeft+=6000;speakLine('skill');say('撒娇成功！时间 +6 秒')}
  }else if(role===2){
-  if(bellyMs>0)return
-  bellyMs=10000;speakLine('skill');say('胃口大开！10 秒内每组额外 +3 点')
+  if(!serveFeast(lastAction))return
+  speakLine('skill');say('换好啦！蛋糕 ×3 · 汉堡 ×3')
  }else if(role===3){
   const t=pairFood();if(t>=0)beginCast('magic',t,tray.length);return
  }else if(role===4){
@@ -2424,7 +2445,7 @@ function refreshRole(){
  let label=roles[role][1]
  if(role===0)label=pk?'撒娇 +8点':'撒娇 +6秒'
  if(role===1)label=['轻弹不换位','局部换位','半桌重排','大幅重排','整桌翻腾'][tier(weight)]
- if(role===2)label='胃口大开 +3'
+ if(role===2)label='换餐 ×6'
  if(needPair)label='需一对非巧克力'
  if(needTray)label='先放食物'
  if(needThree)label='还需放 '+(3-tray.length)+' 份'
@@ -2432,7 +2453,7 @@ function refreshRole(){
  if(cast)label='技能发动中'
  if(slam)label=slam.comic?'戳脸彩蛋 · 不耗技能':'怒拍餐桌 · 拍桌中'
  skillText.dataset.label=label
- power.disabled=!!poke?.locked||needThree||!!cast||needPair||needTray||!!shock||!!end||!available||charm||!!slam||bellyMs>0
+ power.disabled=!!poke?.locked||needThree||!!cast||needPair||needTray||!!shock||!!end||!available||charm||!!slam
  collection.disabled=!!pk||!!poke?.locked||!!cast||!!shock||!!slam
  power.title=roles[role][2]+' 每点 '+config().cd+' 秒，上限 '+config().cap+' 点。'
  paintCharge()
@@ -2454,8 +2475,7 @@ function match(t,now){
  deadline=now+(streak===10?5000:windowFor(streak))
  const mult=(hot?2:1)*(charm?2:1);charm=false
  const bonus=bonusFor(streak)
- const extra=role===2&&bellyMs>0?3:0
- const gain=cost[t]*mult+bonus+extra+(pk&&now<pk.boost?2:0)
+ const gain=cost[t]*mult+bonus+(pk&&now<pk.boost?2:0)
  burst=streak>=3?{n:streak,start:now,life:streak===10?1040:560}:null
  weight+=gain
  // Combos affect score only. Skill points come from elapsed time.
@@ -2465,7 +2485,7 @@ function match(t,now){
  queueBite(t,xs,now,1)
  const multiplier=mult>1?' ×'+mult:''
  if(endless)say(mealNames[t]+' +'+gain+' 点 · +'+gift/1000+' 秒'+(testing?' · 测试局':' · +'+earned+' 金币'))
- else say(mealNames[t]+multiplier+'  共 +'+gain+' 点'+(bonus?'（含连击 +'+bonus+'）':'')+(extra?' 胃口 +3':''))
+ else say(mealNames[t]+multiplier+'  共 +'+gain+' 点'+(bonus?'（含连击 +'+bonus+'）':''))
  if(pk)duelMeal(t,now)
  if(!pk&&!endless&&weight>=limit){end='过关！';unlock()}
  else if(streak===10){frenzyUntil=now+5000;frenzyChord()}
@@ -2511,7 +2531,7 @@ function comboClock(now,remain,box){
    }
   }
   const title=pk?(end?'对战结束':roles[role][0]):ghost?'试吃时间':end?(!endless&&weight>=limit?'体重达标！':end):roles[role][0]
-  const sub=pk?'对战中 · '+(weight===pk.rival.score?'比分持平':(weight>pk.rival.score?'领先 ':'落后 ')+Math.abs(weight-pk.rival.score)+' 点'):ghost?'不计入进度':end?'已消除 '+count+' 组':endless?'下组 +'+timeGift()/1000+' 秒 · 最佳 '+wallet.best+' 点':ticked===null?'高热量 '+(55-level*5)+'% · 巧克力 '+(5+5*Math.floor(level/2))+'%':'还差 '+(limit-weight)+' 点 · 选数字大的食物'
+  const sub=pk?'对战中 · '+(weight===pk.rival.score?'比分持平':(weight>pk.rival.score?'领先 ':'落后 ')+Math.abs(weight-pk.rival.score)+' 点'):ghost?'不计入进度':end?'已消除 '+count+' 组':endless?'下组 +'+timeGift()/1000+' 秒 · 最佳 '+wallet.best+' 点':ticked===null?oddsText():'还差 '+(limit-weight)+' 点 · 选数字大的食物'
   txt(title,180,151,19,'#fff0d1');txt(sub,180,177,12,'#ffdfa8')
   for(let k of [-1,1]){txt('✦',180+k*116,152,15,'#ebbb76');txt('✧',180+k*133,174,11,'#f5d6a5')}
   return
@@ -2608,20 +2628,34 @@ function tableware(now){
  }
 }
 
-// Each batch carries 20 triples. Shuffle within each energy class.
-function batchCounts(){
- const difficulty=pk?2:endless?Math.min(5,Math.floor(count/10)):level
- const bad=1+Math.floor(difficulty/2),high=11-difficulty
- return {bad,high,low:20-high-bad}
+// Percentage targets before skills. A group holds three identical pieces.
+const fixedOdds={low:65,high:30,bad:5}
+const storyOdds=levels.map((_,i)=>({low:58+i,high:40-2*i,bad:2+i}))
+function foodOdds(){return pk||endless?fixedOdds:storyOdds[level]}
+function oddsText(){
+ const {low,high,bad}=foodOdds()
+ return '低热量 '+low+'% · 高热量 '+high+'% · 巧克力 '+bad+'%'
 }
-function batch(){
- const {bad,high,low}=batchCounts()
- const shuffle=pk?duelShuffle:mix
+// Round cumulative quotas with one shared offset. The group counts always
+// add to 20, with the exact requested average over the five possible offsets.
+function batchCounts(odds,offset){
+ const bad=Math.floor((odds.bad+offset)/5)
+ const rich=Math.floor((odds.bad+odds.high+offset)/5)
+ return {bad,high:rich-bad,low:20-rich}
+}
+function foodGroups(odds,shuffle){
+ const offset=odds===fixedOdds?0:Math.floor(Math.random()*5)
+ const {bad,high,low}=batchCounts(odds,offset)
  const types=Array(bad).fill(cocoa)
  for(const [pool,total] of [[[0,1,2,3,10,11],low],[[4,5,6,7,9],high]]){
   for(let n=0;n<total;n+=pool.length)types.push(...shuffle([...pool]).slice(0,Math.min(pool.length,total-n)))
  }
- return shuffle(types.flatMap(t=>[t,t,t]))
+ return types
+}
+function batch(){
+ // Only the shared board consumes the LAN seed. Skills and bots use a separate shuffle.
+ const shuffle=pk?duelShuffle:mix
+ return shuffle(foodGroups(foodOdds(),shuffle).flatMap(t=>[t,t,t]))
 }
 function arrange(){
  stock=batch()
@@ -3298,8 +3332,23 @@ c.save();c.beginPath();c.rect(0,limited?shutter:98,360,402-(limited?shutter:98))
  }
  c.save();c.translate(x,y);c.rotate(b.angle+spin)
  c.globalAlpha=1
+ const gleam=b.servedAt===undefined?0:Math.max(0,1-(now-b.servedAt)/1650)
+ if(gleam){
+  c.shadowColor='#ffb321';c.shadowBlur=15*gleam
+ }
  c.drawImage(A.im,-b.offset.x,-b.offset.y,A.size,A.size)
  c.restore()
+ if(gleam>0){
+  c.save()
+  c.globalAlpha=Math.min(1,gleam*2)
+  const r=22+3*Math.sin(gleam*10)
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2)
+  c.strokeStyle='#c4671e';c.lineWidth=3.5;c.stroke()
+  c.strokeStyle='#ffef80';c.lineWidth=2;c.stroke()
+  sparkle(x-r*.72,y-r*.72,6,'#fff8c9')
+  sparkle(x+r*.8,y-r*.54,4,'#fffdf0')
+  c.restore()
+ }
  if(show.checked)for(let part of b.parts.slice(b.parts.length>1?1:0)){
  c.beginPath();for(let v of part.vertices)c.lineTo(v.x,v.y);c.closePath();c.strokeStyle='#0e315f';c.lineWidth=.7;c.stroke()}
  if(!show.checked&&numbers.checked&&y>=shutter+1){
