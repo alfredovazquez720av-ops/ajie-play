@@ -75,7 +75,7 @@ main>header{gap:3px;white-space:nowrap}
 #chargeTrack b{height:100%;display:block;background:#83eee0;border-radius:8px}
 #chargeTrack b.ready{background:#ffda75}
 #skills #power{padding:5px 2px 6px;min-width:0}
-#skills #power:disabled{filter:none;opacity:1;background:#526c64;box-shadow:0 3px #354943}
+#skills #power[aria-disabled=true]{filter:none;opacity:1;background:#526c64;box-shadow:0 3px #354943}
 #skills #power small{line-height:1.25}
 #description b span{font-size:12px;float:right;font-weight:600}
 #labTune input{width:55px}
@@ -223,7 +223,7 @@ main #marker{box-shadow:0 1px 2px #74371e88;background:#ed695a!important;border-
 #skills{margin:13px 0 7px}
 #skills #power,#skills #collection{border:1px solid #236c53;box-shadow:inset 0 2px #fffb,0 3px #16523d;background:linear-gradient(#3c9d7c,#21745e);border-radius:16px;color:#fff9ee}
 #skills #collection{background:linear-gradient(#cb7857,#9d4837);border-color:#994834;box-shadow:inset 0 2px #fff8,0 3px #873b28}
-#skills #power:disabled{background:linear-gradient(#668878,#4c6b60);border-color:#3d6357}
+#skills #power[aria-disabled=true]{background:linear-gradient(#668878,#4c6b60);border-color:#3d6357}
 #chargeTrack b.ready{background:linear-gradient(#fff2ae,#ffbe32)}
 #chargeTrack b{background:#63f7d0}
 body.duel #skills{margin-top:10px}
@@ -310,13 +310,13 @@ body.duel #pkShade b{position:absolute;top:41.4%;transform:translateY(-50%);font
  background:linear-gradient(155deg,#298b71,#145b50);border-color:#145d4f;
  box-shadow:inset 0 2px #ffffff6b,0 3px #104b41,0 5px 8px #8e57212b
 }
-#skills #power:disabled{background:linear-gradient(150deg,#527b72,#36595a);box-shadow:inset 0 2px #ffffff4c,0 3px #294c47}
+#skills #power[aria-disabled=true]{background:linear-gradient(150deg,#527b72,#36595a);box-shadow:inset 0 2px #ffffff4c,0 3px #294c47}
 #skillGem{grid-row:1/3;display:grid;place-items:center}
 #power .badge{display:grid;place-items:center;border-radius:50%;width:34px;height:34px;color:#ac4d26;
  background:linear-gradient(145deg,#fffbdc,#ffc14b);border:2px solid #fff4b8;
  box-shadow:0 0 0 1px #975225,0 2px 3px #0c2d2766,inset 0 -3px #e69732}
 #skills #power .badge svg{width:20px;height:20px;stroke:currentColor;display:block}
-#power:disabled .badge{background:linear-gradient(#dcfff9,#72c7b8);color:#245755;border-color:#cafff2;box-shadow:inset 0 -2px #66a895,0 1px 2px #15352a99}
+#power[aria-disabled=true] .badge{background:linear-gradient(#dcfff9,#72c7b8);color:#245755;border-color:#cafff2;box-shadow:inset 0 -2px #66a895,0 1px 2px #15352a99}
 #power .skillTop{display:flex;align-items:center;justify-content:space-between;gap:2px;white-space:nowrap}
 #roleTitle{font-size:13px}
 #power #skillCount{min-width:28px;border-radius:9px;text-align:center;font-size:11px;padding:2px 4px;color:#ffdf85;background:#0b3936ab;font-variant-numeric:tabular-nums}
@@ -368,7 +368,18 @@ body.duel #pkShade b{position:absolute;top:41.4%;transform:translateY(-50%);font
  body:not(.duel) #skillGem{display:none}
  body:not(.duel) #skills #power #skillText{text-align:center}
 }
-</style><main><header><a href="../" style="text-decoration:none;color:#245c50;font-size:14px;font-weight:700;padding:8px 0">游戏厅</a><span id=lvl></span><button id=soundMode title="切换配乐或静音">♫ 提速</button><button id=again onclick="restartRun()">重来</button></header>
+
+#breakMenu,#skillHint{color:#633d2b;background:#fff8e8;border:2px solid #d8a368;border-radius:22px;box-shadow:0 8px 28px #43211044;padding:18px;width:min(86vw,330px);text-align:center}
+#breakMenu{margin:auto}
+#breakMenu::backdrop{background:#31180d88}
+#breakMenu button{display:block;width:100%;padding:11px;margin-top:10px;border-radius:14px;background:#ffedcc;color:#804527}
+#breakMenu #keepPlaying{background:#286b59;color:white}
+#breakMenu small,#skillHint small{display:block;margin-top:7px;font-size:12px;color:#80553a}
+#breakMenu summary{display:none}
+#skillHint{position:fixed;z-index:100;left:50%;transform:translateX(-50%);pointer-events:none;font-size:14px;line-height:1.5;padding:12px 16px}
+#skillHint strong{display:block;font-size:17px;margin-bottom:4px}
+#power{touch-action:none;-webkit-touch-callout:none}
+</style><main><header><a href="../" style="text-decoration:none;color:#245c50;font-size:14px;font-weight:700;padding:8px 0">游戏厅</a><span id=lvl></span><button id=soundMode title="切换配乐或静音">♫ 提速</button><button id=again onclick="openBreak()">重来</button></header>
 <div class=meter><section><span id="score"></span><span id="mass"></span></section><div class="track"><div id="fill"></div><span id=marker>♥</span></div></div>
 
 <div id=gamebox><div id=pkShade hidden><b id=pkNotice></b></div><canvas width=720 height=1084></canvas><div hidden id=result><strong id=outcome></strong><p id=reason></p><span id=earnings></span><button onclick="advance()" id=next></button><button id=resultShop onclick="showBook()">角色商店</button></div></div>
@@ -380,7 +391,7 @@ body.duel #pkShade b{position:absolute;top:41.4%;transform:translateY(-50%);font
  </div>
  <span class=rivalResult><b id=pkScore></b><span id=pkGap aria-live=polite></span></span>
 </div>
-<div id=skills><button id=power onclick="ability()"><span id=skillGem></span><span class=skillTop><span id=roleTitle></span><span id=skillCount></span></span><small id=skillText></small><span id="chargeTrack" aria-hidden="true"><i><b></b></i><i><b></b></i></span></button><button id=collection onclick="showBook()">角色商店<small>选角色 · 换模式</small></button></div>
+<div id=skills><button id=power aria-describedby="skillHint"><span id=skillGem></span><span class=skillTop><span id=roleTitle></span><span id=skillCount></span></span><small id=skillText></small><span id="chargeTrack" aria-hidden="true"><i><b></b></i><i><b></b></i></span></button><button id=collection onclick="showBook()">角色商店<small>选角色 · 换模式</small></button></div>
 <div hidden id=book role="dialog" aria-modal="true" aria-labelledby="selectTitle"><div id=card><div id="awning" aria-hidden="true"></div>
 <div id="brand"><svg viewBox="0 0 84 76" aria-hidden="true">
 <g stroke="#863f2f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7">
@@ -405,6 +416,7 @@ body.duel #pkShade b{position:absolute;top:41.4%;transform:translateY(-50%);font
  <p id=pkRules>90 秒拼能量，满盘停 3 秒。三消<b style='color:#b22c49'>草莓干扰</b>对手，<b style='color:#146494'>香蕉护盾</b>防干扰，<b style='color:#a94a0b'>鸡腿强化</b>得分。</p>
  <div id=lanBox hidden>
   <p id=lanHelp></p>
+<button hidden id=lanToggle onclick="toggleLocalEntry()" style="font-size:12px;padding:4px 10px;margin:3px 0">同一 Wi-Fi？使用电脑局域网</button>
   <div id=lanEntry hidden><input id=hostAddress autocomplete="off" autocapitalize="none" spellcheck=false inputmode=url aria-label="电脑局域网 IP 或邀请链接" placeholder="电脑 IP 或邀请链接"><a id=openLAN href="#room" referrerpolicy=no-referrer>进入局域网</a></div>
   <div hidden id=inviteTools><input readonly id=inviteURL aria-label="好友邀请链接" onclick="this.select()"><button id=inviteCopy>复制邀请</button></div>
   <img hidden id=inviteQR alt="好友扫码加入房间">
@@ -420,11 +432,18 @@ body.duel #pkShade b{position:absolute;top:41.4%;transform:translateY(-50%);font
 <details id=mixer><summary>声音设置</summary>
 <label>背景音乐<input id=musicVolume type=range min=0 max=130 step=5 value=100><output id=musicRead>100%</output></label>
 <label>游戏音效<input id=fxVolume type=range min=0 max=130 step=5 value=100><output id=fxRead>100%</output></label>
-<small>音量自动保存，静音和仅音效模式优先。</small></details>
+<small>自动保存 · 静音和仅音效优先</small></details>
 </div></div>
 <p id=note>正在准备食物…</p><p id=guide>首次取食开始充能 · 三连加分 · 十连疯狂进食 5 秒</p>
 
 
+<dialog id=breakMenu aria-labelledby=breakTitle>
+<strong id=breakTitle>休息一下</strong><small id=breakInfo></small>
+<div id=breakAudio></div>
+<button id=keepPlaying autofocus>继续游戏</button>
+<button id=retryRun>重新挑战</button>
+<small id=breakTip></small></dialog>
+<div id=skillHint hidden role=tooltip><strong id=hintTitle></strong><span id=hintBody></span><small id=hintFoot></small></div>
 <dialog id=buyDialog aria-labelledby=buyTitle><strong id=buyTitle>永久解锁</strong><p id=buyMessage></p><div><button onclick="buyDialog.close()">再想想</button><button class=on id=confirmBuy onclick="purchase()">确认购买</button></div></dialog>
 <dialog id="lab"  aria-label="开发测试">
 <header><strong>试吃实验室</strong><button data-do="close">返回</button></header>
@@ -1262,6 +1281,226 @@ function paintRival(now){
 let pk=null,pkMode=1,pickingPK=false,roomSocket=null
 const robotNames=['简单','普通','困难']
 const localGame=location.protocol==='http:'&&location.port==='8765'
+const remoteEndpoint=''
+const onlineGame=!localGame&&location.protocol==='https:'
+const directMode=onlineGame&&true
+let reconnectTimer,heartbeat,connectTimeout
+;(()=>{
+const states = new Set(['清盘','被干扰','不适','护盾','强化','胃口大开','疯狂','进食'])
+const random = () => crypto.getRandomValues(new Uint32Array(1))[0]
+function send(ws, packet) {
+  if (ws?.readyState === 1) ws.send(JSON.stringify(packet))
+}
+class DuelRoom {
+  constructor() { this.players=[] }
+  attach(ws,op,codeValue){
+    const params=new URLSearchParams({op,code:codeValue})
+    const hello=setTimeout(()=>ws.close(1008,'timeout'),8000)
+    let player=null, count=0, windowAt=Date.now()
+    const fail=message=>{send(ws,{op:'error',message}); ws.close(1008,'room')}
+    ws.addEventListener('message',e=>{
+      if(typeof e.data!=='string'||e.data.length>1024)return ws.close(1009,'size')
+      const now=Date.now()
+      if(now-windowAt>=1000){count=0;windowAt=now}
+      if(++count>40)return ws.close(1008,'rate')
+      let data
+      try { data=JSON.parse(e.data) } catch {return ws.close(1007,'json')}
+      if(!data||typeof data!=='object')return
+      if(!player){
+        clearTimeout(hello)
+        if(data.op!==params.get('op'))return fail('连接请求无效')
+        const code=params.get('code')
+        if(data.op==='resume'){
+          const p=this.players.find(x=>x.token===data.token)
+          if(!p||!this.start)return fail('重连已过期')
+          const old=p.ws
+          player=p;p.ws=ws;clearTimeout(p.grace)
+          old?.close(1000,'replaced')
+          const other=this.other(p)
+          send(ws,{op:'resumed',state:other.state,remaining:this.start+90000-now,away:!other.ws})
+          send(other.ws,{op:'back'})
+          return
+        }
+        const role=data.role
+        if(!Number.isInteger(role)||role<0||role>5)return fail('角色无效')
+        if(data.op==='create'){
+          if(this.players.length)return fail('房号冲突，请重新建房')
+        }else if(data.op!=='join'||this.players.length!==1||!this.players[0].ws){
+          return fail('房间不存在或已满，请核对房间号。')
+        }
+        player={ws,token:crypto.randomUUID(),hit:0,state:{role,score:0,combo:0,peak:0,state:'准备'}}
+        this.players.push(player)
+        if(this.players.length===1){
+          send(ws,{op:'room',code})
+          this.timer=setTimeout(()=>this.close('expired'),300000)
+        }else{
+          clearTimeout(this.timer)
+          this.start=now+3000
+          const seed=random()
+          for(const p of this.players)send(p.ws,{op:'go',code,token:p.token,role:this.other(p).state.role,delay:3000,seed})
+          this.timer=setTimeout(()=>this.close('finish'),93000)
+        }
+        return
+      }
+      if(player.ws!==ws||!this.players.includes(player))return
+      if(data.op==='leave')return this.close('left')
+      if(data.op==='ping')return send(ws,{op:'pong',remaining:this.start?this.start+90000-now:null})
+      if(!this.start||now<this.start||now>=this.start+90000)return
+      const other=this.other(player)
+      if(data.op==='hit'&&now-player.hit>=1500){
+        player.hit=now;send(other.ws,{op:'hit'})
+      }
+      if(data.op!=='state')return
+      const {score,combo,peak,state,food}=data, prev=player.state
+      if(![score,combo,peak].every(Number.isInteger)||score<prev.score||score>5000||
+          combo<0||combo>peak||peak>10||peak<prev.peak||!states.has(state))return
+      const bite=Number.isInteger(food)&&food>=-2&&food<=11&&
+        ((food===8||food===-2)?state==='不适'&&prev.state!=='不适':score>prev.score)
+      player.state={role:prev.role,score,combo,peak,state}
+      send(other.ws,{op:'state',state:player.state,food:bite?food:null})
+    })
+    const lost=()=>{
+      clearTimeout(hello)
+      if(!player||player.ws!==ws||!this.players.includes(player))return
+      player.ws=null
+      if(!this.start)return this.close('left')
+      send(this.other(player).ws,{op:'away'})
+      player.grace=setTimeout(()=>this.close('left'),12000)
+    }
+    ws.addEventListener('close',lost)
+    ws.addEventListener('error',lost)
+
+  }
+  other(p){return this.players[0]===p?this.players[1]:this.players[0]}
+  close(op){
+    clearTimeout(this.timer)
+    for(const p of this.players){
+      clearTimeout(p.grace)
+      send(p.ws,op==='finish'?{op,self:p.state,other:this.other(p).state}:{op})
+      p.ws?.close(1000,op)
+    }
+    this.players=[];this.start=0
+  }
+}
+// A local endpoint and a DataConnection share the Worker protocol.
+class Link extends EventTarget {
+  readyState=1
+  deliver(data){
+    if(this.readyState===1)this.dispatchEvent(new MessageEvent('message',{data}))
+  }
+  close(){
+    if(this.readyState!==1)return
+    this.readyState=3
+    this.dispatchEvent(new Event('close'))
+    this.shutdown?.()
+  }
+}
+class FriendSocket {
+  readyState=0
+  constructor(op,code){
+    this.op=op
+    this.code=op==='create'?String(100000+random()%900000):code
+    this.host=op==='create'
+    this.start()
+  }
+  async start(){
+    try{
+      if(!window.Peer)await new Promise((resolve,reject)=>{
+        const src=document.createElement('script')
+        src.src='./friend-peer.js';src.onload=resolve;src.onerror=reject
+        document.head.append(src)
+      })
+      if(this.readyState===3)return
+      const name='ajie-foodmatch-v1-'+this.code
+      const peer=this.peer=this.host?new Peer(name):new Peer()
+      peer.on('error',e=>{
+        if(this.host&&this.readyState===1&&!['network','server-error','socket-error','socket-closed'].includes(e.type))return
+        if(this.readyState===1&&this.channel?.open)return
+        this.fail(e.type==='peer-unavailable'?'好友不在线，请核对房间号。':e.type==='unavailable-id'?'房号冲突，请重新建房。':'好友服务连接失败，请检查网络。')
+      })
+      peer.on('disconnected',()=>{
+        if(this.readyState===3||peer.destroyed)return
+        if(!this.host&&this.channel?.open)return
+        this.reconnect=setTimeout(()=>{if(!peer.destroyed&&peer.disconnected)peer.reconnect()},1200)
+      })
+      peer.on('close',()=>this.close())
+      peer.on('connection',c=>{
+        if(!this.host||!this.room||this.pending>=3){c.close();return}
+        this.pending++
+        const link=new Link()
+        link.send=data=>{if(c.open)c.send(data)}
+        link.shutdown=()=>{this.pending--;setTimeout(()=>c.close(),120)}
+        c.on('data',data=>link.deliver(data))
+        c.on('close',()=>link.close())
+        c.on('error',()=>link.close())
+        this.room.attach(link,c.metadata?.resume?'resume':'join',this.code)
+      })
+      peer.once('open',()=>{
+        if(this.readyState!==0)return
+        if(this.host){
+          this.pending=0
+          this.room=new DuelRoom()
+          const link=this.loop=new Link()
+          link.send=data=>queueMicrotask(()=>this.message(data))
+          link.shutdown=()=>setTimeout(()=>this.close(),150)
+          this.room.attach(link,'create',this.code)
+          this.open()
+        }else{
+          const c=this.channel=peer.connect(name,{reliable:true,serialization:'json',metadata:{resume:this.op==='resume'}})
+          c.on('open',()=>this.open())
+          c.on('data',data=>this.message(data))
+          c.on('close',()=>this.close())
+          c.on('error',()=>this.close())
+        }
+      })
+    }catch{this.fail('浏览器无法建立直连，请用系统浏览器打开。')}
+  }
+  fail(message){
+    if(this.readyState===3)return
+    if(this.op!=='resume')this.onmessage?.({data:JSON.stringify({op:'error',message})})
+    this.close()
+  }
+  open(){
+    if(this.readyState!==0)return
+    this.readyState=1;this.onopen?.()
+  }
+  message(data){
+    if(this.readyState!==1||typeof data!=='string'||data.length>2048)return
+    let m
+    try{m=JSON.parse(data)}catch{return}
+    if(!m||typeof m.op!=='string')return
+    if(m.op==='go'){
+      if(this.started||this.op==='resume'||!Number.isInteger(m.role)||m.role<0||m.role>5||m.code!==this.code||!Number.isInteger(m.seed)||m.delay!==3000)return
+      this.started=true
+    }
+    if(!this.host&&m.op==='room')return
+    const valid=x=>x&&Number.isInteger(x.role)&&x.role>=0&&x.role<6&&
+      Number.isInteger(x.score)&&x.score>=0&&x.score<=5000&&Number.isInteger(x.peak)&&
+      Number.isInteger(x.combo)&&x.combo>=0&&x.combo<=x.peak&&x.peak<=10&&
+      (states.has(x.state)||x.state==='准备')
+    if(['state','resumed'].includes(m.op)&&!valid(m.state))return
+    if(m.op==='state'&&m.food!=null&&(!Number.isInteger(m.food)||m.food < -2||m.food>11))return
+    if(m.op==='pong'&&(!Number.isFinite(m.remaining)||m.remaining<0||m.remaining>93000))return
+    if(m.op==='finish'&&(!valid(m.self)||!valid(m.other)))return
+    this.onmessage?.({data})
+  }
+  send(data){
+    if(this.readyState!==1)return
+    if(this.host)this.loop.deliver(data)
+    else if(this.channel?.open)this.channel.send(data)
+  }
+  close(){
+    if(this.readyState===3)return
+    this.readyState=3;clearTimeout(this.reconnect)
+    this.loop?.close()
+    const peer=this.peer
+    setTimeout(()=>peer?.destroy(),250)
+    this.onclose?.()
+  }
+}
+window.FriendSocket=FriendSocket
+
+})()
 const roomFragment=/^#room(?:=(\d{6}))?$/
 function privateHost(host){
  const q=host.split('.')
@@ -1289,21 +1528,29 @@ document.getElementById('inviteCopy').onclick=async()=>{
  }catch{ui('inviteCopy').textContent='长按复制'}
 }
 function showInvite(code){
- ui('pkStatus').textContent='房间号 '+code+' · 等好友加入'
- ui('inviteURL').value=location.origin+'/#room='+code
+ ui('lanToggle').hidden=ui('lanEntry').hidden=true;ui('pkStatus').textContent='房间号 '+code+' · 等好友加入'
+ ui('inviteURL').value=location.origin+location.pathname+(directMode?'?v=friend1':'')+'#room='+code
  ui('inviteTools').hidden=false;ui('inviteCopy').textContent='复制邀请'
  const img=ui('inviteQR')
  img.onerror=()=>{img.hidden=true}
- img.hidden=false;img.src='/invite/'+code+'.svg'
+ img.hidden=!localGame;if(localGame)img.src='/invite/'+code+'.svg'
  ui('roomForm').style.display='none'
- ui('lanHelp').textContent='好友连同一 Wi-Fi 扫码，选好角色后点「加入房间」。'
+ ui('lanHelp').textContent=onlineGame?'分享邀请链接或六位房号，好友加入即开赛。房间保留 5 分钟。':'好友连同一 Wi-Fi 扫码，选好角色后点「加入房间」。'
  ui('pkStatus').scrollIntoView({block:'nearest'})
 }
+function toggleLocalEntry(){
+ const input=ui('lanEntry')
+ input.hidden=!input.hidden
+ ui('lanToggle').textContent=input.hidden?'同一 Wi-Fi？使用电脑局域网':'收起局域网入口'
+ if(!input.hidden)ui('hostAddress').focus()
+}
 function lobbyControls(){
- ui('lanEntry').hidden=localGame
+ ui('lanToggle').hidden=!onlineGame
+ ui('lanToggle').textContent='同一 Wi-Fi？使用电脑局域网'
+ ui('lanEntry').hidden=localGame||onlineGame
  ui('inviteTools').hidden=ui('inviteQR').hidden=true
- ui('roomForm').style.display=localGame?'flex':'none'
- ui('lanHelp').textContent=localGame?'同一 Wi-Fi 下，创建房间或输入六位房间号。双方加入后倒数 3 秒开赛。':'电脑先启动好友房，两台设备连接同一 Wi-Fi。可直接扫房主的二维码，或在下方填电脑地址。'
+ ui('roomForm').style.display=localGame||onlineGame?'flex':'none'
+ ui('lanHelp').textContent=onlineGame?'远程试玩 · 双方保持页面打开，加入后 3 秒开赛。直连可能向对方显示 IP，仅邀熟人。':localGame?'同一 Wi-Fi 下，创建房间或输入六位房间号。双方加入后倒数 3 秒开赛。':'电脑先启动好友房，两台设备连接同一 Wi-Fi。可直接扫房主的二维码，或在下方填电脑地址。'
 }
 if(localGame){
  for(const a of document.querySelectorAll('a[href="../"]'))a.href='https://alfredovazquez720av-ops.github.io/ajie-play/'
@@ -1333,25 +1580,77 @@ function paintDuelMenu(){
 }
 function dropRoom(msg=''){
  const ws=roomSocket;roomSocket=null
- if(ws)ws.close()
+ clearTimeout(connectTimeout);clearTimeout(reconnectTimer);clearInterval(heartbeat)
+ if(ws){
+  if(onlineGame&&ws.readyState===1)ws.send(JSON.stringify({op:'leave'}))
+  ws.close()
+ }
  lobbyControls();ui('pkStatus').textContent=msg;ui('cancelRoom').hidden=true
  if(pickingPK)paintDuelMenu()
 }
 function connectRoom(join){
  const code=ui('pkCode').value.trim()
- if(roomSocket||!localGame||!owned(pendingRole))return
- if(join&&!/^[0-9]{6}$/.test(code)){ui('pkStatus').textContent='请输入六位房间号';return}
+ if(directMode&&!window.RTCPeerConnection){ui('pkStatus').textContent='当前浏览器不支持直连，请用 Safari 或 Chrome 打开。';return}
+ if(roomSocket||(!localGame&&!onlineGame)||!owned(pendingRole))return
+ if(join&&!/^[1-9][0-9]{5}$/.test(code)){ui('pkStatus').textContent='请输入六位房间号';return}
  wakeAudio()
- const ws=roomSocket=new WebSocket('ws://'+location.host+'/duel')
- ui('pkStatus').textContent='正在连接…';ui('cancelRoom').hidden=false;paintDuelMenu()
- ws.onopen=()=>ws.send(JSON.stringify({op:join?'join':'create',code,role:pendingRole}))
+ openRoomSocket(join?'join':'create',join?code:'')
+}
+function retryConnection(){
+ if(!pk||end||!pk.ticket)return
+ const match=pk
+ if(!pk.offlineAt)pk.offlineAt=performance.now()
+ if(performance.now()-pk.offlineAt>11000)return stopDuel('重连超时')
+ reconnectTimer=setTimeout(()=>{
+  if(pk===match&&!end)openRoomSocket('resume',match.ticket.code)
+ },700)
+}
+function openRoomSocket(op,code){
+ const resume=op==='resume'
+ const url=onlineGame?remoteEndpoint+'?op='+op+'&code='+code:'ws://'+location.host+'/duel'
+ const ws=roomSocket=directMode?new FriendSocket(op,code):new WebSocket(url)
+ if(!resume){
+  ui('lanToggle').hidden=ui('lanEntry').hidden=true;ui('pkStatus').textContent='正在连接…';ui('cancelRoom').hidden=false;paintDuelMenu()
+ }
+ const timeout=connectTimeout=setTimeout(()=>{if(roomSocket===ws)ws.close()},resume?5000:20000)
+ let pingAt=0
+ ws.onopen=()=>{
+  if(ws!==roomSocket)return
+  ws.send(JSON.stringify({op,code,role:pendingRole,token:resume?pk.ticket.token:undefined}))
+ }
  ws.onmessage=e=>{
   if(ws!==roomSocket)return
   const m=JSON.parse(e.data)
-  if(m.op==='room')showInvite(m.code)
-  if(m.op==='error')dropRoom(m.message)
-  if(m.op==='go')beginDuel(m)
+  clearTimeout(timeout)
+  if(m.op==='error')return resume?stopDuel(m.message):dropRoom(m.message)
+  if(m.op==='expired')return dropRoom('等待超过 5 分钟，请重新建房。')
+  if(m.op==='room')return showInvite(m.code)
+  if(m.op==='go'){
+   beginDuel(m)
+   if(onlineGame&&(!directMode||!ws.host))pk.ticket={token:m.token,code:m.code}
+  }
   if(!pk||end)return
+  if(m.op==='resumed'){
+   pk.offlineAt=0;pk.away=m.away;pk.rival={...pk.rival,...m.state}
+   sendDuel(true)
+  }
+  if(onlineGame&&(!directMode||!ws.host)&&(m.op==='go'||m.op==='resumed')){
+   const ping=()=>{
+    if(ws!==roomSocket||ws.readyState!==1)return
+    if(pingAt){if(performance.now()-pingAt>4500)ws.close();return}
+    pingAt=performance.now();ws.send('{"op":"ping"}')
+   }
+   ping();clearInterval(heartbeat);heartbeat=setInterval(ping,1700)
+  }
+  if(m.op==='pong'){
+   const now=performance.now(),rtt=now-pingAt;pingAt=0
+   if(m.remaining!=null&&rtt<2000){
+    pk.until=now+m.remaining-rtt/2
+    if(now<pk.start){pk.start=pk.until-90000;pk.last=pk.start}
+   }
+  }
+  if(m.op==='away')pk.away=true
+  if(m.op==='back')pk.away=false
   if(m.op==='state'){
    const gain=m.state.score-pk.rival.score
    pk.rival={...pk.rival,...m.state}
@@ -1366,8 +1665,11 @@ function connectRoom(join){
  }
  ws.onclose=()=>{
   if(ws!==roomSocket)return
-  if(pk&&!end)stopDuel('连接已断开')
-  else dropRoom('无法连接房间，请确认电脑服务仍在运行。')
+  clearTimeout(timeout);clearInterval(heartbeat)
+  if(pk&&!end){
+   if(onlineGame&&pk.ticket)retryConnection()
+   else stopDuel('连接已断开')
+  }else dropRoom(onlineGame?'在线好友房连接失败，请换个网络再试。':'无法连接房间，请确认电脑服务仍在运行。')
  }
 }
 function clearDuel(){
@@ -1452,7 +1754,7 @@ function duelMeal(t,now){
  sendDuel(true,t)
 }
 function sendDuel(force=false,food){
- if(!pk?.lan||end||roomSocket?.readyState!==1)return
+ if(!pk?.lan||pk.offlineAt||end||roomSocket?.readyState!==1)return
  const now=performance.now()
  if(!force&&now-pk.lastSend<180)return
  pk.lastSend=now
@@ -1473,6 +1775,8 @@ function paintDuel(now){
  fill.style.width=marker.style.left=percent+'%'
  fill.parentNode.style.background='#e79069'
  const pre=now<pk.start,locked=now<pk.block,done=now>=pk.until
+ if(pk.away&&ui('selfEffect'))ui('selfEffect').textContent='好友重连中'
+ if(pk.offlineAt&&!end){ui('pkShade').hidden=false;ui('pkNotice').textContent='网络中断 · 正在重连';return}
  ui('pkShade').hidden=end||!(pre||locked||done)
  if(!ui('pkShade').hidden)ui('pkNotice').textContent=pre?'准备  '+Math.ceil((pk.start-now)/1000):done?'正在结算…':(now<pk.alertUntil&&pk.side===-1?'被反超 · ':'')+(pk.clearing?'满盘清空 ':'草莓干扰 ')+(Math.ceil((pk.block-now)/100)/10).toFixed(1)+' 秒'
 }
@@ -1491,7 +1795,7 @@ function duelTick(now){
   return false
  }
  sendDuel();paintDuel(now);clockLabel()
- return now>=pk.block
+ return !pk.offlineAt&&now>=pk.block
 }
 function quitDuel(){
  if(!pk||end)return
@@ -1604,7 +1908,7 @@ function pauseClock(){
  if(holdAt===null&&tick(now))holdAt=now
 }
 function resumeClock(afterSlam=false){
- if(lab.open||poke?.locked||cast||holdAt===null||!book.hidden||document.hidden||slam)return
+ if(pausePanel.open||lab.open||poke?.locked||cast||holdAt===null||!book.hidden||document.hidden||slam)return
  const now=performance.now()
  lastAction=now;if(ticked!==null)ticked=now
  if(shock&&shock.at!==null)shock.at+=now-holdAt
@@ -1715,6 +2019,39 @@ function settleCoins(){
  if(first)nextWallet.cleared=wallet.cleared.concat(level)
  receipt=writeWallet(nextWallet)?(first?'首通 ':'本局 ')+'+'+reward+' 金币 · 余额 '+(infiniteGold?'∞':wallet.coins):'金币未能保存，请检查本地存储'
 }
+const pausePanel=document.getElementById('breakMenu')
+let mixerWasOpen=false
+function openBreak(){
+ if(pk||end)return restartRun()
+ if(!bookEl.hidden||lab.open||pausePanel.open)return
+ if(cast||slam||poke?.locked||ghost)return say('等动作结束再暂停哦')
+ cancelPreview()
+ pauseClock()
+ if(end)return
+ silenceMusic()
+ const mixer=ui('mixer'),limited=trial&&!testing
+ mixerWasOpen=mixer.open
+ ui('breakAudio').append(mixer);mixer.open=true
+ ui('breakInfo').textContent=(endless?'无尽模式':'第 '+(level+1)+' 关')+' · 剩余 '+Math.ceil(roundLeft/1000)+' 秒'
+ ui('retryRun').textContent=limited?'返回选角':'重新挑战'
+ ui('breakTip').textContent=limited?'返回后结束本局，今日试玩次数已使用。':'重新挑战会放弃本局进度和未结算金币。'
+ pausePanel.showModal()
+}
+function closeBreak(retry){
+ if(!pausePanel.open)return
+ const mixer=ui('mixer')
+ ui('card').append(mixer);mixer.open=mixerWasOpen
+ pausePanel.close()
+ last=performance.now()
+ if(retry){
+  if(trial&&!testing){clearShock();showBook(true)}
+  else reset()
+ }else resumeClock()
+}
+ui('keepPlaying').onclick=()=>closeBreak(false)
+ui('retryRun').onclick=()=>closeBreak(true)
+pausePanel.oncancel=e=>{e.preventDefault();closeBreak(false)}
+
 function restartRun(){
  if(pk){showBook();return}
  if((trial||endless)&&!testing){showBook();return}
@@ -1870,6 +2207,7 @@ function selectLevel(i){
  paintShop()
 }
 function showBook(first=false){
+ cancelPreview()
  if(pk&&!end){quitDuel();return}
  const againPK=!!pk
  if(againPK){clearDuel();first=true}
@@ -1889,7 +2227,7 @@ function showBook(first=false){
  selectHero(role);selectLevel(first?highest:Math.min(level,highest));chooseMode(endless)
  const invite=roomFragment.exec(location.hash)
  if(againPK||first&&invite)chooseDuel(againPK?pkMode:3)
- if(first&&!againPK&&localGame&&invite?.[1]){
+ if(first&&!againPK&&(localGame||onlineGame)&&invite?.[1]){
   ui('pkCode').value=invite[1];ui('pkStatus').textContent='已填入房间号，点击加入房间。'
   history.replaceState(null,'',location.pathname+'#room')
  }
@@ -2163,7 +2501,7 @@ const tune=[76,0,79,81,0,79,76,0,72,0,76,0,74,72,0,0,
  79,0,76,0,72,74,76,0,81,0,79,76,0,72,0,0,
  74,0,77,0,76,0,74,71,72,0,0,0,0,0,0,0]
 function musicTick(){
- if(lab.open)return
+ if(pausePanel.open||lab.open)return
  if(!drum||drum.state!=='running'||soundMode>=2||shock||end||document.hidden||!bookEl.hidden)return
  const now=drum.currentTime
  if(nextBeat<now)nextBeat=now+.015
@@ -2413,6 +2751,46 @@ function serveFeast(now){
  sfx([[0,523,660,1,.015,.14],[85,660,784,1,.015,.16],[180,784,1046,1,.016,.2]])
  return true
 }
+let press=null
+function cancelPreview(){
+ if(press)clearTimeout(press.timer)
+ press=null;ui('skillHint').hidden=true
+}
+function previewPower(){
+ if(!press||end||!bookEl.hidden||pausePanel.open)return cancelPreview()
+ const hint=ui('skillHint'),pair=pairFood()
+ let body=roles[role][2]
+ if(role===0&&pk)body='自己立即增加 8 点能量，对战时间不变。'
+ if(role===1)body='当前拍桌效果：'+['轻弹，不换位','局部换位','半桌重排','大幅重排','整桌翻腾'][tier(weight)]+'。体重越高，弹得越高。'
+ if(role===2)body+='不足六份不扣点。'
+ if(role===3&&pair>=0)body='召唤一份'+mealNames[pair]+'，补齐盘里热量最高的一对并自动三消。'
+ if(role===5&&tray.length<3)body+='还需放 '+(3-tray.length)+' 份。'
+ ui('hintTitle').textContent=role===0&&pk?'撒娇加能量':roles[role][1]
+ ui('hintBody').textContent=body
+ ui('hintFoot').textContent=config().cd+' 秒充 1 点 · 上限 '+config().cap+' 点 · 松手收起'
+ hint.style.bottom=(innerHeight-power.getBoundingClientRect().top+8)+'px'
+ hint.hidden=false
+}
+power.oncontextmenu=e=>e.preventDefault()
+power.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||end)return
+ cancelPreview()
+ power.setPointerCapture(e.pointerId)
+ press={id:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now(),ready:power.getAttribute('aria-disabled')!=='true',timer:setTimeout(previewPower,400)}
+}
+power.onpointermove=e=>{
+ if(press?.id===e.pointerId&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>18)cancelPreview()
+}
+power.onpointerup=e=>{
+ if(press?.id!==e.pointerId)return
+ const tap=press.ready&&performance.now()-press.start<400&&ui('skillHint').hidden
+ cancelPreview()
+ if(tap&&power.getAttribute('aria-disabled')!=='true')ability()
+}
+power.onpointercancel=power.onlostpointercapture=e=>{if(press?.id===e.pointerId)cancelPreview()}
+power.onclick=e=>{if(e.detail===0&&power.getAttribute('aria-disabled')!=='true')ability()}
+window.addEventListener('blur',cancelPreview)
+document.addEventListener('visibilitychange',cancelPreview)
 function ability(){
  if(cast||poke?.locked)return
  clearPoke()
@@ -2453,9 +2831,9 @@ function refreshRole(){
  if(cast)label='技能发动中'
  if(slam)label=slam.comic?'戳脸彩蛋 · 不耗技能':'怒拍餐桌 · 拍桌中'
  skillText.dataset.label=label
- power.disabled=!!poke?.locked||needThree||!!cast||needPair||needTray||!!shock||!!end||!available||charm||!!slam
+ power.setAttribute("aria-disabled",String(!!poke?.locked||needThree||!!cast||needPair||needTray||!!shock||!!end||!available||charm||!!slam))
  collection.disabled=!!pk||!!poke?.locked||!!cast||!!shock||!!slam
- power.title=roles[role][2]+' 每点 '+config().cd+' 秒，上限 '+config().cap+' 点。'
+ power.setAttribute('aria-label',label+'，长按查看技能')
  paintCharge()
 }
 function match(t,now){
@@ -3473,13 +3851,14 @@ function advance(){
 }
 let lastAction=0,lastPulse=Infinity,heartClip=null
 function reset(){
+ cancelPreview()
  stopHeart();urged=false;labTaps=[];richRun=0;finishAt=null;tipShown=false
  lastAction=performance.now();lastPulse=Infinity
  silenceMusic();tempo=96;step=0
  if(!bases.length)return;
  runGold=0;paid=false;receipt=''
- ui('again').textContent=(trial||endless)&&!testing?'选角':'重来'
- ui('guide').textContent=endless?'普通三消赚金币并加时 · 十连额外奖励 10 金币':'首次取食开始充能 · 三连加分 · 十连疯狂进食 5 秒'
+ ui('again').textContent=pk?'退出':'暂停'
+ ui('guide').textContent=endless?'普通三消赚金币并加时 · 十连额外奖励 10 金币':'长按技能看效果 · 三连加分 · 十连疯狂进食 5 秒'
  limit=pk||endless?160:levels[level];ticked=holdAt=null;roundLeft=endless?60000:90000;jump.value=String(level);shape.value="-1"
  resetSkills();actualWeight=veg=blinkUntil=0;result.hidden=true
  labelStage()
@@ -3506,7 +3885,9 @@ function update(){
  refreshRole()
 }
 function finish(){
+ cancelPreview()
  if(pk)return finishDuel()
+ ui('again').textContent=(trial||endless)&&!testing?'选角':'重来'
  finishAt=performance.now()
  silenceMusic();if(end.startsWith("过关"))victory()
  const win=end.startsWith('过关')
@@ -3555,7 +3936,7 @@ function txt(s,x,y,size,color='#412821'){c.fillStyle=color;c.font='bold '+size+'
 let last=performance.now(),acc=0
 function frame(now){
  if(pk&&!end&&now>=pk.until)duelTick(now)
- if(lab.open||!bookEl.hidden||document.hidden){last=now;requestAnimationFrame(frame);return}
+ if(pausePanel.open||lab.open||!bookEl.hidden||document.hidden){last=now;requestAnimationFrame(frame);return}
  advanceCast(now)
  tick(now)
  updatePoke(now)
