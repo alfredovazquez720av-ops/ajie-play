@@ -1529,7 +1529,7 @@ document.getElementById('inviteCopy').onclick=async()=>{
 }
 function showInvite(code){
  ui('lanToggle').hidden=ui('lanEntry').hidden=true;ui('pkStatus').textContent='房间号 '+code+' · 等好友加入'
- ui('inviteURL').value=location.origin+location.pathname+(directMode?'?v=friend1':'')+'#room='+code
+ ui('inviteURL').value=location.origin+location.pathname+(directMode?'?v=gold1225':'')+'#room='+code
  ui('inviteTools').hidden=false;ui('inviteCopy').textContent='复制邀请'
  const img=ui('inviteQR')
  img.onerror=()=>{img.hidden=true}
@@ -1931,8 +1931,8 @@ const roleKey=saveKey('foodmatch-progress-v4'),lastLevel=levels.length-1
 if(infiniteGold){
  document.title='减肥大作战 · 无限金币测试版'
  document.body.classList.add('goldTest')
- document.getElementById('wallet').innerHTML='<i class="coin"></i><span id="balance">∞</span>金币<small>测试版</small>'
- document.getElementById('buyTitle').textContent='测试版解锁'
+ document.getElementById('wallet').innerHTML='<i class="coin"></i><span id="balance">∞</span>无限金币'
+ document.getElementById('buyTitle').textContent='无限金币版'
  document.getElementById('confirmBuy').textContent='确认解锁'
 }
 const storeKey=saveKey('foodmatch-wallet-v1'),prices=[0,1200,800,2000,500,1600]
@@ -1961,7 +1961,7 @@ function confirmPurchase(){
  const i=pendingRole
  if(owned(i)||(!infiniteGold&&wallet.coins<prices[i])){paintShop();return}
  buying=i
- ui('buyMessage').textContent=infiniteGold?'用无限金币解锁'+roles[i][0]+'？仅在测试版生效，正式存档不受影响。':'花 '+prices[i]+' 金币永久解锁'+roles[i][0]+'？购买后剩 '+(wallet.coins-prices[i])+' 金币。'
+ ui('buyMessage').textContent=infiniteGold?'免费解锁'+roles[i][0]+'？解锁后随时可用，不消耗试玩次数。':'花 '+prices[i]+' 金币永久解锁'+roles[i][0]+'？购买后剩 '+(wallet.coins-prices[i])+' 金币。'
  ui('buyDialog').showModal()
 }
 function purchase(){
@@ -1970,7 +1970,7 @@ function purchase(){
  if(i<1||i!==pendingRole||owned(i)||(!infiniteGold&&wallet.coins<prices[i])){paintShop();return}
  const ok=writeWallet({...wallet,coins:infiniteGold?wallet.coins:wallet.coins-prices[i],owned:wallet.owned.concat(i)})
  paintShop()
- ui('selectTip').textContent=ok?(infiniteGold?'测试版已解锁':'已永久解锁')+roles[i][0]+'！':'未能保存，购买未完成。'
+ ui('selectTip').textContent=ok?(infiniteGold?'已免费解锁':'已永久解锁')+roles[i][0]+'！':'未能保存，购买未完成。'
 }
 function chooseMode(mode){
  dropRoom();pickingPK=false
@@ -1987,12 +1987,12 @@ function paintShop(){
  ui('personalBest').textContent='无尽最高 '+wallet.best+' 点'
  Array.from(heroGrid.children).forEach((el,r)=>{
   const label=el.querySelector('em')
-  label.textContent=owned(r)?'已拥有':prices[r]+' 金币'
+  label.textContent=owned(r)?'已拥有':infiniteGold?'免费解锁':prices[r]+' 金币'
   label.classList.toggle('owned',owned(r))
  })
  const price=prices[i],short=infiniteGold?0:price-wallet.coins,buy=ui('buyHero')
  buy.hidden=!locked;buy.disabled=short>0
- buy.textContent=infiniteGold?'无限金币解锁 · '+roles[i][0]:short>0?'还差 '+short+' 金币解锁 · 去无尽赚金币':'永久解锁 · '+price+' 金币'
+ buy.textContent=infiniteGold?'免费解锁 · '+roles[i][0]:short>0?'还差 '+short+' 金币解锁 · 去无尽赚金币':'永久解锁 · '+price+' 金币'
  const start=ui('startRun')
  start.disabled=locked&&!canTry
  const mode=pendingEndless?'无尽挑战':'第 '+(pendingLevel+1)+' 关'
@@ -2001,8 +2001,8 @@ function paintShop(){
  ui('selectTip').textContent=wallet.blocked?'存档暂时不可用，无法购买或领奖。':locked?'每个未解锁角色每天可免费试玩一局。':!opening&&!end?'重新开局会放弃本局，返回可继续。':pendingEndless?'每 5 组加时减少 0.5 秒，最低每组加 0.5 秒。':first+' · 未拥有的角色可试玩'
  if(pickingPK)paintDuelMenu()
  if(infiniteGold&&!wallet.blocked){
-  if(locked)ui('selectTip').textContent='测试版可直接解锁，刷新后仍保留。'
-  else if(opening&&!pickingPK&&!pendingEndless)ui('selectTip').textContent='无限金币测试版 · 角色和进度独立保存'
+  if(locked)ui('selectTip').textContent='点「免费解锁」即可一直使用，刷新后仍保留。'
+  else if(opening&&!pickingPK&&!pendingEndless)ui('selectTip').textContent='无限金币版 · 所有角色都可免费解锁'
  }
 }
 function timeGift(){return Math.max(500,3000-500*Math.floor(count/5))}

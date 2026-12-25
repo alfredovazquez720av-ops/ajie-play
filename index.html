@@ -8,7 +8,7 @@
 <main id="games"></main><footer>闯关进度保存在当前浏览器中</footer>
 <dialog id="linkBox"><label>复制游戏厅网址<input readonly onclick="this.select()"></label><button onclick="this.parentNode.close()">关闭</button></dialog>
 <script>
-const games=[{title:'减肥大作战',path:'foodmatch/',tag:'自由选角　·　六关挑战',description:'六位小琦任选一位，90 秒限时投喂。<br>冲上十连，开启 5 秒双倍疯狂进食！',art:{face:'portraits0',apple:'art2',cake:'art7',burger:'art6',green:'art1',fries:'art5'}}]
+const games=[{title:'减肥大作战',path:'foodmatch/?v=gold1225',tag:'无限金币版　·　好友对战',description:'六位小琦免费解锁，90 秒限时投喂。<br>冲上十连，开启 5 秒双倍疯狂进食！',art:{face:'portraits0',apple:'art2',cake:'art7',burger:'art6',green:'art1',fries:'art5'}}]
 for(const g of games){
  document.getElementById('games').insertAdjacentHTML('beforeend','<article><div class="copy"><small>'+g.tag+'</small><h2>'+g.title+'</h2><p>'+g.description+'</p><a class="play" href="'+g.path+'">开始游戏</a></div><div class="art">'+Object.entries(g.art).map(([k,v])=>'<img class="'+k+'" alt="" src="'+v+'.webp">').join('')+'</div></article>')
 }
